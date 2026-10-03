@@ -88,8 +88,9 @@ test("deployment documentation names the actual production host", () => {
   const agentRules = readFileSync(join(root, "AGENTS.md"), "utf8");
 
   for (const body of [readme, agentRules]) {
-    assert.match(body, /Netlify/);
-    assert.match(body, /npx netlify deploy --prod --dir \./);
+    assert.match(body, /Cloudflare Pages/);
+    assert.match(body, /npx wrangler pages deploy \. --project-name kinocut-dev --branch main/);
+    assert.doesNotMatch(body, /npx netlify deploy --prod/);
     assert.doesNotMatch(body, /GitHub Pages serves|GitHub Pages → \*\*kinocut\.dev/);
   }
 });

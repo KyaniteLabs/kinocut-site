@@ -21,4 +21,6 @@
   <url><loc>https://kinocut.dev/security.txt</loc><changefreq>weekly</changefreq></url>
   <url><loc>https://kinocut.dev/tutorial.html</loc><changefreq>weekly</changefreq></url>
   <url><loc>https://kinocut.dev/SHOWCASE.md</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://kinocut.dev/privacy.html</loc><changefreq>yearly</changefreq></url>
+  <url><loc>https://kinocut.dev/terms.html</loc><changefreq>yearly</changefreq></url>
 </urlset>

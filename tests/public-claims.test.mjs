@@ -7,10 +7,10 @@ import { fileURLToPath } from "node:url";
 import test from "node:test";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const publishedVersion = "1.16.1";
+const publishedVersion = "1.16.2";
 const publishedMcp = "203";
 const publishedCli = "177";
-// Published counts follow the verified KinoCut 1.16.1 release.
+// Published counts follow the verified KinoCut 1.16.2 release.
 
 test("current public surfaces agree on published and development claims", () => {
   const index = readFileSync(join(root, "index.html"), "utf8");
@@ -20,16 +20,16 @@ test("current public surfaces agree on published and development claims", () => 
   const spanish = readFileSync(join(root, "es-content.html"), "utf8");
 
   assert.match(index, new RegExp(`softwareVersion": "${publishedVersion.replaceAll(".", "\\.")}"`));
-  assert.match(index, /"dateModified": "2026-10-05"/);
+  assert.match(index, /"dateModified": "2026-10-21"/);
   assert.match(index, new RegExp(`<strong>${publishedMcp}</strong>.*MCP tools published`, "s"));
   assert.match(index, new RegExp(`${publishedMcp} MCP tools / ${publishedCli} CLI`));
   assert.match(index, /203 MCP tools \/ 177 CLI commands/);
 
-  assert.match(llms, new RegExp(`Latest published release:\\*\\* ${publishedVersion.replaceAll(".", "\\.")} \\(2026-10-05\\)`));
+  assert.match(llms, new RegExp(`Latest published release:\\*\\* ${publishedVersion.replaceAll(".", "\\.")} \\(2026-10-21\\)`));
   assert.doesNotMatch(llms, /1\.15\.2 \(2026-09-24\)/);
   assert.match(llms, new RegExp(`Published surface:\\*\\* ${publishedMcp} MCP tools / ${publishedCli} CLI commands`));
-  assert.match(llms, /Development tip:\*\* equals the published surface at the 1\.16\.1 cut/);
-  assert.match(llms, /1\.6\.16 shim installs kinocut 1\.16\.1/);
+  assert.match(llms, /Development tip:\*\* equals the published surface at the 1\.16\.2 cut/);
+  assert.match(llms, /1\.6\.17 shim installs kinocut 1\.16\.2/);
   assert.doesNotMatch(llms, /1\.6\.11 shim/);
   assert.match(llms, /kinocut\.dev\/bench\.html/);
   assert.match(changelog, new RegExp(`${publishedMcp} MCP / ${publishedCli} CLI`));
@@ -39,7 +39,7 @@ test("current public surfaces agree on published and development claims", () => 
   assert.match(spanish, new RegExp(`${publishedMcp} herramientas MCP y ${publishedCli} comandos CLI`));
   assert.match(spanish, /203 herramientas MCP y 177 comandos CLI/);
   assert.match(index, /203 structured tools in published/);
-  assert.match(faq, /Kinocut 1\.16\.1 is active on the official MCP Registry/);
+  assert.match(faq, /Kinocut 1\.16\.2 is active on the official MCP Registry/);
 
   for (const [name, body] of [["index.html", index], ["llms.txt", llms], ["changelog.html", changelog], ["es-content.html", spanish]]) {
     assert.doesNotMatch(body, /1\.8\.0|142 MCP|142 herramientas|121 CLI/, `${name} contains a stale current claim`);

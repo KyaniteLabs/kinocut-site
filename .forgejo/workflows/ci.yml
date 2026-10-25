@@ -24,6 +24,9 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Repo tests (node --test)
+        run: node --test
+
       - name: Validate all shipped HTML
         run: |
           set -euo pipefail
@@ -31,4 +34,4 @@ jobs:
           if [ "${#pages[@]}" -eq 0 ]; then
             echo "::error::no HTML pages found"; exit 1
           fi
-          npx --yes html-validate "${pages[@]}"
+          npx --yes html-validate@11.17.0 "${pages[@]}"

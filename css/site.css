@@ -1084,17 +1084,6 @@ footer a:hover { color: var(--cyan); }
 }
 
 /* Visually hidden, screen-reader readable (logo h1 accessible name) */
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-  border: 0;
-}
 
 /* Logo svg sizing in the h1 (was inline style) */
 .logo-svg {

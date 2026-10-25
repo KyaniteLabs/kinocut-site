@@ -12,6 +12,12 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number && format('pr-{0}', github.event.pull_request.number) || github.sha }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
+# The runner's default step shell is not deterministic (sh -e was observed),
+# and steps use bash features such as pipefail.
+defaults:
+  run:
+    shell: bash
+
 jobs:
   test:
     name: ci/required

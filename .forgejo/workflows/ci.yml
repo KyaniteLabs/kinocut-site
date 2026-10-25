@@ -41,3 +41,4 @@ jobs:
             echo "::error::no HTML pages found"; exit 1
           fi
           npx --yes html-validate@11.17.0 "${pages[@]}"
+          echo "gate evidence: html-validate@11.17.0 passed ${#pages[@]} file(s)"

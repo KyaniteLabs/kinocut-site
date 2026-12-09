@@ -21,7 +21,7 @@ defaults:
 jobs:
   test:
     name: ci/required
-    runs-on: docker
+    runs-on: fj-large
     timeout-minutes: 15
     container:
       image: node:26-bookworm@sha256:5c4012d11d9857c42713ba511fbc19645cac1706bb710d51d42b0d301dff7f88

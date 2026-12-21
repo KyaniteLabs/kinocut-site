@@ -8,12 +8,40 @@ const BASE_URL = "https://kinocut.dev";
 
 const DISCOVERY_LINKS = [
   '</.well-known/agent-card.json>; rel="service-desc"; type="application/json"',
-  '</.well-known/mcp/server-card.json>; rel="service-desc"; type="application/json"',
+  '</mcp/server-card>; rel="service-desc"; type="application/mcp-server-card+json"',
+  '</.well-known/ai-catalog.json>; rel="ai-catalog"; type="application/ai-catalog+json"',
   '</.well-known/agent-skills/index.json>; rel="describedby"; type="application/json"',
   '</.well-known/api-catalog>; rel="api-catalog"; type="application/linkset+json"',
   '</openapi.json>; rel="service-desc"; type="application/openapi+json"',
   '</llms.txt>; rel="service-doc"; type="text/plain"'
 ];
+
+const SERVER_CARD = {
+  $schema: "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+  name: "dev.kinocut/guide",
+  version: "1.0.0",
+  title: "Kinocut Public Guide",
+  description: "Read-only Kinocut product guide, setup, workflow routing, and safety documentation.",
+  remotes: [{ type: "streamable-http", url: `${BASE_URL}/mcp` }]
+};
+
+const SEARCH_DOCS = [
+  { title: "Install Kinocut & MCP Setup", url: `${BASE_URL}/install.html`, keys: "install pip uvx claude cursor mcp ffmpeg doctor setup", body: `Install with \`pip install kinocut\` (requires FFmpeg) or Claude Code \`claude mcp add kinocut -- uvx --from kinocut kino\`. Full guide at ${BASE_URL}/install.html.` },
+  { title: "Workflows & Agent Integrations", url: `${BASE_URL}/integrations.html`, keys: "workflow integrations hyperframes shorts reels tiktok repurpose 360 edit", body: `203 MCP tools covering FFmpeg, Hyperframes code-to-video, 360 dual-cam assembly, and vertical repurposing. See ${BASE_URL}/integrations.html.` },
+  { title: "Video Receipts & Preflight Guardrails", url: `${BASE_URL}/receipt.html`, keys: "receipt provenance preflight guardrail quality checkpoint safe verify", body: `Every render produces an inspectable Video Receipt with preflight path checks and quality gates. See ${BASE_URL}/receipt.html.` },
+  { title: "Benchmarks, Compare & FAQ", url: `${BASE_URL}/faq.html`, keys: "faq benchmark compare license apache free local llms", body: `Free, local-first, Apache-2.0 licensed. Read ${BASE_URL}/llms.txt and ${BASE_URL}/faq.html.` }
+];
+
+function runSearch(q) {
+  const query = (q || "").trim();
+  const terms = query.toLowerCase().split(/[^a-z0-9._-]+/).filter(Boolean);
+  const scored = SEARCH_DOCS.map(d => ({
+    d,
+    s: terms.length === 0 ? 1 : terms.reduce((a, t) => a + (`${d.title} ${d.keys} ${d.body}`.toLowerCase().includes(t) ? 1 : 0), 0)
+  })).filter(x => x.s > 0).sort((a, b) => b.s - a.s);
+  const hits = scored.length ? scored.map(x => x.d) : SEARCH_DOCS.slice(0, 3);
+  return [`# Search results${query ? ` for "${query}"` : ""}`, "", ...hits.flatMap(h => [`## [${h.title}](${h.url})`, h.body, ""])].join("\n").trim() + "\n";
+}
 
 const MCP_TOOLS = [
   {
@@ -67,6 +95,9 @@ function withDiscoveryHeaders(response) {
   const existing = headers.get("Link");
   const discovery = DISCOVERY_LINKS.join(", ");
   headers.set("Link", existing ? `${existing}, ${discovery}` : discovery);
+  const vary = headers.get("Vary");
+  if (!vary) headers.set("Vary", "Accept");
+  else if (!vary.toLowerCase().includes("accept")) headers.set("Vary", `${vary}, Accept`);
   return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
 }
 
@@ -140,15 +171,42 @@ async function handleA2A(request) {
 
 export async function onRequest(context) {
   const request = context.request;
-  const { pathname } = new URL(request.url);
+  const url = new URL(request.url);
+  const { pathname } = url;
   if (pathname === "/" || pathname === "/index.html") return homepage(request, context);
   if (pathname === "/api/health") return json({ ok: true, service: "kinocut-public-guide", version: "1.0.0" });
+  if (pathname === "/.well-known/oauth-protected-resource") {
+    return json({ error: "not_found", message: "No OAuth-protected resources on this public read-only site." }, 404);
+  }
+  if (pathname === "/.well-known/search") {
+    const md = runSearch(url.searchParams.get("q") || "");
+    return new Response(request.method === "HEAD" ? null : md, {
+      status: 200,
+      headers: { "Content-Type": "text/markdown; charset=utf-8", "Accept-Query": "q", "Access-Control-Allow-Origin": "*", "Cache-Control": "public, max-age=300" }
+    });
+  }
   if (pathname === "/mcp") return handleMcp(request);
+  if (pathname === "/mcp/server-card" || pathname === "/.well-known/mcp/server-card.json") {
+    return json(SERVER_CARD, 200, { "Content-Type": "application/mcp-server-card+json; charset=utf-8", "Access-Control-Allow-Origin": "*", "Cache-Control": "public, max-age=3600" });
+  }
   if (pathname === "/a2a/v1") return handleA2A(request);
   const response = await context.next();
   if (pathname === "/.well-known/api-catalog") {
     const headers = new Headers(response.headers);
     headers.set("Content-Type", "application/linkset+json; charset=utf-8");
+    headers.set("Access-Control-Allow-Origin", "*");
+    return new Response(response.body, { status: response.status, headers });
+  }
+  if (pathname === "/.well-known/ai-catalog.json" || pathname === "/.well-known/ard.json") {
+    const headers = new Headers(response.headers);
+    headers.set("Content-Type", "application/ai-catalog+json; charset=utf-8");
+    headers.set("Access-Control-Allow-Origin", "*");
+    return new Response(response.body, { status: response.status, headers });
+  }
+  if (pathname === "/.well-known/poppy.json") {
+    const headers = new Headers(response.headers);
+    headers.set("Content-Type", "application/json; charset=utf-8");
+    headers.set("Access-Control-Allow-Origin", "*");
     return new Response(response.body, { status: response.status, headers });
   }
   return response;

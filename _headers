@@ -1,4 +1,21 @@
-# Cloudflare Pages port of netlify.toml [[headers]] rules (2026-09-24).
+# Cloudflare Pages headers for kinocut.dev — Early Hints, immutable fonts/media, security
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+
+/
+  Link: </css/tokens.css>; rel=preload; as=style
+  Link: </css/site.css>; rel=preload; as=style
+
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/img/brand/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+
+/img/hero.webp
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
 
 /img/showcase/*
   Cache-Control: public, max-age=604800, stale-while-revalidate=86400
@@ -12,4 +29,8 @@
 
 /img/showcase/*.jpg
   Content-Type: image/jpeg
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+/img/showcase/*.webp
+  Content-Type: image/webp
   Cache-Control: public, max-age=604800, stale-while-revalidate=86400

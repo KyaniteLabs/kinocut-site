@@ -1,0 +1,40 @@
+{
+  "specVersion": "0.9",
+  "host": {
+    "displayName": "Kinocut by KyaniteLabs",
+    "identifier": "urn:air:kinocut.dev:host"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:kinocut.dev:guide:mcp",
+      "displayName": "Kinocut Public MCP Guide",
+      "type": "application/mcp-server-card+json",
+      "url": "https://kinocut.dev/mcp/server-card",
+      "representativeQueries": [
+        "How do I install Kinocut MCP server for Claude Code or Cursor?",
+        "Route a local video editing goal to safe Kinocut workflows",
+        "Inspect Kinocut Video Receipts and preflight guardrails"
+      ]
+    },
+    {
+      "identifier": "urn:air:kinocut.dev:guide:a2a",
+      "displayName": "Kinocut Public Guide Agent",
+      "type": "application/json",
+      "url": "https://kinocut.dev/.well-known/agent-card.json",
+      "representativeQueries": [
+        "How does Kinocut guard local FFmpeg and Hyperframes renders?",
+        "Show Kinocut install and integration guides"
+      ]
+    },
+    {
+      "identifier": "urn:air:kinocut.dev:docs:openapi",
+      "displayName": "Kinocut Public API",
+      "type": "application/openapi+json",
+      "url": "https://kinocut.dev/openapi.json",
+      "representativeQueries": [
+        "Search Kinocut documentation",
+        "Check Kinocut public service health"
+      ]
+    }
+  ]
+}

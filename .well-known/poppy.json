@@ -1,0 +1,29 @@
+{
+  "protocol_version": "1.0",
+  "organization": {
+    "name": "KyaniteLabs",
+    "domain": "kinocut.dev"
+  },
+  "agent": {
+    "protocols": [
+      {
+        "type": "mcp",
+        "endpoint": "https://kinocut.dev/mcp",
+        "description": "Read-only Kinocut product guide and workflow routing tools."
+      },
+      {
+        "type": "a2a",
+        "endpoint": "https://kinocut.dev/a2a/v1",
+        "description": "Read-only Kinocut public guide agent for setup, receipts, and workflow routing."
+      }
+    ]
+  },
+  "apis": [
+    {
+      "type": "openapi",
+      "url": "https://kinocut.dev/openapi.json",
+      "description": "OpenAPI specification for Kinocut public read-only endpoints."
+    }
+  ],
+  "web": {}
+}

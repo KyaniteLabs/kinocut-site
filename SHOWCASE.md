@@ -48,6 +48,9 @@ Then:
 
 1. Update `index.html` figcaption duration/version if length changed.  
 2. Update VideoObject `duration` / `uploadDate` in JSON-LD if needed.  
+   `uploadDate` must be a full ISO 8601 date-time with a timezone (for example `2026-07-28T06:25:03Z`),  
+   never a bare date: Google Search Console rejects a bare date ("Invalid datetime value for 'uploadDate'",  
+   "Datetime property 'uploadDate' is missing a timezone"). `tests/structured-data.test.mjs` enforces it.  
 3. Commit → push Forgejo `origin` → push `github` → `npx netlify deploy --prod --dir .`  
 4. Verify `curl -sI https://kinocut.dev/img/showcase/kinocut-dev-showcase.mp4` → 200.
 

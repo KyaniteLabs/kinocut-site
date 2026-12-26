@@ -1091,3 +1091,7 @@ footer a:hover { color: var(--cyan); }
   width: min(100%, 425px);
   height: auto;
 }
+
+main section[id] {
+  scroll-margin-top: 5.5rem;
+}

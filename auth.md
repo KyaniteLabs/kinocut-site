@@ -1,4 +1,4 @@
-# Kinocut public interface authentication
+# Kinocut auth.md
 
 Public Kinocut discovery and documentation-routing interfaces require no credentials. Kinocut.dev does not operate a public OAuth issuer or accept agent registration.
 

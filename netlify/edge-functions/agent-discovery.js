@@ -64,13 +64,43 @@ function withDiscoveryHeaders(response) {
   return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
 }
 
+const AGENT_SEARCH_FRONTMATTER = [
+  "---",
+  "agent:",
+  '  instructions: "Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown."',
+  `  endpoint: "${BASE_URL}/.well-known/search?q={query}"`,
+  '  method: "GET"',
+  '  documentation: "https://developers.cloudflare.com/ai-search/how-to/search-for-agents/"',
+  "---",
+  ""
+].join("\n");
+
+const SEARCH_DOCS = [
+  { title: "Install Kinocut & MCP Setup", url: `${BASE_URL}/install.html`, keys: "install pip uvx claude codex t3 hermes opencode gemini omarchy chrome cursor mcp ffmpeg doctor setup", body: `Install with \`pip install kinocut\` (requires FFmpeg) or Claude Code \`claude mcp add kinocut -- uvx --from kinocut kino\`. Full guide at ${BASE_URL}/install.html.` },
+  { title: "Workflows & Agent Integrations", url: `${BASE_URL}/integrations.html`, keys: "workflow integrations hyperframes shorts reels tiktok repurpose 360 edit hermes t3 codex claude chrome omarchy", body: `210 MCP tools in published 2.4.0 (18 listed by default) covering single-pass repurposing, FFmpeg, Hyperframes code-to-video, 360 dual-cam assembly, and multi-host integrations. See ${BASE_URL}/integrations.html.` },
+  { title: "Edit-Bay Cinema-Glass GUI (2.5.0 RC)", url: `${BASE_URL}/#cinema-glass`, keys: "cinema-glass gui theme kino calcite edit-bay safelight omarchy bay inspector review-ui audition split wipe chrome companion", body: `Six offline Cinema-Glass review surfaces on 2.5.0 RC: projection-gate review, blinded A/B split-wipe, audio audition deck, < 4 KB inline cards, Hermes Desktop Studio, and Chrome MV3 Companion synced with kino theme. See ${BASE_URL}/#cinema-glass.` },
+  { title: "Benchmarks, Streaming Engine & FAQ", url: `${BASE_URL}/bench.html`, keys: "faq benchmark vector engine streaming ram heap dsp revideo faststart compact schemas tokens license apache free local llms", body: `2.5.0 RC cuts streaming FFmpeg peak heap 186.76x (up to 1,716.79x), accelerates 9-kernel DSP 45.20x (up to 106.79x), warms Revideo cache 300.20x, and trims MCP schemas 35.2%. Free, local-first, Apache-2.0. See ${BASE_URL}/bench.html and ${BASE_URL}/faq.html.` },
+  { title: "Video Receipts & Preflight Guardrails", url: `${BASE_URL}/receipt.html`, keys: "receipt provenance preflight guardrail quality checkpoint safe verify", body: `Every render produces an inspectable Video Receipt with preflight path checks and quality gates. See ${BASE_URL}/receipt.html.` }
+];
+
+function runSearch(q) {
+  const query = (q || "").trim();
+  const terms = query.toLowerCase().split(/[^a-z0-9._-]+/).filter(Boolean);
+  const scored = SEARCH_DOCS.map(d => ({
+    d,
+    s: terms.length === 0 ? 1 : terms.reduce((a, t) => a + (`${d.title} ${d.keys} ${d.body}`.toLowerCase().includes(t) ? 1 : 0), 0)
+  })).filter(x => x.s > 0).sort((a, b) => b.s - a.s);
+  const hits = scored.length ? scored.map(x => x.d) : SEARCH_DOCS.slice(0, 3);
+  return [`# Search results${query ? ` for "${query}"` : ""}`, "", ...hits.flatMap(h => [`## [${h.title}](${h.url})`, h.body, ""])].join("\n").trim() + "\n";
+}
+
 async function homepage(request, context) {
   const response = await context.next();
   if (!(response.headers.get("Content-Type") || "").includes("text/html")) return response;
   if (!(request.headers.get("Accept") || "").toLowerCase().includes("text/markdown")) {
     return withDiscoveryHeaders(response);
   }
-  const markdown = htmlToMarkdown(await response.text());
+  const markdown = `${AGENT_SEARCH_FRONTMATTER}\n${htmlToMarkdown(await response.text())}`;
   const headers = new Headers(response.headers);
   headers.set("Content-Type", "text/markdown; charset=utf-8");
   headers.set("Vary", "Accept");
@@ -133,9 +163,16 @@ async function handleA2A(request) {
 }
 
 export default async function agentDiscovery(request, context) {
-  const { pathname } = new URL(request.url);
+  const { pathname, searchParams } = new URL(request.url);
   if (pathname === "/" || pathname === "/index.html") return homepage(request, context);
   if (pathname === "/api/health") return json({ ok: true, service: "kinocut-public-guide", version: "1.0.0" });
+  if (pathname === "/.well-known/search") {
+    const md = runSearch(searchParams.get("q") || "");
+    return new Response(request.method === "HEAD" ? null : md, {
+      status: 200,
+      headers: { "Content-Type": "text/markdown; charset=utf-8", "Accept-Query": "q", "Access-Control-Allow-Origin": "*", "Cache-Control": "public, max-age=300" }
+    });
+  }
   if (pathname === "/mcp") return handleMcp(request);
   if (pathname === "/a2a/v1") return handleA2A(request);
   const response = await context.next();

@@ -16,8 +16,18 @@ test("homepage adds discovery Link headers", async () => {
 test("homepage negotiates Markdown", async () => {
   const response = await handler(new Request("https://kinocut.dev/", { headers: { Accept: "text/markdown" } }), htmlContext);
   assert.equal(response.headers.get("Content-Type"), "text/markdown; charset=utf-8");
-  assert.match(await response.text(), /# Kinocut/);
+  const text = await response.text();
+  assert.match(text, /---\nagent:\n[\s\S]*endpoint: "https:\/\/kinocut\.dev\/\.well-known\/search\?q=\{query\}"/);
+  assert.match(text, /# Kinocut/);
   assert.equal(htmlToMarkdown("<h2>Guide</h2>"), "## Guide\n");
+});
+
+test("search endpoint serves Markdown results for cinema-glass", async () => {
+  const response = await handler(new Request("https://kinocut.dev/.well-known/search?q=cinema"), {});
+  assert.equal(response.status, 200);
+  assert.equal(response.headers.get("Content-Type"), "text/markdown; charset=utf-8");
+  assert.equal(response.headers.get("Accept-Query"), "q");
+  assert.match(await response.text(), /^# Search results for "cinema"[\s\S]*Cinema-Glass/);
 });
 
 test("MCP completes initialize, list, and a safe tool call", async () => {

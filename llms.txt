@@ -2,7 +2,7 @@
 
 Guardrailed video editing MCP server, Python library, and CLI for AI agents.
 Local-first. Apache-2.0. Formerly mcp-video. Product site: https://kinocut.dev/
-Last-updated: 2026-11-25
+Last-updated: 2026-12-26
 
 ## One-line definition
 
@@ -14,9 +14,9 @@ Kinocut is a free, open-source Model Context Protocol (MCP) server that gives AI
 - **What it is:** MCP server + Python client + CLI for agentic video editing
 - **Who makes it:** KyaniteLabs (https://kyanitelabs.tech/)
 - **License:** Apache-2.0
-- **Latest published release:** 2.2.0 (2026-11-25)
-- **Published surface:** 208 MCP tools / 178 CLI commands (18 MCP tools listed by default)
-- **Development-tip:** equals the published surface at the 2.2.0 cut
+- **Latest published release:** 2.4.0 (2026-12-12)
+- **Published surface:** 210 MCP tools / 179 CLI commands (18 MCP tools listed by default)
+- **Development-tip:** 2.5.0 release candidate on `master` (not yet published): 210 MCP tools / 180 CLI commands (`kino theme` added), six-surface offline Edit-Bay Cinema-Glass GUI (live `omarchy` sync, Chrome MV3 Companion, Hermes Desktop Studio, blinded A/B split-wipe, audio audition deck, `< 4 KB` inline cards), `186.76x–1,716.79x` streaming FFmpeg RAM drops, `45.20x–106.79x` vectorized DSP, `300.20x` warm Revideo cache, `-35.2%` compact MCP schemas (`KINOCUT_COMPACT_SCHEMAS=1`), Claude/Codex repo marketplaces, and reversible frame-indexed voice-editing sessions
 - **Runtime:** local Python 3.11+, FFmpeg on PATH; optional Whisper/AI extras
 - **Transport:** MCP stdio (Claude Code, Cursor, and other MCP clients)
 - **Registry id:** `tech.kyanitelabs/kinocut`
@@ -51,7 +51,7 @@ Shareable pack: python scripts/generate_golden_pack.py
 Compatibility upgrade from the former name:
 
 ```bash
-pip install --upgrade mcp-video   # 1.6.24 shim installs kinocut 2.2.0
+pip install --upgrade mcp-video   # 1.6.27 shim installs kinocut 2.4.0
 ```
 
 ## Canonical links

@@ -29,7 +29,7 @@
   <header class="doc-top wrap">
     <a class="doc-brand" href="/" aria-label="KinoCut home"><img class="brand-mark" src="/img/brand/kinocut-approved-512.png" width="28" height="28" alt="" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4283 800" width="102" height="20" aria-hidden="true" focusable="false" data-brand-typeface="Chakra Petch Bold"><g xmlns="http://www.w3.org/2000/svg" id="font-derived-lettering" fill="currentColor" transform="translate(-15 750) scale(1 -1)"><path id="glyph-0-K" d="M65 700H201V407H307L476 700H629L424 351L646 0H490L306 291H201V0H65Z" transform="translate(0 0)" /><path id="glyph-1-I" d="M70 700H206V0H70Z" transform="translate(651 0)" /><path id="glyph-2-N" d="M65 700H187L499 225H501V700H632V0H510L198 474H196V0H65Z" transform="translate(927 0)" /><path id="glyph-3-O" d="M55 115V585L170 700H530L645 585V115L530 0H170ZM458 116 509 167V533L458 584H242L191 533V167L242 116Z" transform="translate(1624 0)" /><path id="glyph-4-C" d="M55 115V585L170 700H512L625 587V480H489V537L442 584H242L191 533V167L242 116H442L489 163V220H625V113L512 0H170Z" transform="translate(2324 0)" /><path id="glyph-5-U" d="M65 120V700H201V167L252 116H448L499 167V700H635V120L515 0H185Z" transform="translate(2979 0)" /><path id="glyph-6-T" d="M224 585H15V700H569V585H360V0H224Z" transform="translate(3679 0)" /></g></svg></a>
     <div class="doc-meta" role="group" aria-label="Status">
-      <span class="chip chip--trust">2.2.0 published</span>
+      <span class="chip chip--trust">2.4.0 published</span>
       <span class="chip">local-first</span>
       <a class="chip chip--pending" href="/receipt.html">human review</a>
     </div>
@@ -95,6 +95,31 @@
         <li><strong>Execution:</strong> argv-only (no shell), sandboxed, 240 s cap. Fixed sampling parameters.</li>
         <li><strong>Honesty notes:</strong> n=12, one run per cell. Frontier hosted models were not run (no credential used; we do not fabricate reference rows). The bench also caught a real Kinocut bug — a trim end-time semantics flaw (K-1) that cost the Kinocut arm the trim task on capable seats; it is <a href="/changelog.html">fixed in 1.15.2</a> (absolute end times now convert explicitly). ASR/transcription and GPU-heavy renders were out of scope for the headless loop.</li>
       </ul>
+
+      <h2 id="v25-engine">2.5.0 RC streaming sink &amp; vector DSP benchmarks</h2>
+      <p>Measured on Apple Silicon (Python 3.14.6, FFmpeg 9.1) on the <code>master</code> release candidate (not yet published to PyPI; published baseline remains <strong>2.4.0</strong>). Outputs are bit-exact or policy-equivalent, with pure-Python fallbacks preserved when NumPy is absent. Ratios describe identical fixtures before and after.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Workload</th><th>Before</th><th>After</th><th>Measured gain</th></tr></thead>
+        <tbody>
+          <tr><td>3-sink FFmpeg aggregate peak heap</td><td>578,291.9 KiB</td><td>3,096.5 KiB</td><td><strong>186.76x less RAM</strong></td></tr>
+          <tr><td><code>highlight_discovery._PcmRmsWindowSink</code></td><td>503.77 ms / 379,016.4 KiB</td><td>8.04 ms / 220.8 KiB</td><td><strong>62.63x time · 1,716.79x RAM</strong></td></tr>
+          <tr><td><code>temporal_checks._TemporalFrameSink</code></td><td>1,626.78 ms / 67,635.1 KiB</td><td>39.36 ms / 458.5 KiB</td><td><strong>41.33x time · 147.53x RAM</strong></td></tr>
+          <tr><td><code>subtitle_ink_probe._InkFrameSink</code></td><td>42.82 ms / 131,640.4 KiB</td><td>7.97 ms / 2,417.3 KiB</td><td><strong>5.37x time · 54.46x RAM</strong></td></tr>
+          <tr><td><code>recombine_stems</code></td><td>327.18 ms / 22,970.2 KiB</td><td>3.06 ms / 4,268.2 KiB</td><td><strong>106.79x time · 5.38x RAM</strong></td></tr>
+          <tr><td><code>pcm_ops</code></td><td>265.12 ms / 15,000.3 KiB</td><td>4.10 ms / 10,404.0 KiB</td><td><strong>64.68x time · 1.44x RAM</strong></td></tr>
+          <tr><td><code>automated_routing</code></td><td>653.95 ms / 7,736.5 KiB</td><td>12.62 ms / 5,748.4 KiB</td><td><strong>51.81x time · 1.35x RAM</strong></td></tr>
+          <tr><td><code>duck_bed_under_speech</code></td><td>321.28 ms / 9,616.5 KiB</td><td>7.26 ms / 4,094.7 KiB</td><td><strong>44.25x time · 2.35x RAM</strong></td></tr>
+          <tr><td><code>crossfade_pair</code></td><td>59.77 ms / 14,321.9 KiB</td><td>1.56 ms / 7,084.1 KiB</td><td><strong>38.42x time · 2.02x RAM</strong></td></tr>
+          <tr><td><code>_estimate_bpm_from_pcm16</code></td><td>26.69 ms / 1,168.6 KiB</td><td>0.70 ms / 143.5 KiB</td><td><strong>38.25x time · 8.15x RAM</strong></td></tr>
+          <tr><td>9-kernel in-process aggregate</td><td>3,827.36 ms / 649,105.9 KiB</td><td>84.67 ms / 34,839.4 KiB</td><td><strong>45.20x time · 18.63x RAM</strong></td></tr>
+          <tr><td><code>revideo_deps_cache</code> (warm hit)</td><td>109.00 ms / 542.6 KiB</td><td>0.36 ms / 7.1 KiB</td><td><strong>300.20x time · 76.42x RAM</strong></td></tr>
+          <tr><td><code>mp4_faststart._table</code> (50k chunks)</td><td>11.936 ms</td><td>0.042 ms</td><td><strong>284.2x faster</strong></td></tr>
+          <tr><td><code>process_guardian</code> (POSIX C watchdog)</td><td>15.57 ms</td><td>4.54 ms</td><td><strong>3.43x faster</strong></td></tr>
+          <tr><td><code>Client.trim</code> cold encoder probes</td><td>483.5 ms (4 spawns)</td><td>188.4 ms (2 spawns)</td><td><strong>2.57x faster</strong></td></tr>
+          <tr><td>Cold <code>import kinocut.client</code></td><td>190.0 ms</td><td>91.9 ms</td><td><strong>2.07x faster</strong></td></tr>
+          <tr><td>Full 210-tool <code>tools/list</code> (<code>KINOCUT_COMPACT_SCHEMAS=1</code>)</td><td>196,448 B</td><td>127,244 B</td><td><strong>-35.2% (~17.3k tokens/turn)</strong></td></tr>
+        </tbody>
+      </table></div>
 
       <h2>Run it yourself</h2>
       <p>The bench uses the same CLI you install anyway:</p>

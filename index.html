@@ -81,9 +81,9 @@
         "applicationCategory": "MultimediaApplication",
         "applicationSubCategory": "Video editing MCP server",
         "operatingSystem": "macOS, Linux, Windows",
-        "softwareVersion": "2.2.0",
+        "softwareVersion": "2.4.0",
         "datePublished": "2025-06-01",
-        "dateModified": "2026-11-25",
+        "dateModified": "2026-12-12",
         "license": "https://www.apache.org/licenses/LICENSE-2.0",
         "isAccessibleForFree": true,
         "offers": {
@@ -114,7 +114,9 @@
           "local AI video workflow"
         ],
         "featureList": [
-          "208 MCP tools in published 2.2.0",
+          "210 MCP tools in published 2.4.0 (18 listed by default)",
+          "Single-pass repurpose with acoustic/discourse highlight selection",
+          "Word-timed animated ASS captions with pixel ink QA",
           "360 dual-cam assembly from a stitched equirect MP4",
           "Preflight guardrails before FFmpeg render",
           "Video Receipt provenance after render",
@@ -122,7 +124,6 @@
           "Agent workflow engine with resume",
           "Video rescue pipeline",
           "Local Hyperframes code-to-video tools",
-          "Shorts/Reels/TikTok repurposing packages",
           "Python client and kino CLI",
           "Apache-2.0, local-first, no required cloud keys"
         ],
@@ -214,7 +215,7 @@
             "name": "Was Kinocut formerly called mcp-video?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Kinocut 1.7.0 was the rename of mcp-video; current published is 2.2.0. Compatibility package mcp-video==1.6.24 installs kinocut==2.2.0. Compatibility entry points, imports, environment variables, and receipt keys remain supported on the 1.14.x line."
+              "text": "Yes. Kinocut 1.7.0 was the rename of mcp-video; current published is 2.4.0. Compatibility package mcp-video==1.6.27 installs kinocut==2.4.0. Compatibility entry points, imports, environment variables, and receipt keys remain supported."
             }
           }
         ]
@@ -272,7 +273,7 @@
   <div class="playhead__tc" id="playheadTc" aria-hidden="true">00:00:00;00</div>
 
   <header class="bay-top">
-    <a class="bay-brand" href="/" aria-label="KinoCut home"><img class="brand-mark" src="/img/brand/kinocut-approved-64.webp" width="32" height="32" alt="" aria-hidden="true"><span class="bay-brand__text"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4283 800" width="102" height="20" aria-hidden="true" focusable="false" data-brand-typeface="Chakra Petch Bold"><g xmlns="http://www.w3.org/2000/svg" id="font-derived-lettering" fill="currentColor" transform="translate(-15 750) scale(1 -1)"><path id="glyph-0-K" d="M65 700H201V407H307L476 700H629L424 351L646 0H490L306 291H201V0H65Z" transform="translate(0 0)" /><path id="glyph-1-I" d="M70 700H206V0H70Z" transform="translate(651 0)" /><path id="glyph-2-N" d="M65 700H187L499 225H501V700H632V0H510L198 474H196V0H65Z" transform="translate(927 0)" /><path id="glyph-3-O" d="M55 115V585L170 700H530L645 585V115L530 0H170ZM458 116 509 167V533L458 584H242L191 533V167L242 116Z" transform="translate(1624 0)" /><path id="glyph-4-C" d="M55 115V585L170 700H512L625 587V480H489V537L442 584H242L191 533V167L242 116H442L489 163V220H625V113L512 0H170Z" transform="translate(2324 0)" /><path id="glyph-5-U" d="M65 120V700H201V167L252 116H448L499 167V700H635V120L515 0H185Z" transform="translate(2979 0)" /><path id="glyph-6-T" d="M224 585H15V700H569V585H360V0H224Z" transform="translate(3679 0)" /></g></svg><span class="bay-brand__sub">edit bay · 2.2.0</span></span>
+    <a class="bay-brand" href="/" aria-label="KinoCut home"><img class="brand-mark" src="/img/brand/kinocut-approved-64.webp" width="32" height="32" alt="" aria-hidden="true"><span class="bay-brand__text"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4283 800" width="102" height="20" aria-hidden="true" focusable="false" data-brand-typeface="Chakra Petch Bold"><g xmlns="http://www.w3.org/2000/svg" id="font-derived-lettering" fill="currentColor" transform="translate(-15 750) scale(1 -1)"><path id="glyph-0-K" d="M65 700H201V407H307L476 700H629L424 351L646 0H490L306 291H201V0H65Z" transform="translate(0 0)" /><path id="glyph-1-I" d="M70 700H206V0H70Z" transform="translate(651 0)" /><path id="glyph-2-N" d="M65 700H187L499 225H501V700H632V0H510L198 474H196V0H65Z" transform="translate(927 0)" /><path id="glyph-3-O" d="M55 115V585L170 700H530L645 585V115L530 0H170ZM458 116 509 167V533L458 584H242L191 533V167L242 116Z" transform="translate(1624 0)" /><path id="glyph-4-C" d="M55 115V585L170 700H512L625 587V480H489V537L442 584H242L191 533V167L242 116H442L489 163V220H625V113L512 0H170Z" transform="translate(2324 0)" /><path id="glyph-5-U" d="M65 120V700H201V167L252 116H448L499 167V700H635V120L515 0H185Z" transform="translate(2979 0)" /><path id="glyph-6-T" d="M224 585H15V700H569V585H360V0H224Z" transform="translate(3679 0)" /></g></svg><span class="bay-brand__sub">edit bay · 2.4.0</span></span>
     </a>
     <div class="bay-status" role="group" aria-label="System status">
       <span><i class="led" aria-hidden="true"></i> preflight</span>
@@ -360,6 +361,10 @@
           <span lang="es">Ruta dorada (clone): doctor → clip vertical de prueba → Video Receipt.
           <a href="https://github.com/KyaniteLabs/kinocut/blob/master/docs/GOLDEN_PATH.md">docs/GOLDEN_PATH.md</a></span>
         </p>
+        <p class="install-note">
+          <span lang="en">Free under Apache-2.0. If it saved you time, <a href="https://ko-fi.com/kyanitelabs">tip on Ko-fi</a> or <a href="https://github.com/sponsors/KyaniteLabs">sponsor on GitHub</a>.</span>
+          <span lang="es">Gratis bajo Apache-2.0. Si te ahorró tiempo, <a href="https://ko-fi.com/kyanitelabs">propina en Ko-fi</a> o <a href="https://github.com/sponsors/KyaniteLabs">apoya en GitHub</a>.</span>
+        </p>
       </div>
 
       <!-- SIGNATURE: Video Receipt as instrument readout (not paper till) -->
@@ -410,8 +415,8 @@
     <!-- QUICK FACTS (SEO / GEO scannable) -->
     <section class="wrap facts" aria-label="Kinocut quick facts">
       <ul class="facts__list">
-        <li><strong>2.2.0</strong><span lang="en">latest release</span><span lang="es">última versión</span></li>
-        <li><strong>208</strong><span lang="en">MCP tools published</span><span lang="es">herramientas MCP publicadas</span></li>
+        <li><strong>2.4.0</strong><span lang="en">latest release</span><span lang="es">última versión</span></li>
+        <li><strong>210</strong><span lang="en">MCP tools published</span><span lang="es">herramientas MCP publicadas</span></li>
         <li><strong>Apache-2.0</strong><span lang="en">free &amp; open source</span><span lang="es">gratis y open source</span></li>
         <li><strong>local</strong><span lang="en">no upload · no credits</span><span lang="es">sin subida · sin créditos</span></li>
         <li><strong>MCP</strong><span lang="en">Claude Code · Cursor · CLI</span><span lang="es">Claude Code · Cursor · CLI</span></li>
@@ -485,11 +490,11 @@
             </h3>
             <p>
               <span lang="en">Out-of-range filters, mismatched merges, broken audio maps, overflowing
-              text — caught and explained before FFmpeg renders a single frame. 208 structured MCP tools
-              in published 2.2.0, every parameter validated server-side.</span>
+              text — caught and explained before FFmpeg renders a single frame. 210 structured MCP tools
+              in published 2.4.0, every parameter validated server-side.</span>
               <span lang="es">Filtros fuera de rango, uniones incompatibles, audio mal mapeado, texto
-              desbordado — detectados y explicados antes de que FFmpeg genere un solo cuadro. 208
-              herramientas MCP en la 2.2.0 publicada, cada parámetro validado en el servidor.</span>
+              desbordado — detectados y explicados antes de que FFmpeg genere un solo cuadro. 210
+              herramientas MCP en la 2.4.0 publicada, cada parámetro validado en el servidor.</span>
             </p>
           </div>
         </div>
@@ -556,6 +561,112 @@
 <span class="pending-mark">◉</span> receipt          <span class="dim">out/receipt.json · <span lang="en">2 items for human review</span><span lang="es">2 puntos para revisión humana</span></span></code></pre>
     </section>
 
+    <!-- CINEMA-GLASS GUI (2.5.0 RC on master) -->
+    <section class="wrap" id="cinema-glass">
+      <span class="eyebrow">
+        <span lang="en">cinema-glass · 2.5.0 rc</span>
+        <span lang="es">cinema-glass · 2.5.0 rc</span>
+      </span>
+      <h2>
+        <span lang="en">Six Edit-Bay Cinema-Glass review surfaces, one <code>kino theme</code> engine</span>
+        <span lang="es">Seis superficies Cinema-Glass de bahía de edición, un solo motor <code>kino theme</code></span>
+      </h2>
+      <p class="lede">
+        <span lang="en">Prepared on <code>master</code> for <strong>2.5.0</strong> (not yet published to PyPI): every human-review screen shares one offline thin-membrane optical stack (<code>D0..D4</code>), a live low-resolution video-bleed backlight, sprocket-rail projection gates (<code>1.85:1</code>, <code>16:9</code>, <code>9:16</code>), bundled zero-network fonts, and verified <code>6×11</code> WCAG contrast over both <code>#000000</code> and <code>#ffffff</code> frames.</span>
+        <span lang="es">Preparado en <code>master</code> para la <strong>2.5.0</strong> (aún sin publicar en PyPI): cada pantalla de revisión comparte una pila óptica offline de membrana fina (<code>D0..D4</code>), retroiluminación en vivo del video, puertas con perforaciones (<code>1.85:1</code>, <code>16:9</code>, <code>9:16</code>), fuentes locales sin red y contraste WCAG <code>6×11</code> verificado sobre cuadros <code>#000000</code> y <code>#ffffff</code>.</span>
+      </p>
+      <div class="ledger">
+        <div class="ledger__row">
+          <span class="ledger__gate">01 REVIEW UI<span class="n"><span lang="en">single cut</span><span lang="es">corte único</span></span></span>
+          <div>
+            <h3><span lang="en">Projection-gate review &amp; Bay Inspector</span><span lang="es">Revisión en puerta de proyección y Bay Inspector</span></h3>
+            <p><span lang="en"><code>kino review-ui</code> opens a standalone offline <code>review.html</code> with sprocket rails, cyan→amber playhead, live ambient glow, and the collapsible Bay Inspector drawer (<code>B</code>).</span><span lang="es"><code>kino review-ui</code> abre un <code>review.html</code> offline autónomo con rieles perforados, playhead cian→ámbar, halo ambiental vivo y el cajón Bay Inspector (<code>B</code>).</span></p>
+          </div>
+        </div>
+        <div class="ledger__row">
+          <span class="ledger__gate">02 A/B WIPE<span class="n"><span lang="en">blinded votes</span><span lang="es">votos a ciegas</span></span></span>
+          <div>
+            <h3><span lang="en">Blinded A/B split-wipe comparator</span><span lang="es">Comparador A/B a ciegas con cortinilla</span></h3>
+            <p><span lang="en">Compare two cuts behind one glowing amber split-wipe seam, mark Prefer A, Tie, or Prefer B, and export structured <code>blinded_votes.json</code>.</span><span lang="es">Compara dos cortes tras una cortinilla ámbar, marca Prefer A, Tie o Prefer B y exporta <code>blinded_votes.json</code> estructurado.</span></p>
+          </div>
+        </div>
+        <div class="ledger__row">
+          <span class="ledger__gate">03 AUDITION<span class="n"><span lang="en">mix &amp; lufs</span><span lang="es">mezcla y lufs</span></span></span>
+          <div>
+            <h3><span lang="en">Audio audition deck</span><span lang="es">Mesa de audición de audio</span></h3>
+            <p><span lang="en"><code>build_ab_audition</code> renders per-stem waveforms, equal-step LUFS meters, and one unified transport dock with zero external requests.</span><span lang="es"><code>build_ab_audition</code> muestra formas de onda por stem, medidores LUFS de pasos uniformes y un dock de transporte unificado sin peticiones externas.</span></p>
+          </div>
+        </div>
+        <div class="ledger__row">
+          <span class="ledger__gate">04 CARD<span class="n"><span lang="en">&lt; 4 kb css</span><span lang="es">&lt; 4 kb css</span></span></span>
+          <div>
+            <h3><span lang="en">Inline review cards</span><span lang="es">Tarjetas de revisión en línea</span></h3>
+            <p><span lang="en"><code>video_review_card</code> ships compact CSS inside the 480 KB preview cap and keeps full 64-hex <code>sha256</code> receipt binding even on long macOS and workspace paths.</span><span lang="es"><code>video_review_card</code> mantiene el CSS compacto bajo el límite de 480 KB y conserva el hash <code>sha256</code> completo de 64 hex incluso en rutas largas.</span></p>
+          </div>
+        </div>
+        <div class="ledger__row">
+          <span class="ledger__gate">05 STUDIO<span class="n"><span lang="en">hermes desktop</span><span lang="es">hermes desktop</span></span></span>
+          <div>
+            <h3><span lang="en">Hermes Desktop Studio</span><span lang="es">Hermes Desktop Studio</span></h3>
+            <p><span lang="en">Host-tokenized drawer with <code>9:16</code> safe-zone and <code>78% / 90% / 92%</code> vertical caption guides, live render progress, ETA telemetry, and persistent history.</span><span lang="es">Panel con tokens del host, guías seguras <code>9:16</code> y líneas de subtítulos <code>78% / 90% / 92%</code>, progreso en vivo, ETA e historial persistente.</span></p>
+          </div>
+        </div>
+        <div class="ledger__row">
+          <span class="ledger__gate">06 COMPANION<span class="n"><span lang="en">chrome mv3 + omarchy</span><span lang="es">chrome mv3 + omarchy</span></span></span>
+          <div>
+            <h3><span lang="en">Chrome Companion &amp; live <code>kino theme</code> sync</span><span lang="es">Chrome Companion y sincronía <code>kino theme</code></span></h3>
+            <p><span lang="en">Run <code>kino theme set &lt;calcite|edit-bay|safelight|omarchy&gt;</code> for <code>01 Calcite</code>, <code>02 Edit Bay</code> (default), <code>03 Safelight</code> (<code>650nm</code> darkroom oxblood), opaque <code>.kc-solid</code> mode, or live Omarchy Hyprland/Waybar follow — synced bidirectionally with the Chrome/Chromium/Brave MV3 Companion.</span><span lang="es">Usa <code>kino theme set &lt;calcite|edit-bay|safelight|omarchy&gt;</code> para <code>01 Calcite</code>, <code>02 Edit Bay</code> (por defecto), <code>03 Safelight</code> (cuarto oscuro <code>650nm</code>), modo opaco <code>.kc-solid</code> o seguimiento en vivo de Omarchy, sincronizado con Chrome/Chromium/Brave MV3.</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STREAMING VECTOR ENGINE (2.5.0 RC on master) -->
+    <section class="wrap" id="vector-engine">
+      <span class="eyebrow">
+        <span lang="en">vector engine · 50x–1,716x</span>
+        <span lang="es">motor vectorial · 50x–1,716x</span>
+      </span>
+      <h2>
+        <span lang="en">Streaming <code>O(1)</code> memory, vectorized DSP, and lean agent tokens</span>
+        <span lang="es">Memoria <code>O(1)</code> en streaming, DSP vectorizado y menos tokens</span>
+      </h2>
+      <p class="lede">
+        <span lang="en">Measured on Apple Silicon (Python 3.14.6, FFmpeg 9.1) for the <strong>2.5.0</strong> release candidate on <code>master</code> — bit-exact or policy-equivalent outputs with pure-Python fallbacks preserved. <a href="/bench.html#v25-engine">See full benchmark table</a>.</span>
+        <span lang="es">Medido en Apple Silicon (Python 3.14.6, FFmpeg 9.1) para la candidata <strong>2.5.0</strong> en <code>master</code> — salidas equivalentes o bit a bit exactas con respaldos en Python puro. <a href="/bench.html#v25-engine">Ver tabla completa de benchmarks</a>.</span>
+      </p>
+      <div class="ledger">
+        <div class="ledger__row">
+          <span class="ledger__gate">1,716.79x<span class="n"><span lang="en">peak ram drop</span><span lang="es">menos ram pico</span></span></span>
+          <div>
+            <h3><span lang="en">Streaming FFmpeg rawvideo &amp; PCM sinks</span><span lang="es">Sinks FFmpeg de rawvideo y PCM en streaming</span></h3>
+            <p><span lang="en">Highlight RMS windowing drops from <code>379,016 KiB</code> to <code>220.8 KiB</code> (<code>62.63x</code> faster). Across all 3 streaming sinks, aggregate peak heap falls <code>186.76x</code> (<code>578.3 MiB → 3.1 MiB</code>), including <code>41.33x</code> faster / <code>147.53x</code> leaner temporal checks and <code>54.46x</code> leaner subtitle ink probes.</span><span lang="es">La ventana RMS de highlights baja de <code>379,016 KiB</code> a <code>220.8 KiB</code> (<code>62.63x</code> más rápido). Entre los 3 sinks, la RAM pico cae <code>186.76x</code> (<code>578.3 MiB → 3.1 MiB</code>), con chequeos temporales <code>41.33x</code> más rápidos / <code>147.53x</code> más livianos y prueba de tinta <code>54.46x</code> más liviana.</span></p>
+          </div>
+        </div>
+        <div class="ledger__row">
+          <span class="ledger__gate">45.20x<span class="n"><span lang="en">9-kernel dsp</span><span lang="es">dsp 9 kernels</span></span></span>
+          <div>
+            <h3><span lang="en">Vectorized audio, mix &amp; beat-grid kernels</span><span lang="es">Kernels vectorizados de audio, mezcla y ritmo</span></h3>
+            <p><span lang="en">In-process aggregate falls from <code>3,827 ms</code> to <code>84.7 ms</code> (<code>18.63x</code> less peak heap): <code>106.79x</code> stem recombine, <code>64.68x</code> PCM ops, <code>51.81x</code> automated routing, <code>44.25x</code> speech ducking, <code>38.42x</code> crossfades, and <code>38.25x</code> BPM detection.</span><span lang="es">El agregado baja de <code>3,827 ms</code> a <code>84.7 ms</code> (<code>18.63x</code> menos RAM pico): <code>106.79x</code> recombinación de stems, <code>64.68x</code> PCM, <code>51.81x</code> ruteo automático, <code>44.25x</code> ducking de voz, <code>38.42x</code> crossfades y <code>38.25x</code> detección BPM.</span></p>
+          </div>
+        </div>
+        <div class="ledger__row">
+          <span class="ledger__gate">300.20x<span class="n"><span lang="en">cache &amp; faststart</span><span lang="es">caché y faststart</span></span></span>
+          <div>
+            <h3><span lang="en">Warm Revideo cache &amp; bit-exact MP4 faststart</span><span lang="es">Caché Revideo en caliente y faststart exacto</span></h3>
+            <p><span lang="en">Content-addressed Revideo dependency reuse hits <code>0.36 ms</code> (vs <code>109.0 ms</code>) while keeping <code>KINOCUT_OFFLINE=1</code> fail-closed. Chunk relocation in <code>mp4_faststart</code> jumps <code>284.2x</code> (<code>11.94 ms → 0.042 ms</code>).</span><span lang="es">La reutilización de dependencias Revideo baja a <code>0.36 ms</code> (desde <code>109.0 ms</code>) manteniendo <code>KINOCUT_OFFLINE=1</code> cerrado ante fallos. La reubicación de chunks en <code>mp4_faststart</code> acelera <code>284.2x</code> (<code>11.94 ms → 0.042 ms</code>).</span></p>
+          </div>
+        </div>
+        <div class="ledger__row">
+          <span class="ledger__gate">-35.2%<span class="n"><span lang="en">mcp wire bytes</span><span lang="es">bytes mcp</span></span></span>
+          <div>
+            <h3><span lang="en">Faster cold starts, HDR safety &amp; lean agent context</span><span lang="es">Arranque rápido, HDR seguro y menos contexto</span></h3>
+            <p><span lang="en"><code>3.43x</code> compiled POSIX C <code>process_guardian</code>, <code>2.57x</code> cached <code>0o600</code> encoder probes, and <code>2.07x</code> lazy <code>Client</code> imports. The default 18-tool MCP list stays ~23 KB; <code>KINOCUT_COMPACT_SCHEMAS=1</code> trims all 210 tools by <code>~17.3k</code> tokens/turn. Includes auto 10-bit HLG/PQ HDR → <code>bt709</code> SDR tone-mapping, zero-lag AAC joins (<code>start_time=0.000000</code>), and FFmpeg 9.1 <code>-aac_tns 0</code> true-peak compliance.</span><span lang="es"><code>process_guardian</code> en C POSIX <code>3.43x</code> más rápido, caché de encoders <code>0o600</code> (<code>2.57x</code>) e imports diferidos de <code>Client</code> (<code>2.07x</code>). El registro de 18 herramientas sigue en ~23 KB y <code>KINOCUT_COMPACT_SCHEMAS=1</code> recorta <code>~17.3k</code> tokens/turno en las 210 herramientas. Suma tone-mapping HDR HLG/PQ 10-bit → <code>bt709</code>, uniones AAC sin desfase y <code>-aac_tns 0</code> en FFmpeg 9.1.</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- VERBS -->
     <section class="wrap verbs">
       <span class="eyebrow">
@@ -567,11 +678,11 @@
         <span lang="es">Verbos que los agentes eligen bien</span>
       </h2>
       <p>
-        <span lang="en">A small set of intent-level verbs up front — 208 structured MCP tools in
-        published 2.2.0 underneath for when you need the depth: effects, transitions, audio synthesis,
+        <span lang="en">A small set of intent-level verbs up front — 210 structured MCP tools in
+        published 2.4.0 underneath for when you need the depth: effects, transitions, audio synthesis,
         analysis, Hyperframes HTML-native rendering, workflow receipts, and video rescue.</span>
-        <span lang="es">Un conjunto pequeño de verbos de intención al frente — 208 herramientas MCP
-        en la 2.2.0 publicada debajo para cuando necesitas profundidad: efectos, transiciones,
+        <span lang="es">Un conjunto pequeño de verbos de intención al frente — 210 herramientas MCP
+        en la 2.4.0 publicada debajo para cuando necesitas profundidad: efectos, transiciones,
         síntesis de audio, análisis, render HTML-nativo con Hyperframes, recibos de flujo y rescate
         de video.</span>
       </p>
@@ -585,7 +696,7 @@
         <li>normalize</li>
         <li>storyboard</li>
         <li>glitch</li>
-        <li class="more">+ 208 tools</li>
+        <li class="more">+ 210 tools</li>
       </ul>
     </section>
 
@@ -644,14 +755,14 @@
       <p>
         <span lang="en"><strong>Kinocut</strong> is an open-source <strong>video editing MCP server</strong>
         for AI agents, plus a matching Python client and <code>kino</code> CLI. It runs locally on
-        <strong>FFmpeg</strong>, exposes 208 structured tools in published <strong>2.2.0</strong>, and is
+        <strong>FFmpeg</strong>, exposes 210 structured tools in published <strong>2.4.0</strong>, and is
         designed so agent-produced media can be inspected, scored, and human-reviewed before publish.
         The official package is <code>kinocut</code> on PyPI; the MCP Registry id is
         <code>tech.kyanitelabs/kinocut</code>; the product site is <strong>kinocut.dev</strong>.</span>
         <span lang="es"><strong>Kinocut</strong> es un <strong>servidor MCP de edición de video</strong>
         de código abierto para agentes de IA, más un cliente Python y la CLI <code>kino</code>. Corre
-        localmente sobre <strong>FFmpeg</strong>, expone 208 herramientas estructuradas en la
-        <strong>2.2.0</strong> publicada, y está pensado para que el video hecho por agentes se pueda
+        localmente sobre <strong>FFmpeg</strong>, expone 210 herramientas estructuradas en la
+        <strong>2.4.0</strong> publicada, y está pensado para que el video hecho por agentes se pueda
         inspeccionar, evaluar y revisar por humanos antes de publicar. El paquete oficial es
         <code>kinocut</code> en PyPI; el id del MCP Registry es <code>tech.kyanitelabs/kinocut</code>;
         el sitio del producto es <strong>kinocut.dev</strong>.</span>
@@ -686,8 +797,8 @@
         <span lang="es">Hacia dónde va</span>
       </h2>
       <p class="roadmap__lede">
-        <span lang="en">Published today is <strong>2.2.0</strong> (208 MCP tools / 178 CLI commands) — 18 MCP tools listed by default, cutting on music, spoken direction to an edit plan, offline mode, and a local Chrome Companion extension, on top of aligned operator routes, bounded input validation, durable quality checkpoints, and the approved KinoCut identity.</span>
-        <span lang="es">Hoy está publicada la <strong>2.2.0</strong> (208 herramientas MCP / 178 comandos CLI): 18 herramientas MCP listadas por defecto, corte al ritmo de la música, dirección hablada a un plan de edición, modo sin conexión y una extensión local Chrome Companion, sobre rutas de operador alineadas, validación de entradas acotada, controles de calidad duraderos y la identidad aprobada de KinoCut.</span>
+        <span lang="en">Published today is <strong>2.4.0</strong> (210 MCP tools / 179 CLI commands) — 18 MCP tools listed by default, compiled single-pass repurposing, editorial highlight selection, word-timed animated ASS captions with pixel ink QA, closed <code>video_qc_ops</code>, <code>kino doctor --for</code>, and live Hermes Desktop Studio cards.</span>
+        <span lang="es">Hoy está publicada la <strong>2.4.0</strong> (210 herramientas MCP / 179 comandos CLI): 18 herramientas MCP listadas por defecto, repurpose compilado en una pasada, selección editorial de highlights, subtítulos ASS animados palabra por palabra con QA de tinta, <code>video_qc_ops</code> cerrado, <code>kino doctor --for</code> y tarjetas en vivo de Hermes Desktop Studio.</span>
       </p>
       <ol>
         <li>
@@ -695,20 +806,21 @@
             <span lang="en">published</span><span lang="es">publicado</span>
           </span>
           <p><strong>
-            <span lang="en">1.15.0: first-class Windows MCP and honest <code>--mcp</code> / doctor diagnostics.</span>
-            <span lang="es">1.15.0: MCP de Windows de primera clase y diagnósticos honestos de <code>--mcp</code> / doctor.</span></strong>
-            <span lang="en">Same 196/167 surface as 1.14.1 (360 assembly, intent/watching/TE). A stitched equirect MP4 becomes a reviewable two-cam edit (split / switch / PiP / single) without a new MCP name. Raw <code>.insv</code> / GoPro <code>.360</code> stay rejected. Full-episode sound claims still require human and cross-platform evidence.</span>
-            <span lang="es">Misma superficie 196/167 que 1.14.1 (ensamblaje 360, intent/watching/TE). Un MP4 equirectangular ya stitched se convierte en un edit de dos cámaras revisable (split / switch / PiP / single) sin un nombre MCP nuevo. Se rechazan <code>.insv</code> y GoPro <code>.360</code>. Las afirmaciones de audio de episodio completo aún requieren evidencia humana y multiplataforma.</span>
+            <span lang="en">2.4.0: compiled repurpose, pixel-verified captions &amp; Desktop Studio.</span>
+            <span lang="es">2.4.0: repurpose compilado, subtítulos verificados por píxel y Desktop Studio.</span></strong>
+            <span lang="en">Unifies <code>kino repurpose</code>, <code>video_shorts</code>, and <code>shorts_render</code> onto one encode per variant, adds blinded A/B HTML review UI, enforces <code>9:16</code> / <code>16:9</code> / <code>1:1</code> caption ink checks, and retains stitched 360 dual-cam assembly (<code>.insv</code> / GoPro <code>.360</code> stay rejected).</span>
+            <span lang="es">Unifica <code>kino repurpose</code>, <code>video_shorts</code> y <code>shorts_render</code> en una codificación por variante, suma revisión A/B a ciegas en HTML, exige QA de tinta en <code>9:16</code> / <code>16:9</code> / <code>1:1</code> y conserva el ensamblaje 360 de dos cámaras (<code>.insv</code> / GoPro <code>.360</code> siguen rechazados).</span>
           </p>
         </li>
         <li>
           <span class="take">
-            <span lang="en">development tip</span><span lang="es">punta de desarrollo</span>
+            <span lang="en">2.5.0 rc</span><span lang="es">2.5.0 rc</span>
           </span>
           <p><strong>
-            <span lang="en">Durable editing substrate.</span><span lang="es">Sustrato de edición durable.</span></strong>
-            <span lang="en">Projects, content-addressed assets, resumable render jobs, lineage receipts, semantic selections, reusable recipes, and kernel-backed repurposing are implemented on <code>master</code>. They wrap the existing workflow engine; they do not replace it.</span>
-            <span lang="es">Proyectos, activos por contenido, trabajos reanudables, recibos de linaje, selecciones semánticas, recetas reutilizables y repurpose respaldado por el kernel están implementados en <code>master</code>. Envuelven el motor de flujos existente; no lo reemplazan.</span>
+            <span lang="en">Cinema-Glass GUI, <code>O(1)</code> streaming sinks &amp; multi-host parity.</span>
+            <span lang="es">GUI Cinema-Glass, sinks <code>O(1)</code> en streaming y paridad multi-host.</span></strong>
+            <span lang="en">Prepared on <code>master</code> (210 MCP / 180 CLI adding <code>kino theme</code>): six offline Cinema-Glass surfaces, live Omarchy sync, Claude/Codex repo marketplaces, <code>186.76x–1,716.79x</code> peak RAM drops, <code>45.20x</code> vectorized DSP, <code>-35.2%</code> compact MCP schemas, and durable reversible voice-editing sessions.</span>
+            <span lang="es">Preparado en <code>master</code> (210 MCP / 180 CLI sumando <code>kino theme</code>): seis superficies Cinema-Glass offline, sincronía con Omarchy, marketplaces de Claude/Codex, caídas de RAM pico de <code>186.76x–1,716.79x</code>, DSP vectorizado <code>45.20x</code>, esquemas MCP <code>-35.2%</code> y sesiones de edición por voz reversibles.</span>
           </p>
         </li>
         <li>
@@ -790,8 +902,8 @@
         <details>
           <summary><span lang="en">Was it called mcp-video?</span><span lang="es">¿Se llamaba mcp-video?</span></summary>
           <p>
-            <span lang="en">Yes. Kinocut 1.7.0 was the rename; current is 2.2.0. Compatibility package <code>mcp-video==1.6.24</code> installs <code>kinocut==2.2.0</code>. Compatibility entry points, imports, environment variables, and receipt keys remain supported on the 1.14.x line.</span>
-            <span lang="es">Sí. Kinocut 1.7.0 fue el renombre; la publicada actual es 2.2.0. El paquete de compatibilidad <code>mcp-video==1.6.24</code> instala <code>kinocut==2.2.0</code>. Los puntos de compatibilidad, imports, variables de entorno y claves de recibo se mantienen en la línea 1.14.x.</span>
+            <span lang="en">Yes. Kinocut 1.7.0 was the rename; current is 2.4.0. Compatibility package <code>mcp-video==1.6.27</code> installs <code>kinocut==2.4.0</code>. Compatibility entry points, imports, environment variables, and receipt keys remain supported.</span>
+            <span lang="es">Sí. Kinocut 1.7.0 fue el renombre; la publicada actual es 2.4.0. El paquete de compatibilidad <code>mcp-video==1.6.27</code> instala <code>kinocut==2.4.0</code>. Los puntos de compatibilidad, imports, variables de entorno y claves de recibo se mantienen.</span>
           </p>
         </details>
       </div>

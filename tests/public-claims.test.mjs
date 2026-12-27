@@ -7,13 +7,13 @@ import { fileURLToPath } from "node:url";
 import test from "node:test";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const publishedVersion = "2.4.0";
-const publishedDate = "2026-12-12";
+const publishedVersion = "2.5.0";
+const publishedDate = "2026-12-26";
 const publishedMcp = "210";
-const publishedCli = "179";
+const publishedCli = "180";
 const publishedDefaultMcp = "18";
-const shimVersion = "1.6.27";
-// Published counts follow the verified Kinocut 2.4.0 release (KINOCUT_TOOLS=all).
+const shimVersion = "1.6.28";
+// Published counts follow the verified Kinocut 2.5.0 release (KINOCUT_TOOLS=all).
 const versionPattern = publishedVersion.replaceAll(".", "\\.");
 
 test("current public surfaces agree on published and development claims", () => {
@@ -33,7 +33,7 @@ test("current public surfaces agree on published and development claims", () => 
   assert.match(llms, new RegExp(`Latest published release:\\*\\* ${versionPattern} \\(${publishedDate}\\)`));
   assert.doesNotMatch(llms, /1\.15\.2 \(2026-09-24\)/);
   assert.match(llms, new RegExp(`Published surface:\\*\\* ${publishedMcp} MCP tools / ${publishedCli} CLI commands \\(${publishedDefaultMcp} MCP tools listed by default\\)`));
-  assert.match(llms, /Development-tip:\*\* 2\.5\.0 release candidate on `master` \(not yet published\): 210 MCP tools \/ 180 CLI commands/);
+  assert.match(llms, /Development-tip:\*\* equals the published release \(2\.5\.0; no further release candidate yet\): 210 MCP tools \/ 180 CLI commands/);
   assert.match(llms, new RegExp(`${shimVersion.replaceAll(".", "\\.")} shim installs kinocut ${versionPattern}`));
   assert.doesNotMatch(llms, /1\.6\.11 shim/);
   assert.match(llms, /kinocut\.dev\/bench\.html/);
@@ -53,9 +53,9 @@ test("current public surfaces agree on published and development claims", () => 
     assert.doesNotMatch(body, /1\.8\.0|142 MCP|142 herramientas|121 CLI/, `${name} contains a stale current claim`);
   }
 
-  // Previous cuts (2.2.0, 1.16.5) are history only (changelog.html keeps dated "Previous" rows).
+  // Previous cuts (2.4.0, 2.2.0, 1.16.5) are history only (changelog.html keeps dated "Previous" rows).
   for (const [name, body] of [["index.html", index], ["llms.txt", llms], ["es-content.html", spanish]]) {
-    assert.doesNotMatch(body, /1\.16\.5|205 MCP|205 structured|205 herramientas|\+ 205 tools|177 CLI|177 comandos|2\.2\.0|208 MCP|208 structured|208 herramientas|\+ 208 tools|178 CLI|178 comandos|1\.6\.24/, `${name} still carries a claim from a superseded cut`);
+    assert.doesNotMatch(body, /1\.16\.5|205 MCP|205 structured|205 herramientas|\+ 205 tools|177 CLI|177 comandos|2\.2\.0|208 MCP|208 structured|208 herramientas|\+ 208 tools|178 CLI|178 comandos|1\.6\.24|179 CLI|179 comandos|1\.6\.27/, `${name} still carries a claim from a superseded cut`);
   }
 
   for (const name of readdirSync(root).filter((candidate) => candidate.endsWith(".html"))) {

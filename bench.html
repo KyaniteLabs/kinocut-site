@@ -29,7 +29,7 @@
   <header class="doc-top wrap">
     <a class="doc-brand" href="/" aria-label="KinoCut home"><img class="brand-mark" src="/img/brand/kinocut-approved-512.png" width="28" height="28" alt="" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4283 800" width="102" height="20" aria-hidden="true" focusable="false" data-brand-typeface="Chakra Petch Bold"><g xmlns="http://www.w3.org/2000/svg" id="font-derived-lettering" fill="currentColor" transform="translate(-15 750) scale(1 -1)"><path id="glyph-0-K" d="M65 700H201V407H307L476 700H629L424 351L646 0H490L306 291H201V0H65Z" transform="translate(0 0)" /><path id="glyph-1-I" d="M70 700H206V0H70Z" transform="translate(651 0)" /><path id="glyph-2-N" d="M65 700H187L499 225H501V700H632V0H510L198 474H196V0H65Z" transform="translate(927 0)" /><path id="glyph-3-O" d="M55 115V585L170 700H530L645 585V115L530 0H170ZM458 116 509 167V533L458 584H242L191 533V167L242 116Z" transform="translate(1624 0)" /><path id="glyph-4-C" d="M55 115V585L170 700H512L625 587V480H489V537L442 584H242L191 533V167L242 116H442L489 163V220H625V113L512 0H170Z" transform="translate(2324 0)" /><path id="glyph-5-U" d="M65 120V700H201V167L252 116H448L499 167V700H635V120L515 0H185Z" transform="translate(2979 0)" /><path id="glyph-6-T" d="M224 585H15V700H569V585H360V0H224Z" transform="translate(3679 0)" /></g></svg></a>
     <div class="doc-meta" role="group" aria-label="Status">
-      <span class="chip chip--trust">2.4.0 published</span>
+      <span class="chip chip--trust">2.5.0 published</span>
       <span class="chip">local-first</span>
       <a class="chip chip--pending" href="/receipt.html">human review</a>
     </div>
@@ -96,23 +96,23 @@
         <li><strong>Honesty notes:</strong> n=12, one run per cell. Frontier hosted models were not run (no credential used; we do not fabricate reference rows). The bench also caught a real Kinocut bug — a trim end-time semantics flaw (K-1) that cost the Kinocut arm the trim task on capable seats; it is <a href="/changelog.html">fixed in 1.15.2</a> (absolute end times now convert explicitly). ASR/transcription and GPU-heavy renders were out of scope for the headless loop.</li>
       </ul>
 
-      <h2 id="v25-engine">2.5.0 RC streaming sink &amp; vector DSP benchmarks</h2>
-      <p>Measured on Apple Silicon (Python 3.14.6, FFmpeg 9.1) on the <code>master</code> release candidate (not yet published to PyPI; published baseline remains <strong>2.4.0</strong>). Outputs are bit-exact or policy-equivalent, with pure-Python fallbacks preserved when NumPy is absent. Ratios describe identical fixtures before and after. <a href="/v2-5.html">See visual tour &amp; release film →</a></p>
+      <h2 id="v25-engine">2.5.0 streaming sink &amp; vector DSP benchmarks</h2>
+      <p>Measured on Apple Silicon (Python 3.14.6, FFmpeg 9.1) on the published <strong>2.5.0</strong> release (baseline before it: <strong>2.4.0</strong>). Outputs are bit-exact or policy-equivalent, with pure-Python fallbacks preserved when NumPy is absent. Ratios describe identical fixtures before and after. <a href="/v2-5.html">See visual tour &amp; release film →</a></p>
       <section class="delta-bars" aria-label="Kinocut 2.5.0 before and after telemetry">
         <div class="delta-row">
           <div class="delta-row__head"><span class="delta-row__title">Highlight RMS peak RAM</span><span class="delta-row__gain">1,716.79x less RAM</span></div>
           <div class="delta-track"><span>2.4.0</span><svg class="delta-track__svg" viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="1" width="200" height="8" rx="1" fill="rgba(148,168,176,0.38)" /></svg><span class="delta-track__val">379.0 MiB</span></div>
-          <div class="delta-track delta-track--after"><span>2.5.0 RC</span><svg class="delta-track__svg" viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="1" width="200" height="8" rx="1" fill="rgba(255,255,255,0.05)" /><rect x="0" y="1" width="2" height="8" rx="1" fill="#52d3aa" /></svg><span class="delta-track__val">0.22 MiB</span></div>
+          <div class="delta-track delta-track--after"><span>2.5.0</span><svg class="delta-track__svg" viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="1" width="200" height="8" rx="1" fill="rgba(255,255,255,0.05)" /><rect x="0" y="1" width="2" height="8" rx="1" fill="#52d3aa" /></svg><span class="delta-track__val">0.22 MiB</span></div>
         </div>
         <div class="delta-row">
           <div class="delta-row__head"><span class="delta-row__title">3-sink FFmpeg aggregate peak heap</span><span class="delta-row__gain">186.76x less RAM</span></div>
           <div class="delta-track"><span>2.4.0</span><svg class="delta-track__svg" viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="1" width="200" height="8" rx="1" fill="rgba(148,168,176,0.38)" /></svg><span class="delta-track__val">578.3 MiB</span></div>
-          <div class="delta-track delta-track--after"><span>2.5.0 RC</span><svg class="delta-track__svg" viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="1" width="200" height="8" rx="1" fill="rgba(255,255,255,0.05)" /><rect x="0" y="1" width="2" height="8" rx="1" fill="#52d3aa" /></svg><span class="delta-track__val">3.1 MiB</span></div>
+          <div class="delta-track delta-track--after"><span>2.5.0</span><svg class="delta-track__svg" viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="1" width="200" height="8" rx="1" fill="rgba(255,255,255,0.05)" /><rect x="0" y="1" width="2" height="8" rx="1" fill="#52d3aa" /></svg><span class="delta-track__val">3.1 MiB</span></div>
         </div>
         <div class="delta-row">
           <div class="delta-row__head"><span class="delta-row__title">9-kernel audio/mix/BPM DSP aggregate</span><span class="delta-row__gain">45.20x faster</span></div>
           <div class="delta-track"><span>2.4.0</span><svg class="delta-track__svg" viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="1" width="200" height="8" rx="1" fill="rgba(148,168,176,0.38)" /></svg><span class="delta-track__val">3,827 ms</span></div>
-          <div class="delta-track delta-track--after"><span>2.5.0 RC</span><svg class="delta-track__svg" viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="1" width="200" height="8" rx="1" fill="rgba(255,255,255,0.05)" /><rect x="0" y="1" width="4.4" height="8" rx="1" fill="#52d3aa" /></svg><span class="delta-track__val">84.7 ms</span></div>
+          <div class="delta-track delta-track--after"><span>2.5.0</span><svg class="delta-track__svg" viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="1" width="200" height="8" rx="1" fill="rgba(255,255,255,0.05)" /><rect x="0" y="1" width="4.4" height="8" rx="1" fill="#52d3aa" /></svg><span class="delta-track__val">84.7 ms</span></div>
         </div>
         <div class="delta-row">
           <div class="delta-row__head"><span class="delta-row__title">Full 210-tool MCP <code>tools/list</code></span><span class="delta-row__gain">−35.2% compact</span></div>

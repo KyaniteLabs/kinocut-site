@@ -8,7 +8,7 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>What’s New in Kinocut 2.5.0 — Visual Tour &amp; Release Film</title>
-  <meta name="description" content="Visual before-and-after tour of Kinocut 2.5.0 RC: all 10 Edit-Bay Cinema-Glass surfaces including live Omarchy sync, real-capture 2.5.0 release film, and zero-baseline memory, DSP, token, and CI gains.">
+  <meta name="description" content="Visual before-and-after tour of Kinocut 2.5.0: all 10 Edit-Bay Cinema-Glass surfaces including live Omarchy sync, real-capture 2.5.0 release film, and zero-baseline memory, DSP, token, and CI gains.">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#05070b">
   <meta name="color-scheme" content="dark">
@@ -29,8 +29,8 @@
   <header class="doc-top wrap">
     <a class="doc-brand" href="/" aria-label="KinoCut home"><img class="brand-mark" src="/img/brand/kinocut-approved-512.png" width="28" height="28" alt="" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4283 800" width="102" height="20" aria-hidden="true" focusable="false" data-brand-typeface="Chakra Petch Bold"><g xmlns="http://www.w3.org/2000/svg" id="font-derived-lettering" fill="currentColor" transform="translate(-15 750) scale(1 -1)"><path id="glyph-0-K" d="M65 700H201V407H307L476 700H629L424 351L646 0H490L306 291H201V0H65Z" transform="translate(0 0)" /><path id="glyph-1-I" d="M70 700H206V0H70Z" transform="translate(651 0)" /><path id="glyph-2-N" d="M65 700H187L499 225H501V700H632V0H510L198 474H196V0H65Z" transform="translate(927 0)" /><path id="glyph-3-O" d="M55 115V585L170 700H530L645 585V115L530 0H170ZM458 116 509 167V533L458 584H242L191 533V167L242 116Z" transform="translate(1624 0)" /><path id="glyph-4-C" d="M55 115V585L170 700H512L625 587V480H489V537L442 584H242L191 533V167L242 116H442L489 163V220H625V113L512 0H170Z" transform="translate(2324 0)" /><path id="glyph-5-U" d="M65 120V700H201V167L252 116H448L499 167V700H635V120L515 0H185Z" transform="translate(2979 0)" /><path id="glyph-6-T" d="M224 585H15V700H569V585H360V0H224Z" transform="translate(3679 0)" /></g></svg></a>
     <div class="doc-meta" role="group" aria-label="Status">
-      <span class="chip chip--trust">2.4.0 published</span>
-      <span class="chip">2.5.0 rc · visual tour</span>
+      <span class="chip chip--trust">2.5.0 published</span>
+      <span class="chip">2.5.0 · visual tour</span>
       <a class="chip chip--pending" href="/receipt.html">human review</a>
     </div>
     <nav class="doc-nav" aria-label="Primary">
@@ -64,12 +64,12 @@
 
   <main id="main" class="wrap doc-main doc-main--wide">
     <p class="doc-lang">Language <a href="/v2-5.html" aria-current="true">EN</a> <a href="/es-content.html">ES</a></p>
-    <div class="doc-rail" aria-hidden="true"><span class="doc-rail__gate">2.5.0 RC</span><span></span></div>
+    <div class="doc-rail" aria-hidden="true"><span class="doc-rail__gate">2.5.0</span><span></span></div>
 
     <div class="doc-callout doc-callout--trust">
-      <strong>Release candidate preview (not yet published to PyPI):</strong>
-      published package remains <strong>2.4.0</strong> (210 MCP / 179 CLI; <code>mcp-video==1.6.27</code>).
-      Everything shown below runs on <code>master</code> (210 MCP / 180 CLI adding <code>kino theme</code>).
+      <strong>Published in 2.5.0 (2026-12-26):</strong>
+      the package is on PyPI, npm and the official MCP Registry (<code>mcp-video==1.6.28</code> pins it).
+      Everything shown below ships in the published 2.5.0 package (210 MCP / 180 CLI with <code>kino theme</code>).
     </div>
 
     <h1>What visually improved in Kinocut 2.5.0</h1>
@@ -93,9 +93,9 @@
       <figcaption>56s · 1280×720 · H.264/AAC −14 LUFS · real UI screen captures composed in HyperFrames + gated by kino 2.5.0 release-checkpoint</figcaption>
     </figure>
 
-    <h2 id="before-after">Architecture shift: 2.4.0 vs 2.5.0 RC</h2>
+    <h2 id="before-after">Architecture shift: 2.4.0 vs 2.5.0</h2>
     <div class="table-wrap"><table>
-      <thead><tr><th>Surface layer</th><th>Before (2.4.0)</th><th>In 2.5.0 RC (<code>master</code>)</th></tr></thead>
+      <thead><tr><th>Surface layer</th><th>Before (2.4.0)</th><th>In 2.5.0</th></tr></thead>
       <tbody>
         <tr><td>Visual system</td><td>Separate flat HTML styles per review tool</td><td>Unified <code>D0..D4</code> thin-membrane glass, <code>48px</code> etch grid, live video-bleed backlight</td></tr>
         <tr><td>Theme engine</td><td>Static dark colors only</td><td><code>kino theme</code>: <code>01 Calcite</code>, <code>02 Edit Bay</code>, <code>03 Safelight</code>, Light/Dark, <code>.kc-solid</code>, live Omarchy sync</td></tr>
@@ -112,22 +112,22 @@
       <div class="delta-row">
         <div class="delta-row__head"><span class="delta-row__title">Highlight RMS peak RAM (<code>highlight_discovery</code>)</span><span class="delta-row__gain">1,716.79x less RAM · 62.63x faster</span></div>
         <div class="delta-track"><span>2.4.0</span><svg class="delta-track__svg" viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="1" width="200" height="8" rx="1" fill="rgba(148,168,176,0.38)" /></svg><span class="delta-track__val">379.0 MiB</span></div>
-        <div class="delta-track delta-track--after"><span>2.5.0 RC</span><svg class="delta-track__svg" viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="1" width="200" height="8" rx="1" fill="rgba(255,255,255,0.05)" /><rect x="0" y="1" width="2" height="8" rx="1" fill="#52d3aa" /></svg><span class="delta-track__val">0.22 MiB</span></div>
+        <div class="delta-track delta-track--after"><span>2.5.0</span><svg class="delta-track__svg" viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="1" width="200" height="8" rx="1" fill="rgba(255,255,255,0.05)" /><rect x="0" y="1" width="2" height="8" rx="1" fill="#52d3aa" /></svg><span class="delta-track__val">0.22 MiB</span></div>
       </div>
       <div class="delta-row">
         <div class="delta-row__head"><span class="delta-row__title">3-sink FFmpeg aggregate peak heap</span><span class="delta-row__gain">186.76x less RAM</span></div>
         <div class="delta-track"><span>2.4.0</span><svg class="delta-track__svg" viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="1" width="200" height="8" rx="1" fill="rgba(148,168,176,0.38)" /></svg><span class="delta-track__val">578.3 MiB</span></div>
-        <div class="delta-track delta-track--after"><span>2.5.0 RC</span><svg class="delta-track__svg" viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="1" width="200" height="8" rx="1" fill="rgba(255,255,255,0.05)" /><rect x="0" y="1" width="2" height="8" rx="1" fill="#52d3aa" /></svg><span class="delta-track__val">3.1 MiB</span></div>
+        <div class="delta-track delta-track--after"><span>2.5.0</span><svg class="delta-track__svg" viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="1" width="200" height="8" rx="1" fill="rgba(255,255,255,0.05)" /><rect x="0" y="1" width="2" height="8" rx="1" fill="#52d3aa" /></svg><span class="delta-track__val">3.1 MiB</span></div>
       </div>
       <div class="delta-row">
         <div class="delta-row__head"><span class="delta-row__title">9-kernel audio/mix/BPM DSP aggregate</span><span class="delta-row__gain">45.20x faster · 18.63x less RAM</span></div>
         <div class="delta-track"><span>2.4.0</span><svg class="delta-track__svg" viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="1" width="200" height="8" rx="1" fill="rgba(148,168,176,0.38)" /></svg><span class="delta-track__val">3,827 ms</span></div>
-        <div class="delta-track delta-track--after"><span>2.5.0 RC</span><svg class="delta-track__svg" viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="1" width="200" height="8" rx="1" fill="rgba(255,255,255,0.05)" /><rect x="0" y="1" width="4.4" height="8" rx="1" fill="#52d3aa" /></svg><span class="delta-track__val">84.7 ms</span></div>
+        <div class="delta-track delta-track--after"><span>2.5.0</span><svg class="delta-track__svg" viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="1" width="200" height="8" rx="1" fill="rgba(255,255,255,0.05)" /><rect x="0" y="1" width="4.4" height="8" rx="1" fill="#52d3aa" /></svg><span class="delta-track__val">84.7 ms</span></div>
       </div>
       <div class="delta-row">
         <div class="delta-row__head"><span class="delta-row__title">Revideo warm dependency cache</span><span class="delta-row__gain">300.20x faster · 76.42x less RAM</span></div>
         <div class="delta-track"><span>2.4.0</span><svg class="delta-track__svg" viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="1" width="200" height="8" rx="1" fill="rgba(148,168,176,0.38)" /></svg><span class="delta-track__val">109.0 ms</span></div>
-        <div class="delta-track delta-track--after"><span>2.5.0 RC</span><svg class="delta-track__svg" viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="1" width="200" height="8" rx="1" fill="rgba(255,255,255,0.05)" /><rect x="0" y="1" width="2" height="8" rx="1" fill="#52d3aa" /></svg><span class="delta-track__val">0.36 ms</span></div>
+        <div class="delta-track delta-track--after"><span>2.5.0</span><svg class="delta-track__svg" viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="1" width="200" height="8" rx="1" fill="rgba(255,255,255,0.05)" /><rect x="0" y="1" width="2" height="8" rx="1" fill="#52d3aa" /></svg><span class="delta-track__val">0.36 ms</span></div>
       </div>
       <div class="delta-row">
         <div class="delta-row__head"><span class="delta-row__title">Full 210-tool MCP <code>tools/list</code> payload</span><span class="delta-row__gain">−35.2% compact · ~17.3k fewer tokens/turn</span></div>
@@ -149,7 +149,7 @@
       <img src="/img/v25/01-edit-bay-projection-gate.webp" width="1600" height="1000" alt="Kinocut 2.5.0 Edit Bay Dark projection-gate review screen showing 1.85:1 sprocket rails, live amber bleed, and gate telemetry">
       <div class="surface-plate__diff">
         <div><strong>Before 2.4.0</strong>Flat generic dark HTML wrapper with browser-default video controls and stock mono labels.</div>
-        <div><strong class="new-tag">In 2.5.0 RC</strong>Sprocket-rail 1.85:1 projection gate, live video-bleed backlight, custom frosted transport dock, and aligned gate telemetry.</div>
+        <div><strong class="new-tag">In 2.5.0</strong>Sprocket-rail 1.85:1 projection gate, live video-bleed backlight, custom frosted transport dock, and aligned gate telemetry.</div>
       </div>
     </figure>
 
@@ -158,7 +158,7 @@
       <img src="/img/v25/02-ab-split-wipe.webp" width="1600" height="1000" alt="Kinocut 2.5.0 blinded A/B split-wipe comparator splitting warm and cool grades behind a glowing seam">
       <div class="surface-plate__diff">
         <div><strong>Before 2.4.0</strong>Separate stacked previews with no optical seam or structured blinded defect tagging.</div>
-        <div><strong class="new-tag">In 2.5.0 RC</strong>Interactive split-wipe seam, dual-channel audio A/B switch, 4×2 defect notes grid, and distinct Prefer A / Tie / Prefer B controls.</div>
+        <div><strong class="new-tag">In 2.5.0</strong>Interactive split-wipe seam, dual-channel audio A/B switch, 4×2 defect notes grid, and distinct Prefer A / Tie / Prefer B controls.</div>
       </div>
     </figure>
 
@@ -167,7 +167,7 @@
       <img src="/img/v25/03-audition-deck.webp" width="1600" height="1000" alt="Kinocut 2.5.0 Safelight Dark audio audition deck with Mix A dialogue, Mix B score swell, Mix C atmosphere waveforms, and equal-step LUFS meters">
       <div class="surface-plate__diff">
         <div><strong>Before 2.4.0</strong>Plain audio player tags without per-stem waveform comparison or calibrated loudness scales.</div>
-        <div><strong class="new-tag">In 2.5.0 RC</strong>Procedural per-stem waveforms, equal-step LUFS meters (−14.2 / −16.8 / −19.4 LUFS), and a unified darkroom transport dock.</div>
+        <div><strong class="new-tag">In 2.5.0</strong>Procedural per-stem waveforms, equal-step LUFS meters (−14.2 / −16.8 / −19.4 LUFS), and a unified darkroom transport dock.</div>
       </div>
     </figure>
 
@@ -176,7 +176,7 @@
       <img src="/img/v25/04-desktop-studio.webp" width="1600" height="924" alt="Kinocut 2.5.0 Hermes Desktop Studio showing 9:16 crop safe zone, 92% caption limit line, theme switcher, render queue, and QC activity">
       <div class="surface-plate__diff">
         <div><strong>Before 2.4.0</strong>Sparse preview drawer without nested vertical safe-zone guides or unified theme/density controls.</div>
-        <div><strong class="new-tag">In 2.5.0 RC</strong>Host-tokenized drawer with 9:16 crop, nested safe zone, 78%/90%/92% caption limit line, live theme switcher, and QC activity log.</div>
+        <div><strong class="new-tag">In 2.5.0</strong>Host-tokenized drawer with 9:16 crop, nested safe zone, 78%/90%/92% caption limit line, live theme switcher, and QC activity log.</div>
       </div>
     </figure>
 
@@ -185,7 +185,7 @@
       <img src="/img/v25/05-popup-trio.webp" width="1600" height="844" alt="Three Kinocut 2.5.0 Chrome MV3 Companion popups showing 01 Calcite Light, 02 Edit Bay Dark, and 03 Safelight Dark with Bay Inspector open">
       <div class="surface-plate__diff">
         <div><strong>Before 2.4.0</strong>Single un-themed popup disconnected from CLI/desktop theme configuration.</div>
-        <div><strong class="new-tag">In 2.5.0 RC</strong>Three bay grades plus Bay Inspector (<code>B</code>) syncing bidirectionally with <code>theme.json</code> via Native Messaging and offline storage.</div>
+        <div><strong class="new-tag">In 2.5.0</strong>Three bay grades plus Bay Inspector (<code>B</code>) syncing bidirectionally with <code>theme.json</code> via Native Messaging and offline storage.</div>
       </div>
     </figure>
 
@@ -194,7 +194,7 @@
       <img src="/img/v25/06-review-card.webp" width="1600" height="754" alt="Kinocut 2.5.0 compact Video Receipt inline review card in 03 Safelight showing 16:9 gate player, 2x2 moonlit contact sheet, and Approve/Recheck/Adjust buttons">
       <div class="surface-plate__diff">
         <div><strong>Before 2.4.0</strong>Basic unstyled card risking truncation past the 480 KB preview cap on long paths.</div>
-        <div><strong class="new-tag">In 2.5.0 RC</strong>Compact Cinema-Glass card under 4 KB CSS with 2×2 matched-grade contact sheet, full 64-hex <code>sha256</code> receipt binding, and action bar.</div>
+        <div><strong class="new-tag">In 2.5.0</strong>Compact Cinema-Glass card under 4 KB CSS with 2×2 matched-grade contact sheet, full 64-hex <code>sha256</code> receipt binding, and action bar.</div>
       </div>
     </figure>
 
@@ -203,7 +203,7 @@
       <img src="/img/v25/07-light-bay-inspector.webp" width="1600" height="1000" alt="Kinocut 2.5.0 Edit Bay Light mode with frosted Bay Inspector drawer open showing theme picker, Light/Dark/Auto, Emulsion Density, Halation Sheen, and Solid Readability toggle">
       <div class="surface-plate__diff">
         <div><strong>Before 2.4.0</strong>Dark-only review pages with no user-adjustable density, halation, or opaque fallback toggle.</div>
-        <div><strong class="new-tag">In 2.5.0 RC</strong>Warm parchment light polarity with frosted <code>D4</code> Bay Inspector, live density/halation controls, and <code>.kc-solid</code> mode clearing WCAG floors.</div>
+        <div><strong class="new-tag">In 2.5.0</strong>Warm parchment light polarity with frosted <code>D4</code> Bay Inspector, live density/halation controls, and <code>.kc-solid</code> mode clearing WCAG floors.</div>
       </div>
     </figure>
 
@@ -212,7 +212,7 @@
       <img src="/img/v25/08-safelight-projection.webp" width="1600" height="1000" alt="Kinocut 2.5.0 Safelight Fixer Dark 650nm oxblood ruby darkroom projection gate with moonlit footage">
       <div class="surface-plate__diff">
         <div><strong>Before 2.4.0</strong>No low-eye-strain darkroom grade option for late-night color or QC sessions.</div>
-        <div><strong class="new-tag">In 2.5.0 RC</strong>True 650nm oxblood ruby base with high-contrast scrubber rim, magenta reticles, and zero cool-hue ambient bleed.</div>
+        <div><strong class="new-tag">In 2.5.0</strong>True 650nm oxblood ruby base with high-contrast scrubber rim, magenta reticles, and zero cool-hue ambient bleed.</div>
       </div>
     </figure>
 
@@ -221,7 +221,7 @@
       <img src="/img/v25/09-calcite-standby.webp" width="1600" height="1000" alt="Kinocut 2.5.0 Calcite Dark standby state showing centered 1.85:1 open-gate brackets, optical ring, and disabled transport controls">
       <div class="surface-plate__diff">
         <div><strong>Before 2.4.0</strong>Empty black box with developer instructions and live-looking dead buttons.</div>
-        <div><strong class="new-tag">In 2.5.0 RC</strong>Lit neutral-monochrome open-gate 1.85:1 reticle, clear standby copy, and properly disabled transport controls.</div>
+        <div><strong class="new-tag">In 2.5.0</strong>Lit neutral-monochrome open-gate 1.85:1 reticle, clear standby copy, and properly disabled transport controls.</div>
       </div>
     </figure>
 
@@ -230,13 +230,13 @@
       <img src="/img/v25/10-omarchy-live-sync.webp" width="1600" height="860" alt="Kinocut 2.5.0 live Omarchy theme sync showing real tokyo-night colors.toml mapped to ecn2-bath dark beside the live review bay iframe">
       <div class="surface-plate__diff">
         <div><strong>Before 2.4.0</strong>Static theme colors with no Arch / Hyprland desktop sync.</div>
-        <div><strong class="new-tag">In 2.5.0 RC</strong>Bounded read-only detection mapping <code>tokyo-night</code> → <code>02 Edit Bay Dark</code>, <code>kanagawa</code> → <code>03 Safelight Dark</code>, and <code>catppuccin-latte</code> → <code>01 Calcite Light</code>.</div>
+        <div><strong class="new-tag">In 2.5.0</strong>Bounded read-only detection mapping <code>tokyo-night</code> → <code>02 Edit Bay Dark</code>, <code>kanagawa</code> → <code>03 Safelight Dark</code>, and <code>catppuccin-latte</code> → <code>01 Calcite Light</code>.</div>
       </div>
     </figure>
 
     <h2>Links</h2>
     <ul>
-      <li><a href="https://github.com/KyaniteLabs/kinocut/blob/master/docs/status/2026-12-26-2.5.0-release-notes.md">Full 2.5.0 RC release notes (GitHub)</a></li>
+      <li><a href="https://github.com/KyaniteLabs/kinocut/blob/master/docs/status/2026-12-26-2.5.0-release-notes.md">Full 2.5.0 release notes (GitHub)</a></li>
       <li><a href="/bench.html#v25-engine">17-row benchmark table</a></li>
       <li><a href="/changelog.html">Changelog</a> · <a href="/install.html">Install</a> · <a href="/integrations.html">Multi-host integrations</a></li>
     </ul>

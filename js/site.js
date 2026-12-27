@@ -60,4 +60,38 @@
   }, { passive: true });
 
   update();
+
+  // ---- interactive 2.5.0 bay viewer channel switcher ----
+  document.querySelectorAll("[data-bay-viewer]").forEach(function (viewer) {
+    var tabs = Array.prototype.slice.call(viewer.querySelectorAll('[role="tab"]'));
+    var panels = Array.prototype.slice.call(viewer.querySelectorAll('[role="tabpanel"]'));
+
+    function activate(targetTab, focusTab) {
+      var id = targetTab.getAttribute("aria-controls");
+      tabs.forEach(function (t) {
+        var on = t === targetTab;
+        t.setAttribute("aria-selected", String(on));
+        t.setAttribute("tabindex", on ? "0" : "-1");
+      });
+      panels.forEach(function (p) {
+        if (p.id === id) p.removeAttribute("hidden");
+        else p.setAttribute("hidden", "");
+      });
+      if (focusTab) targetTab.focus();
+    }
+
+    tabs.forEach(function (tab, idx) {
+      tab.addEventListener("click", function () { activate(tab, false); });
+      tab.addEventListener("keydown", function (ev) {
+        var next = idx;
+        if (ev.key === "ArrowRight") next = (idx + 1) % tabs.length;
+        else if (ev.key === "ArrowLeft") next = (idx - 1 + tabs.length) % tabs.length;
+        else if (ev.key === "Home") next = 0;
+        else if (ev.key === "End") next = tabs.length - 1;
+        else return;
+        ev.preventDefault();
+        activate(tabs[next], true);
+      });
+    });
+  });
 })();

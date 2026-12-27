@@ -159,6 +159,30 @@
         "mainEntityOfPage": "https://kinocut.dev/#showcase"
       },
       {
+        "@type": "VideoObject",
+        "@id": "https://kinocut.dev/#v25-promo-video",
+        "name": "Kinocut 2.5.0 release film — Edit-Bay Cinema-Glass & streaming vector engine",
+        "description": "Voiced release film for Kinocut 2.5.0 RC featuring real screen captures of all Edit-Bay Cinema-Glass surfaces, Hermes Desktop Studio, Chrome MV3 Companion, live Omarchy theme sync, real CLI terminal runs, 1,716.79x streaming peak RAM reduction, 45.20x vectorized DSP, and Video Receipts.",
+        "thumbnailUrl": "https://kinocut.dev/img/v25/kinocut-2.5.0-promo-poster.jpg",
+        "contentUrl": "https://kinocut.dev/img/v25/kinocut-2.5.0-promo.mp4",
+        "embedUrl": "https://kinocut.dev/#cinema-glass",
+        "uploadDate": "2026-12-27T02:15:00Z",
+        "duration": "PT56S",
+        "encodingFormat": "video/mp4",
+        "width": 1280,
+        "height": 720,
+        "isFamilyFriendly": true,
+        "inLanguage": "en",
+        "publisher": { "@id": "https://kinocut.dev/#org" },
+        "creator": {
+          "@type": "Person",
+          "name": "Simon Gonzalez De Cruz",
+          "url": "https://github.com/simongonzalezdc"
+        },
+        "isPartOf": { "@id": "https://kinocut.dev/#website" },
+        "mainEntityOfPage": "https://kinocut.dev/v2-5.html"
+      },
+      {
         "@type": "FAQPage",
         "@id": "https://kinocut.dev/#faq",
         "mainEntity": [
@@ -281,6 +305,7 @@
       <span><i class="led led--mag" aria-hidden="true"></i> human</span>
     </div>
     <nav class="bay-paths" aria-label="Operator paths">
+      <a href="/v2-5.html">2.5.0 visual</a>
       <a href="/install.html">install</a>
       <a href="/prompts.html">prompts</a>
       <a href="/tutorial.html">tutorial</a>
@@ -575,6 +600,99 @@
         <span lang="en">Prepared on <code>master</code> for <strong>2.5.0</strong> (not yet published to PyPI): every human-review screen shares one offline thin-membrane optical stack (<code>D0..D4</code>), a live low-resolution video-bleed backlight, sprocket-rail projection gates (<code>1.85:1</code>, <code>16:9</code>, <code>9:16</code>), bundled zero-network fonts, and verified <code>6×11</code> WCAG contrast over both <code>#000000</code> and <code>#ffffff</code> frames.</span>
         <span lang="es">Preparado en <code>master</code> para la <strong>2.5.0</strong> (aún sin publicar en PyPI): cada pantalla de revisión comparte una pila óptica offline de membrana fina (<code>D0..D4</code>), retroiluminación en vivo del video, puertas con perforaciones (<code>1.85:1</code>, <code>16:9</code>, <code>9:16</code>), fuentes locales sin red y contraste WCAG <code>6×11</code> verificado sobre cuadros <code>#000000</code> y <code>#ffffff</code>.</span>
       </p>
+
+      <figure class="v25-video-frame">
+        <video
+          id="kinocut-v25-promo"
+          controls
+          playsinline
+          preload="none"
+          poster="/img/v25/kinocut-2.5.0-promo-poster.webp"
+          width="1280"
+          height="720"
+          title="Kinocut 2.5.0 release film — Edit-Bay Cinema-Glass &amp; streaming vector engine"
+          aria-label="Kinocut 2.5.0 voiced release film, 16 by 9, 1280 by 720">
+          <source src="/img/v25/kinocut-2.5.0-promo.mp4" type="video/mp4">
+          <span lang="en">Your browser does not support the video tag. <a href="/img/v25/kinocut-2.5.0-promo.mp4">Download the 2.5.0 promo MP4</a>.</span>
+          <span lang="es">Tu navegador no soporta video HTML. <a href="/img/v25/kinocut-2.5.0-promo.mp4">Descarga el MP4 promo 2.5.0</a>.</span>
+        </video>
+        <figcaption>
+          <span lang="en">56s · 1280×720 · H.264/AAC −14 LUFS · real UI screen captures composed in HyperFrames + gated by kino 2.5.0</span>
+          <span lang="es">56s · 1280×720 · H.264/AAC −14 LUFS · capturas reales de la interfaz en HyperFrames + verificado con kino 2.5.0</span>
+        </figcaption>
+      </figure>
+
+      <div class="bay-viewer" data-bay-viewer>
+        <div class="bay-viewer__tabs" role="tablist" aria-label="Kinocut 2.5.0 visual surfaces">
+          <button type="button" class="bay-viewer__tab" role="tab" id="bv-tab-1" aria-selected="true" aria-controls="bv-panel-1" tabindex="0">01 Gate</button>
+          <button type="button" class="bay-viewer__tab" role="tab" id="bv-tab-2" aria-selected="false" aria-controls="bv-panel-2" tabindex="-1">02 A/B Wipe</button>
+          <button type="button" class="bay-viewer__tab" role="tab" id="bv-tab-3" aria-selected="false" aria-controls="bv-panel-3" tabindex="-1">03 Audition</button>
+          <button type="button" class="bay-viewer__tab" role="tab" id="bv-tab-4" aria-selected="false" aria-controls="bv-panel-4" tabindex="-1">04 Studio</button>
+          <button type="button" class="bay-viewer__tab" role="tab" id="bv-tab-5" aria-selected="false" aria-controls="bv-panel-5" tabindex="-1">05 Chrome MV3</button>
+          <button type="button" class="bay-viewer__tab" role="tab" id="bv-tab-6" aria-selected="false" aria-controls="bv-panel-6" tabindex="-1">06 Card</button>
+          <button type="button" class="bay-viewer__tab" role="tab" id="bv-tab-7" aria-selected="false" aria-controls="bv-panel-7" tabindex="-1">07 Light Bay</button>
+          <button type="button" class="bay-viewer__tab" role="tab" id="bv-tab-8" aria-selected="false" aria-controls="bv-panel-8" tabindex="-1">08 Omarchy</button>
+        </div>
+        <figure class="bay-viewer__panel" role="tabpanel" id="bv-panel-1" aria-labelledby="bv-tab-1">
+          <img class="bay-viewer__img" src="/img/v25/01-edit-bay-projection-gate.webp" width="1600" height="1000" alt="Kinocut 2.5.0 Edit Bay Dark projection-gate review with sprocket rails and telemetry">
+          <figcaption class="bay-viewer__meta">
+            <div><span class="bay-viewer__k"><span lang="en">Before 2.4.0</span><span lang="es">Antes (2.4.0)</span></span><span lang="en">Flat dark HTML with default browser controls and stock mono.</span><span lang="es">HTML oscuro plano con controles del navegador por defecto.</span></div>
+            <div><span class="bay-viewer__k bay-viewer__k--new"><span lang="en">In 2.5.0 RC</span><span lang="es">En 2.5.0 RC</span></span><span lang="en">1.85:1 sprocket-rail gate, live video-bleed backlight, frosted dock, aligned telemetry.</span><span lang="es">Puerta 1.85:1 con perforaciones, retroiluminación viva y telemetría alineada.</span></div>
+          </figcaption>
+        </figure>
+        <figure class="bay-viewer__panel" role="tabpanel" id="bv-panel-2" aria-labelledby="bv-tab-2" hidden>
+          <img class="bay-viewer__img" src="/img/v25/02-ab-split-wipe.webp" width="1600" height="1000" alt="Kinocut 2.5.0 blinded A/B split-wipe comparator with glowing seam">
+          <figcaption class="bay-viewer__meta">
+            <div><span class="bay-viewer__k"><span lang="en">Before 2.4.0</span><span lang="es">Antes (2.4.0)</span></span><span lang="en">Separate stacked clips with no optical split seam or structured tags.</span><span lang="es">Clips apilados sin cortinilla óptica ni etiquetas estructuradas.</span></div>
+            <div><span class="bay-viewer__k bay-viewer__k--new"><span lang="en">In 2.5.0 RC</span><span lang="es">En 2.5.0 RC</span></span><span lang="en">Interactive split-wipe seam, audio A/B switch, 4×2 defect notes, blinded verdict row.</span><span lang="es">Cortinilla interactiva, audio A/B, notas 4×2 y veredicto a ciegas.</span></div>
+          </figcaption>
+        </figure>
+        <figure class="bay-viewer__panel" role="tabpanel" id="bv-panel-3" aria-labelledby="bv-tab-3" hidden>
+          <img class="bay-viewer__img" src="/img/v25/03-audition-deck.webp" width="1600" height="1000" alt="Kinocut 2.5.0 Safelight Dark audio audition deck with stem waveforms and LUFS meters">
+          <figcaption class="bay-viewer__meta">
+            <div><span class="bay-viewer__k"><span lang="en">Before 2.4.0</span><span lang="es">Antes (2.4.0)</span></span><span lang="en">Plain audio tags without stem comparison or calibrated loudness scales.</span><span lang="es">Etiquetas de audio simples sin comparación de stems ni escala LUFS.</span></div>
+            <div><span class="bay-viewer__k bay-viewer__k--new"><span lang="en">In 2.5.0 RC</span><span lang="es">En 2.5.0 RC</span></span><span lang="en">Per-stem waveforms, equal-step LUFS meters (−14.2 / −16.8 / −19.4), unified dock.</span><span lang="es">Ondas por stem, medidores LUFS uniformes y dock unificado.</span></div>
+          </figcaption>
+        </figure>
+        <figure class="bay-viewer__panel" role="tabpanel" id="bv-panel-4" aria-labelledby="bv-tab-4" hidden>
+          <img class="bay-viewer__img" src="/img/v25/04-desktop-studio.webp" width="1600" height="924" alt="Kinocut 2.5.0 Hermes Desktop Studio with 9:16 crop safe zone and 92% caption line">
+          <figcaption class="bay-viewer__meta">
+            <div><span class="bay-viewer__k"><span lang="en">Before 2.4.0</span><span lang="es">Antes (2.4.0)</span></span><span lang="en">Sparse drawer without nested vertical safe zones or live theme controls.</span><span lang="es">Panel escaso sin guías verticales anidadas ni selector de tema.</span></div>
+            <div><span class="bay-viewer__k bay-viewer__k--new"><span lang="en">In 2.5.0 RC</span><span lang="es">En 2.5.0 RC</span></span><span lang="en">9:16 safe-zone + 78%/90%/92% caption line, live theme/density switch, QC queue.</span><span lang="es">Zona segura 9:16, líneas 78%/90%/92%, temas en vivo y cola de QC.</span></div>
+          </figcaption>
+        </figure>
+        <figure class="bay-viewer__panel" role="tabpanel" id="bv-panel-5" aria-labelledby="bv-tab-5" hidden>
+          <img class="bay-viewer__img" src="/img/v25/05-popup-trio.webp" width="1600" height="844" alt="Three Kinocut 2.5.0 Chrome MV3 Companion popups across Calcite Light, Edit Bay Dark, and Safelight Dark">
+          <figcaption class="bay-viewer__meta">
+            <div><span class="bay-viewer__k"><span lang="en">Before 2.4.0</span><span lang="es">Antes (2.4.0)</span></span><span lang="en">Single un-themed popup disconnected from CLI and desktop themes.</span><span lang="es">Popup único sin temas ni sincronización con CLI o escritorio.</span></div>
+            <div><span class="bay-viewer__k bay-viewer__k--new"><span lang="en">In 2.5.0 RC</span><span lang="es">En 2.5.0 RC</span></span><span lang="en">All 3 bay grades + Bay Inspector synced bidirectionally via Native Messaging.</span><span lang="es">Los 3 grados + Bay Inspector sincronizados por Native Messaging.</span></div>
+          </figcaption>
+        </figure>
+        <figure class="bay-viewer__panel" role="tabpanel" id="bv-panel-6" aria-labelledby="bv-tab-6" hidden>
+          <img class="bay-viewer__img" src="/img/v25/06-review-card.webp" width="1600" height="754" alt="Kinocut 2.5.0 compact inline Video Receipt review card with 2x2 contact sheet">
+          <figcaption class="bay-viewer__meta">
+            <div><span class="bay-viewer__k"><span lang="en">Before 2.4.0</span><span lang="es">Antes (2.4.0)</span></span><span lang="en">Unstyled card risking truncation past the 480 KB preview limit.</span><span lang="es">Tarjeta simple con riesgo de truncarse sobre 480 KB.</span></div>
+            <div><span class="bay-viewer__k bay-viewer__k--new"><span lang="en">In 2.5.0 RC</span><span lang="es">En 2.5.0 RC</span></span><span lang="en">&lt; 4 KB Cinema-Glass CSS, matched 2×2 contact sheet, full 64-hex sha256 binding.</span><span lang="es">CSS Cinema-Glass &lt; 4 KB, hoja 2×2 y hash sha256 completo.</span></div>
+          </figcaption>
+        </figure>
+        <figure class="bay-viewer__panel" role="tabpanel" id="bv-panel-7" aria-labelledby="bv-tab-7" hidden>
+          <img class="bay-viewer__img" src="/img/v25/07-light-bay-inspector.webp" width="1600" height="1000" alt="Kinocut 2.5.0 Edit Bay Light mode with frosted Bay Inspector drawer open">
+          <figcaption class="bay-viewer__meta">
+            <div><span class="bay-viewer__k"><span lang="en">Before 2.4.0</span><span lang="es">Antes (2.4.0)</span></span><span lang="en">Dark-only view with no density, halation, or solid fallback control.</span><span lang="es">Solo oscuro sin controles de densidad, halación o modo sólido.</span></div>
+            <div><span class="bay-viewer__k bay-viewer__k--new"><span lang="en">In 2.5.0 RC</span><span lang="es">En 2.5.0 RC</span></span><span lang="en">Warm parchment light grade, frosted D4 Bay Inspector, live .kc-solid WCAG toggle.</span><span lang="es">Modo claro pergamino, Bay Inspector D4 y botón .kc-solid WCAG.</span></div>
+          </figcaption>
+        </figure>
+        <figure class="bay-viewer__panel" role="tabpanel" id="bv-panel-8" aria-labelledby="bv-tab-8" hidden>
+          <img class="bay-viewer__img" src="/img/v25/10-omarchy-live-sync.webp" width="1600" height="860" alt="Kinocut 2.5.0 live Omarchy theme sync showing real tokyo-night colors.toml mapped to Edit Bay Dark beside the live review bay iframe">
+          <figcaption class="bay-viewer__meta">
+            <div><span class="bay-viewer__k"><span lang="en">Before 2.4.0</span><span lang="es">Antes (2.4.0)</span></span><span lang="en">No automatic Arch / Hyprland theme tracking.</span><span lang="es">Sin seguimiento automático de temas de Arch / Hyprland.</span></div>
+            <div><span class="bay-viewer__k bay-viewer__k--new"><span lang="en">In 2.5.0 RC</span><span lang="es">En 2.5.0 RC</span></span><span lang="en">Reads live Omarchy theme state (tokyo-night, kanagawa, catppuccin-latte) and re-grades the bay.</span><span lang="es">Lee el tema activo de Omarchy y reajusta la bahía en vivo.</span></div>
+          </figcaption>
+        </figure>
+      </div>
+      <p class="bay-viewer__cta">
+        <a href="/v2-5.html"><span lang="en">Open full 10-surface visual tour &amp; before/after plates →</span><span lang="es">Abrir recorrido visual completo de 10 superficies →</span></a>
+      </p>
       <div class="ledger">
         <div class="ledger__row">
           <span class="ledger__gate">01 REVIEW UI<span class="n"><span lang="en">single cut</span><span lang="es">corte único</span></span></span>
@@ -635,6 +753,38 @@
         <span lang="en">Measured on Apple Silicon (Python 3.14.6, FFmpeg 9.1) for the <strong>2.5.0</strong> release candidate on <code>master</code> — bit-exact or policy-equivalent outputs with pure-Python fallbacks preserved. <a href="/bench.html#v25-engine">See full benchmark table</a>.</span>
         <span lang="es">Medido en Apple Silicon (Python 3.14.6, FFmpeg 9.1) para la candidata <strong>2.5.0</strong> en <code>master</code> — salidas equivalentes o bit a bit exactas con respaldos en Python puro. <a href="/bench.html#v25-engine">Ver tabla completa de benchmarks</a>.</span>
       </p>
+      <section class="delta-bars" aria-label="Kinocut 2.5.0 before and after telemetry">
+        <div class="delta-row">
+          <div class="delta-row__head"><span class="delta-row__title"><span lang="en">Highlight RMS peak RAM</span><span lang="es">RAM pico RMS highlights</span></span><span class="delta-row__gain">1,716.79x</span></div>
+          <div class="delta-track"><span>2.4.0</span><svg class="delta-track__svg" viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="1" width="200" height="8" rx="1" fill="rgba(148,168,176,0.38)" /></svg><span class="delta-track__val">379.0 MiB</span></div>
+          <div class="delta-track delta-track--after"><span>2.5.0 RC</span><svg class="delta-track__svg" viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="1" width="200" height="8" rx="1" fill="rgba(255,255,255,0.05)" /><rect x="0" y="1" width="2" height="8" rx="1" fill="#52d3aa" /></svg><span class="delta-track__val">0.22 MiB</span></div>
+        </div>
+        <div class="delta-row">
+          <div class="delta-row__head"><span class="delta-row__title"><span lang="en">3-sink FFmpeg aggregate peak heap</span><span lang="es">Heap pico 3 sinks FFmpeg</span></span><span class="delta-row__gain">186.76x</span></div>
+          <div class="delta-track"><span>2.4.0</span><svg class="delta-track__svg" viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="1" width="200" height="8" rx="1" fill="rgba(148,168,176,0.38)" /></svg><span class="delta-track__val">578.3 MiB</span></div>
+          <div class="delta-track delta-track--after"><span>2.5.0 RC</span><svg class="delta-track__svg" viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="1" width="200" height="8" rx="1" fill="rgba(255,255,255,0.05)" /><rect x="0" y="1" width="2" height="8" rx="1" fill="#52d3aa" /></svg><span class="delta-track__val">3.1 MiB</span></div>
+        </div>
+        <div class="delta-row">
+          <div class="delta-row__head"><span class="delta-row__title"><span lang="en">9-kernel audio/mix/BPM DSP aggregate</span><span lang="es">Agregado DSP 9 kernels</span></span><span class="delta-row__gain">45.20x</span></div>
+          <div class="delta-track"><span>2.4.0</span><svg class="delta-track__svg" viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="1" width="200" height="8" rx="1" fill="rgba(148,168,176,0.38)" /></svg><span class="delta-track__val">3,827 ms</span></div>
+          <div class="delta-track delta-track--after"><span>2.5.0 RC</span><svg class="delta-track__svg" viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="1" width="200" height="8" rx="1" fill="rgba(255,255,255,0.05)" /><rect x="0" y="1" width="4.4" height="8" rx="1" fill="#52d3aa" /></svg><span class="delta-track__val">84.7 ms</span></div>
+        </div>
+        <div class="delta-row">
+          <div class="delta-row__head"><span class="delta-row__title"><span lang="en">Revideo warm dependency cache</span><span lang="es">Caché Revideo en caliente</span></span><span class="delta-row__gain">300.20x</span></div>
+          <div class="delta-track"><span>2.4.0</span><svg class="delta-track__svg" viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="1" width="200" height="8" rx="1" fill="rgba(148,168,176,0.38)" /></svg><span class="delta-track__val">109.0 ms</span></div>
+          <div class="delta-track delta-track--after"><span>2.5.0 RC</span><svg class="delta-track__svg" viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="1" width="200" height="8" rx="1" fill="rgba(255,255,255,0.05)" /><rect x="0" y="1" width="2" height="8" rx="1" fill="#52d3aa" /></svg><span class="delta-track__val">0.36 ms</span></div>
+        </div>
+        <div class="delta-row">
+          <div class="delta-row__head"><span class="delta-row__title"><span lang="en">Full 210-tool MCP <code>tools/list</code></span><span lang="es">Payload 210 herramientas MCP</span></span><span class="delta-row__gain">−35.2%</span></div>
+          <div class="delta-track"><span>2.4.0</span><svg class="delta-track__svg" viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="1" width="200" height="8" rx="1" fill="rgba(148,168,176,0.38)" /></svg><span class="delta-track__val">196.4 KB</span></div>
+          <div class="delta-track delta-track--after"><span>compact</span><svg class="delta-track__svg" viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="1" width="200" height="8" rx="1" fill="rgba(255,255,255,0.05)" /><rect x="0" y="1" width="129.5" height="8" rx="1" fill="#52d3aa" /></svg><span class="delta-track__val">127.2 KB</span></div>
+        </div>
+        <div class="delta-row">
+          <div class="delta-row__head"><span class="delta-row__title"><span lang="en">Hosted CI wall time (PR #950)</span><span lang="es">Tiempo CI alojado (PR #950)</span></span><span class="delta-row__gain">2.56x</span></div>
+          <div class="delta-track"><span>30d mean</span><svg class="delta-track__svg" viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="1" width="200" height="8" rx="1" fill="rgba(148,168,176,0.38)" /></svg><span class="delta-track__val">17m 45s</span></div>
+          <div class="delta-track delta-track--after"><span>PR #950</span><svg class="delta-track__svg" viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="1" width="200" height="8" rx="1" fill="rgba(255,255,255,0.05)" /><rect x="0" y="1" width="78.2" height="8" rx="1" fill="#52d3aa" /></svg><span class="delta-track__val">6m 56s</span></div>
+        </div>
+      </section>
       <div class="ledger">
         <div class="ledger__row">
           <span class="ledger__gate">1,716.79x<span class="n"><span lang="en">peak ram drop</span><span lang="es">menos ram pico</span></span></span>
@@ -913,6 +1063,7 @@
       <span class="eyebrow"><span lang="en">start here</span><span lang="es">empieza aquí</span></span>
       <h2><span lang="en">Paths for builders</span><span lang="es">Rutas para builders</span></h2>
       <ul class="claims">
+        <li><a href="/v2-5.html">2.5.0 visual tour</a></li>
         <li><a href="/install.html">Install matrix</a></li>
         <li><a href="/prompts.html">Prompt library</a></li>
         <li><a href="/tutorial.html">Podcast → Shorts tutorial</a></li>

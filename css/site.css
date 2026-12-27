@@ -1095,3 +1095,187 @@ footer a:hover { color: var(--cyan); }
 main section[id] {
   scroll-margin-top: 5.5rem;
 }
+
+/* ---------- interactive 2.5.0 bay viewer (channel switcher) ---------- */
+.bay-viewer {
+  border: var(--rule);
+  border-radius: var(--radius-1);
+  background: var(--void);
+  overflow: hidden;
+  margin-bottom: var(--space-5);
+}
+.bay-viewer__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  border-bottom: var(--rule);
+  background: var(--midnight);
+}
+.bay-viewer__tab {
+  min-height: 2.35rem;
+  padding: 0.45rem 0.78rem;
+  border: 0;
+  border-right: var(--rule);
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: var(--size-micro);
+  letter-spacing: var(--tracking-instrument);
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.bay-viewer__tab:hover {
+  color: var(--text);
+  background: var(--basalt);
+}
+.bay-viewer__tab[aria-selected="true"] {
+  color: var(--cyan);
+  background: var(--basalt);
+  border-bottom-color: var(--cyan);
+}
+.bay-viewer__tab:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: -2px;
+}
+.bay-viewer__panel {
+  margin: 0;
+  background: var(--void);
+}
+.bay-viewer__panel[hidden] {
+  display: none;
+}
+.bay-viewer__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-bottom: var(--rule);
+  background: var(--void);
+}
+.bay-viewer__meta {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  background: var(--basalt);
+  font-size: var(--size-small);
+  color: var(--text-2);
+}
+.bay-viewer__k {
+  display: block;
+  margin-bottom: 0.2rem;
+  font-family: var(--font-mono);
+  font-size: var(--size-micro);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.bay-viewer__k--new {
+  color: var(--mint);
+}
+.bay-viewer__cta {
+  margin: var(--space-3) 0 var(--space-5);
+  font-family: var(--font-mono);
+  font-size: var(--size-small);
+}
+.bay-viewer__cta a {
+  color: var(--cyan);
+}
+
+/* ---------- Tufte zero-baseline before/after telemetry bars ---------- */
+.delta-bars {
+  border: var(--rule);
+  border-radius: var(--radius-1);
+  background: var(--basalt);
+  overflow: hidden;
+  margin: var(--space-4) 0 var(--space-5);
+}
+.delta-row {
+  padding: var(--space-3) var(--space-4);
+  border-top: var(--rule);
+}
+.delta-row:first-child {
+  border-top: none;
+}
+.delta-row:nth-child(even) {
+  background: var(--midnight);
+}
+.delta-row__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-2);
+  margin-bottom: 0.45rem;
+}
+.delta-row__title {
+  font-family: var(--font-display);
+  font-size: var(--size-small);
+  font-weight: 700;
+  color: var(--text);
+}
+.delta-row__gain {
+  font-family: var(--font-mono);
+  font-size: var(--size-micro);
+  font-weight: 600;
+  color: var(--mint);
+  letter-spacing: var(--tracking-instrument);
+}
+.delta-track {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr) 7.5rem;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: 0.25rem;
+  font-family: var(--font-mono);
+  font-size: var(--size-micro);
+  color: var(--muted);
+}
+.delta-track--after {
+  color: var(--text);
+}
+.delta-track__svg {
+  display: block;
+  width: 100%;
+  height: 10px;
+}
+.delta-track__val {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.v25-video-frame {
+  border: var(--rule);
+  border-radius: var(--radius-1);
+  background: var(--void);
+  overflow: hidden;
+  margin: var(--space-4) 0 var(--space-5);
+}
+.v25-video-frame video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: var(--void);
+}
+.v25-video-frame figcaption {
+  padding: 0.55rem 0.85rem;
+  border-top: var(--rule);
+  background: var(--midnight);
+  font-family: var(--font-mono);
+  font-size: var(--size-micro);
+  color: var(--muted);
+  letter-spacing: var(--tracking-instrument);
+}
+
+@media (max-width: 48rem) {
+  .bay-viewer__meta {
+    grid-template-columns: 1fr;
+    gap: var(--space-2);
+  }
+}
+@media (max-width: 36rem) {
+  .delta-track {
+    grid-template-columns: 4.2rem minmax(0, 1fr) 5.5rem;
+    gap: var(--space-2);
+  }
+}

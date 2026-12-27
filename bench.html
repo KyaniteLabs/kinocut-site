@@ -97,7 +97,29 @@
       </ul>
 
       <h2 id="v25-engine">2.5.0 RC streaming sink &amp; vector DSP benchmarks</h2>
-      <p>Measured on Apple Silicon (Python 3.14.6, FFmpeg 9.1) on the <code>master</code> release candidate (not yet published to PyPI; published baseline remains <strong>2.4.0</strong>). Outputs are bit-exact or policy-equivalent, with pure-Python fallbacks preserved when NumPy is absent. Ratios describe identical fixtures before and after.</p>
+      <p>Measured on Apple Silicon (Python 3.14.6, FFmpeg 9.1) on the <code>master</code> release candidate (not yet published to PyPI; published baseline remains <strong>2.4.0</strong>). Outputs are bit-exact or policy-equivalent, with pure-Python fallbacks preserved when NumPy is absent. Ratios describe identical fixtures before and after. <a href="/v2-5.html">See visual tour &amp; release film →</a></p>
+      <section class="delta-bars" aria-label="Kinocut 2.5.0 before and after telemetry">
+        <div class="delta-row">
+          <div class="delta-row__head"><span class="delta-row__title">Highlight RMS peak RAM</span><span class="delta-row__gain">1,716.79x less RAM</span></div>
+          <div class="delta-track"><span>2.4.0</span><svg class="delta-track__svg" viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="1" width="200" height="8" rx="1" fill="rgba(148,168,176,0.38)" /></svg><span class="delta-track__val">379.0 MiB</span></div>
+          <div class="delta-track delta-track--after"><span>2.5.0 RC</span><svg class="delta-track__svg" viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="1" width="200" height="8" rx="1" fill="rgba(255,255,255,0.05)" /><rect x="0" y="1" width="2" height="8" rx="1" fill="#52d3aa" /></svg><span class="delta-track__val">0.22 MiB</span></div>
+        </div>
+        <div class="delta-row">
+          <div class="delta-row__head"><span class="delta-row__title">3-sink FFmpeg aggregate peak heap</span><span class="delta-row__gain">186.76x less RAM</span></div>
+          <div class="delta-track"><span>2.4.0</span><svg class="delta-track__svg" viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="1" width="200" height="8" rx="1" fill="rgba(148,168,176,0.38)" /></svg><span class="delta-track__val">578.3 MiB</span></div>
+          <div class="delta-track delta-track--after"><span>2.5.0 RC</span><svg class="delta-track__svg" viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="1" width="200" height="8" rx="1" fill="rgba(255,255,255,0.05)" /><rect x="0" y="1" width="2" height="8" rx="1" fill="#52d3aa" /></svg><span class="delta-track__val">3.1 MiB</span></div>
+        </div>
+        <div class="delta-row">
+          <div class="delta-row__head"><span class="delta-row__title">9-kernel audio/mix/BPM DSP aggregate</span><span class="delta-row__gain">45.20x faster</span></div>
+          <div class="delta-track"><span>2.4.0</span><svg class="delta-track__svg" viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="1" width="200" height="8" rx="1" fill="rgba(148,168,176,0.38)" /></svg><span class="delta-track__val">3,827 ms</span></div>
+          <div class="delta-track delta-track--after"><span>2.5.0 RC</span><svg class="delta-track__svg" viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="1" width="200" height="8" rx="1" fill="rgba(255,255,255,0.05)" /><rect x="0" y="1" width="4.4" height="8" rx="1" fill="#52d3aa" /></svg><span class="delta-track__val">84.7 ms</span></div>
+        </div>
+        <div class="delta-row">
+          <div class="delta-row__head"><span class="delta-row__title">Full 210-tool MCP <code>tools/list</code></span><span class="delta-row__gain">−35.2% compact</span></div>
+          <div class="delta-track"><span>2.4.0</span><svg class="delta-track__svg" viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="1" width="200" height="8" rx="1" fill="rgba(148,168,176,0.38)" /></svg><span class="delta-track__val">196.4 KB</span></div>
+          <div class="delta-track delta-track--after"><span>compact</span><svg class="delta-track__svg" viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="1" width="200" height="8" rx="1" fill="rgba(255,255,255,0.05)" /><rect x="0" y="1" width="129.5" height="8" rx="1" fill="#52d3aa" /></svg><span class="delta-track__val">127.2 KB</span></div>
+        </div>
+      </section>
       <div class="table-wrap"><table>
         <thead><tr><th>Workload</th><th>Before</th><th>After</th><th>Measured gain</th></tr></thead>
         <tbody>

@@ -70,6 +70,42 @@ test("current public surfaces agree on published and development claims", () => 
   assert.match(index, /kino<\/span> repurpose ep-42\.mp4 --platforms youtube-shorts tiktok instagram-reel/);
 });
 
+test("v2.5.0 visual tour references all ten optimized captures, promo media, and no placeholders", () => {
+  const tour = readFileSync(join(root, "v2-5.html"), "utf8");
+  const index = readFileSync(join(root, "index.html"), "utf8");
+  const bench = readFileSync(join(root, "bench.html"), "utf8");
+  const changelog = readFileSync(join(root, "changelog.html"), "utf8");
+  const llms = readFileSync(join(root, "llms.txt"), "utf8");
+  const sitemap = readFileSync(join(root, "sitemap.xml"), "utf8");
+  for (const img of [
+    "01-edit-bay-projection-gate.webp",
+    "02-ab-split-wipe.webp",
+    "03-audition-deck.webp",
+    "04-desktop-studio.webp",
+    "05-popup-trio.webp",
+    "06-review-card.webp",
+    "07-light-bay-inspector.webp",
+    "08-safelight-projection.webp",
+    "09-calcite-standby.webp",
+    "10-omarchy-live-sync.webp",
+    "kinocut-2.5.0-promo.mp4",
+    "kinocut-2.5.0-promo-poster.webp",
+  ]) {
+    assert.match(tour, new RegExp(`/img/v25/${img.replaceAll(".", "\\.")}`), `v2-5.html missing ${img}`);
+  }
+  assert.match(index, /\/img\/v25\/10-omarchy-live-sync\.webp/, "index.html missing 10-omarchy-live-sync.webp");
+  assert.match(index, /\/img\/v25\/kinocut-2\.5\.0-promo\.mp4/, "index.html missing promo MP4");
+  assert.match(index, /\/img\/v25\/kinocut-2\.5\.0-promo-poster\.jpg/, "index.html missing JPEG poster");
+  for (const name of readdirSync(root).filter((candidate) => candidate.endsWith(".html"))) {
+    const body = readFileSync(join(root, name), "utf8");
+    assert.doesNotMatch(body, /__PROMO_/, `${name} still contains a __PROMO_ placeholder`);
+    assert.doesNotMatch(body, /id=["']credits["']/i, `${name} must not carry a website credits section`);
+  }
+  for (const [name, body] of [["index.html", index], ["bench.html", bench], ["changelog.html", changelog], ["llms.txt", llms], ["sitemap.xml", sitemap]]) {
+    assert.match(body, /v2-5\.html/, `${name} missing link to v2-5.html`);
+  }
+});
+
 test("version bump helper preserves structured count markup", () => {
   const sandbox = mkdtempSync(join(tmpdir(), "kinocut-site-bump-"));
   try {

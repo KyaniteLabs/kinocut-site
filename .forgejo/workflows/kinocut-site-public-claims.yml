@@ -29,7 +29,7 @@ concurrency:
 jobs:
   public-claims:
     name: Public claims
-    uses: KyaniteLabs/.github/.forgejo/workflows/public-claims-gate.yml@970a5900a8843e024682197d5a3cba797890c937
+    uses: KyaniteLabs/.github/.forgejo/workflows/public-claims-gate.yml@e79bf599e2c4a2778a1a1d422344a22d49a3c1ac
     with:
       offline: ${{ github.event_name == 'pull_request' }}
       site_url: ${{ github.event_name == 'pull_request' && '' || (inputs.site_url || 'https://kinocut.dev') }}

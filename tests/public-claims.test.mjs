@@ -7,13 +7,13 @@ import { fileURLToPath } from "node:url";
 import test from "node:test";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const publishedVersion = "2.5.2";
+const publishedVersion = "2.6.0";
 const publishedDate = "2026-12-29";
 const publishedMcp = "210";
 const publishedCli = "180";
 const publishedDefaultMcp = "18";
-const shimVersion = "1.6.30";
-// Published counts follow the verified Kinocut 2.5.2 release (KINOCUT_TOOLS=all).
+const shimVersion = "1.6.31";
+// Published counts follow the verified Kinocut 2.6.0 release (KINOCUT_TOOLS=all).
 const versionPattern = publishedVersion.replaceAll(".", "\\.");
 const AGENT_DISCOVERY_FILES = ["functions/[[path]].js", "netlify/edge-functions/agent-discovery.js"];
 

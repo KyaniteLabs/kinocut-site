@@ -7,14 +7,15 @@ import { fileURLToPath } from "node:url";
 import test from "node:test";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const publishedVersion = "2.5.0";
-const publishedDate = "2026-12-26";
+const publishedVersion = "2.5.1";
+const publishedDate = "2026-12-29";
 const publishedMcp = "210";
 const publishedCli = "180";
 const publishedDefaultMcp = "18";
-const shimVersion = "1.6.28";
-// Published counts follow the verified Kinocut 2.5.0 release (KINOCUT_TOOLS=all).
+const shimVersion = "1.6.29";
+// Published counts follow the verified Kinocut 2.5.1 release (KINOCUT_TOOLS=all).
 const versionPattern = publishedVersion.replaceAll(".", "\\.");
+const AGENT_DISCOVERY_FILES = ["functions/[[path]].js", "netlify/edge-functions/agent-discovery.js"];
 
 test("current public surfaces agree on published and development claims", () => {
   const index = readFileSync(join(root, "index.html"), "utf8");
@@ -33,7 +34,7 @@ test("current public surfaces agree on published and development claims", () => 
   assert.match(llms, new RegExp(`Latest published release:\\*\\* ${versionPattern} \\(${publishedDate}\\)`));
   assert.doesNotMatch(llms, /1\.15\.2 \(2026-09-24\)/);
   assert.match(llms, new RegExp(`Published surface:\\*\\* ${publishedMcp} MCP tools / ${publishedCli} CLI commands \\(${publishedDefaultMcp} MCP tools listed by default\\)`));
-  assert.match(llms, /Development-tip:\*\* equals the published release \(2\.5\.0; no further release candidate yet\): 210 MCP tools \/ 180 CLI commands/);
+  assert.match(llms, new RegExp(`Development-tip:\\*\\* equals the published release \\(${versionPattern}; no further release candidate yet\\): ${publishedMcp} MCP tools \\/ ${publishedCli} CLI commands`));
   assert.match(llms, new RegExp(`${shimVersion.replaceAll(".", "\\.")} shim installs kinocut ${versionPattern}`));
   assert.doesNotMatch(llms, /1\.6\.11 shim/);
   assert.match(llms, /kinocut\.dev\/bench\.html/);
@@ -53,9 +54,9 @@ test("current public surfaces agree on published and development claims", () => 
     assert.doesNotMatch(body, /1\.8\.0|142 MCP|142 herramientas|121 CLI/, `${name} contains a stale current claim`);
   }
 
-  // Previous cuts (2.4.0, 2.2.0, 1.16.5) are history only (changelog.html keeps dated "Previous" rows).
+  // Previous cuts (2.5.0, 2.4.0, 2.2.0, 1.16.5) are history only (changelog.html keeps dated "Previous" rows).
   for (const [name, body] of [["index.html", index], ["llms.txt", llms], ["es-content.html", spanish]]) {
-    assert.doesNotMatch(body, /1\.16\.5|205 MCP|205 structured|205 herramientas|\+ 205 tools|177 CLI|177 comandos|2\.2\.0|208 MCP|208 structured|208 herramientas|\+ 208 tools|178 CLI|178 comandos|1\.6\.24|179 CLI|179 comandos|1\.6\.27/, `${name} still carries a claim from a superseded cut`);
+    assert.doesNotMatch(body, /1\.16\.5|205 MCP|205 structured|205 herramientas|\+ 205 tools|177 CLI|177 comandos|2\.2\.0|208 MCP|208 structured|208 herramientas|\+ 208 tools|178 CLI|178 comandos|1\.6\.24|179 CLI|179 comandos|1\.6\.27|1\.6\.28/, `${name} still carries a claim from a superseded cut`);
   }
 
   for (const name of readdirSync(root).filter((candidate) => candidate.endsWith(".html"))) {
@@ -103,6 +104,29 @@ test("v2.5.0 visual tour references all ten optimized captures, promo media, and
   }
   for (const [name, body] of [["index.html", index], ["bench.html", bench], ["changelog.html", changelog], ["llms.txt", llms], ["sitemap.xml", sitemap]]) {
     assert.match(body, /v2-5\.html/, `${name} missing link to v2-5.html`);
+  }
+});
+
+test("every pointer at the visual tour states the page's own surface count", () => {
+  const tour = readFileSync(join(root, "v2-5.html"), "utf8");
+  const plates = (tour.match(/class="surface-plate(?=[ "])/g) || []).length;
+  const words = { 1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine", 10: "ten", 11: "eleven", 12: "twelve" };
+  assert.ok(plates >= 2, 'v2-5.html marks its surfaces with class="surface-plate"');
+  for (const name of ["llms.txt", "functions/[[path]].js", "netlify/edge-functions/agent-discovery.js"]) {
+    const body = readFileSync(join(root, name), "utf8");
+    assert.match(body, new RegExp(`(?:\\b${plates} surfaces\\b|\\ball ${words[plates]}\\b)`), `${name} does not state ${plates} tour surfaces`);
+    for (const [count, word] of Object.entries(words)) {
+      if (Number(count) === plates) continue;
+      assert.doesNotMatch(body, new RegExp(`(?:\\b${count} surfaces\\b|\\ball ${word}\\b)`), `${name} states ${count} tour surfaces`);
+    }
+  }
+});
+
+test("agent discovery search documents name the published release, never a candidate", () => {
+  for (const name of AGENT_DISCOVERY_FILES) {
+    const body = readFileSync(join(root, name), "utf8");
+    assert.match(body, new RegExp(`MCP tools in published ${versionPattern} \\(${publishedDefaultMcp} listed by default\\)`), `${name} does not name the published release`);
+    assert.doesNotMatch(body, /\b\d+\.\d+\.\d+ RC\b/, `${name} still presents a release candidate`);
   }
 });
 

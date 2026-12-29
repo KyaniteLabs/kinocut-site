@@ -1,0 +1,36 @@
+name: kinocut-site Public Claims Gate
+
+on:
+  pull_request:
+    branches: [master]
+    types: [opened, edited, synchronize, reopened]
+  schedule:
+    - cron: "30 7 * * *"
+  workflow_dispatch:
+    inputs:
+      site_url:
+        description: "Live site URL to verify"
+        required: false
+        type: string
+        default: "https://kinocut.dev"
+      version:
+        description: "Expected live release version"
+        required: false
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: public-claims-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  public-claims:
+    name: Public claims
+    uses: KyaniteLabs/.github/.forgejo/workflows/public-claims-gate.yml@970a5900a8843e024682197d5a3cba797890c937
+    with:
+      offline: ${{ github.event_name == 'pull_request' }}
+      site_url: ${{ github.event_name == 'pull_request' && '' || (inputs.site_url || 'https://kinocut.dev') }}
+      version: ${{ github.event_name == 'pull_request' && '' || inputs.version }}

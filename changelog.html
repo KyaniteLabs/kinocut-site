@@ -29,7 +29,7 @@
   <header class="doc-top wrap">
     <a class="doc-brand" href="/" aria-label="KinoCut home"><img class="brand-mark" src="/img/brand/kinocut-approved-512.png" width="28" height="28" alt="" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4283 800" width="102" height="20" aria-hidden="true" focusable="false" data-brand-typeface="Chakra Petch Bold"><g xmlns="http://www.w3.org/2000/svg" id="font-derived-lettering" fill="currentColor" transform="translate(-15 750) scale(1 -1)"><path id="glyph-0-K" d="M65 700H201V407H307L476 700H629L424 351L646 0H490L306 291H201V0H65Z" transform="translate(0 0)" /><path id="glyph-1-I" d="M70 700H206V0H70Z" transform="translate(651 0)" /><path id="glyph-2-N" d="M65 700H187L499 225H501V700H632V0H510L198 474H196V0H65Z" transform="translate(927 0)" /><path id="glyph-3-O" d="M55 115V585L170 700H530L645 585V115L530 0H170ZM458 116 509 167V533L458 584H242L191 533V167L242 116Z" transform="translate(1624 0)" /><path id="glyph-4-C" d="M55 115V585L170 700H512L625 587V480H489V537L442 584H242L191 533V167L242 116H442L489 163V220H625V113L512 0H170Z" transform="translate(2324 0)" /><path id="glyph-5-U" d="M65 120V700H201V167L252 116H448L499 167V700H635V120L515 0H185Z" transform="translate(2979 0)" /><path id="glyph-6-T" d="M224 585H15V700H569V585H360V0H224Z" transform="translate(3679 0)" /></g></svg></a>
     <div class="doc-meta" role="group" aria-label="Status">
-      <span class="chip chip--trust">2.5.1 published</span>
+      <span class="chip chip--trust">2.5.2 published</span>
       <span class="chip">local-first</span>
       <a class="chip chip--pending" href="/receipt.html">human review</a>
     </div>
@@ -71,9 +71,18 @@
       <li><a href="https://github.com/KyaniteLabs/kinocut/blob/master/docs/RELEASE_RITUAL.md">Release ritual</a></li>
       <li><a href="https://github.com/KyaniteLabs/kinocut/blob/master/docs/public_claims.json">public_claims.json</a></li>
     </ul>
-    <p>Latest published package: <strong>2.5.1</strong> (2026-12-29; 210 MCP / 180 CLI). <a href="https://github.com/KyaniteLabs/kinocut/releases/tag/v2.5.1">Release notes</a>.</p>
+    <p>Latest published package: <strong>2.5.2</strong> (2026-12-29; 210 MCP / 180 CLI). <a href="https://github.com/KyaniteLabs/kinocut/releases/tag/v2.5.2">Release notes</a>.</p>
     <div class="doc-callout doc-callout--trust">
-      <strong>What 2.5.1 changes:</strong>
+      <strong>What 2.5.2 changes:</strong>
+      Frame cuts survive rotated MP4 Display Matrix side data (JSON frame reads with <code>FFPROBE_EXACT_TIMEOUT</code>), coarse time-base upsampling (<code>24-&gt;60</code>, <code>10-&gt;30</code>, <code>25-&gt;60</code>), and non-zero stream origins;
+      zero-extra core installs stay free of <code>numpy</code>, <code>Pillow</code>, and <code>PyYAML</code> import failures (typed <code>missing_dependency</code> hints instead);
+      <code>convert</code> populates <code>fps</code>/<code>codec</code> on <code>EditResult</code>; <code>final_export_path</code> avoids <code>-final-final.mp4</code>; <code>video_init_project</code> resists <code>mcp_video.te.init_project</code> shadowing;
+      body-swap and snapshot handles fail closed on Linux/Windows; and release builds ship <code>py.typed</code> and reject stale version pins.
+      <a href="https://github.com/KyaniteLabs/kinocut/releases/tag/v2.5.2">Release notes</a> ·
+      <a href="https://github.com/KyaniteLabs/kinocut/blob/master/docs/status/2026-12-29-2.5.2-release-notes.md">Full 2.5.2 release notes</a>.
+    </div>
+    <div class="doc-callout doc-callout--trust">
+      <strong>What 2.5.1 changed:</strong>
       <code>kino theme omarchy --install</code> hooks Kinocut into the Omarchy desktop in one command (theme follow, hook, launcher entry, skill link; <code>--remove</code> restores the previous theme),
       the MCP server runs on <code>mcp 2.x</code> so <code>kino --mcp</code> starts on an Arch system Python,
       the frame-indexed cut keeps every frame it names, a failed or interrupted render leaves nothing at the output path,
@@ -95,7 +104,7 @@
     <ul>
       <li>The official MCP Registry entry <code>tech.kyanitelabs/kinocut</code> installs the local <code>uvx kinocut</code> package over stdio.</li>
       <li>Since 2.0.0 the default MCP surface is 18 tools; <code>KINOCUT_TOOLS=all</code> serves all 210.</li>
-      <li>Compatibility remains supported: <code>mcp-video==1.6.29</code> pins <code>kinocut==2.5.1</code>; Python imports and legacy CLI names remain available.</li>
+      <li>Compatibility remains supported: <code>mcp-video==1.6.30</code> pins <code>kinocut==2.5.2</code>; Python imports and legacy CLI names remain available.</li>
     </ul>
     <p>Package publication does not establish fleet upgrades, optional model quality or Desktop MCPB acceptance.</p>
     <p>Previous: <strong>2.3.0</strong> (2026-12-11; 208 MCP / 178 CLI) — pixel-verified caption QA across 9:16, 1:1, and 16:9, transactional repurpose manifest rollback, encoder fallback telemetry, and host launcher contract tests. <a href="https://github.com/KyaniteLabs/kinocut/releases/tag/v2.3.0">Release notes</a>.</p>

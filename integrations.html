@@ -29,7 +29,7 @@
   <header class="doc-top wrap">
     <a class="doc-brand" href="/" aria-label="KinoCut home"><img class="brand-mark" src="/img/brand/kinocut-approved-512.png" width="28" height="28" alt="" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4283 800" width="102" height="20" aria-hidden="true" focusable="false" data-brand-typeface="Chakra Petch Bold"><g xmlns="http://www.w3.org/2000/svg" id="font-derived-lettering" fill="currentColor" transform="translate(-15 750) scale(1 -1)"><path id="glyph-0-K" d="M65 700H201V407H307L476 700H629L424 351L646 0H490L306 291H201V0H65Z" transform="translate(0 0)" /><path id="glyph-1-I" d="M70 700H206V0H70Z" transform="translate(651 0)" /><path id="glyph-2-N" d="M65 700H187L499 225H501V700H632V0H510L198 474H196V0H65Z" transform="translate(927 0)" /><path id="glyph-3-O" d="M55 115V585L170 700H530L645 585V115L530 0H170ZM458 116 509 167V533L458 584H242L191 533V167L242 116Z" transform="translate(1624 0)" /><path id="glyph-4-C" d="M55 115V585L170 700H512L625 587V480H489V537L442 584H242L191 533V167L242 116H442L489 163V220H625V113L512 0H170Z" transform="translate(2324 0)" /><path id="glyph-5-U" d="M65 120V700H201V167L252 116H448L499 167V700H635V120L515 0H185Z" transform="translate(2979 0)" /><path id="glyph-6-T" d="M224 585H15V700H569V585H360V0H224Z" transform="translate(3679 0)" /></g></svg></a>
     <div class="doc-meta" role="group" aria-label="Status">
-      <span class="chip chip--trust">2.6.1 published</span>
+      <span class="chip chip--trust" data-release="version-chip">2.6.1 published</span>
       <span class="chip">local-first</span>
       <a class="chip chip--pending" href="/receipt.html">human review</a>
     </div>
@@ -65,7 +65,7 @@
 
 <h1>Integrations</h1>
 <h2>Native MCP 2.x protocol support</h2>
-<p>Kinocut 2.6.1 requires <code>mcp&gt;=2.3,&lt;3</code> (verified on <code>2.3.0</code> and <code>2.4.1</code>) and uses MCP 2.x natively over stdio and Streamable HTTP with unchanged tool input schemas:</p>
+<p>Kinocut requires <code>mcp&gt;=2.3,&lt;3</code> (verified on <code>2.3.0</code> and <code>2.4.1</code>) and uses MCP 2.x natively over stdio and Streamable HTTP with unchanged tool input schemas:</p>
 <ul>
 <li><strong>Form elicitation:</strong> Elicitation-capable clients prompt before <code>video_direct_apply(confirm=False)</code> runs or an <code>output_exists</code> overwrite replaces a file; declines, cancels, and transport errors fail closed.</li>
 <li><strong>Stage-named progress:</strong> Emits <code>starting</code>, <code>palettegen</code>, <code>normalize</code>, <code>filtergraph</code>, <code>encode</code>, <code>render</code>, and <code>complete</code> without breaking 1-arg or 2-arg callbacks.</li>
@@ -73,64 +73,41 @@
 <li><strong>Metadata and cache hints:</strong> <code>serverInfo</code> declares <code>websiteUrl</code> (<code>https://kinocut.dev/</code>) and PNG/SVG <code>icons</code>; <code>2026-07-28</code> list responses emit <code>cache_hints</code> (<code>300_000 ms</code> public for tools/prompts/templates, <code>60_000 ms</code> private for resources).</li>
 </ul>
 <h2>Homebrew (macOS &amp; Linux)</h2>
-<pre><code>
-brew install kyanitelabs/tap/kinocut
-
-kino doctor
-
-</code></pre>
+<pre><code>brew install kyanitelabs/tap/kinocut
+kino doctor</code></pre>
 <h2>Claude Code</h2>
-<pre><code>
-pip install kinocut==2.6.1
-
-claude mcp add kinocut -- uvx --from kinocut==2.6.1 kino --mcp
-
-kino doctor
-
-</code></pre>
+<pre><code>pip install kinocut
+claude mcp add kinocut -- uvx --from kinocut kino --mcp
+kino doctor</code></pre>
 <p>Then use prompts from <a href="/prompts.html">PROMPTS.md</a> or <code>$kinocut</code> skill.</p>
 <h2>Cursor</h2>
 <p>Add MCP server config:</p>
-<pre><code>
-{
-
+<pre><code>{
   &quot;mcpServers&quot;: {
-
     &quot;kinocut&quot;: {
-
       &quot;command&quot;: &quot;uvx&quot;,
-
-      &quot;args&quot;: [&quot;--from&quot;, &quot;kinocut==2.6.1&quot;, &quot;kino&quot;, &quot;--mcp&quot;]
-
+      &quot;args&quot;: [&quot;--from&quot;, &quot;kinocut&quot;, &quot;kino&quot;, &quot;--mcp&quot;]
     }
-
   }
-
-}
-
-</code></pre>
-<p>Restart Cursor; confirm the 18 default tools appear; call <code>list_operations</code> with <code>trim</code>, <code>receipt</code>, or <code>workflow</code>, then <code>describe_operation</code> to inspect any operation schema.</p>
+}</code></pre>
+<p>Restart Cursor; confirm the <span data-release="default-mcp">18</span> default tools appear; call <code>list_operations</code> with <code>trim</code>, <code>receipt</code>, or <code>workflow</code>, then <code>describe_operation</code> to inspect any operation schema.</p>
 <h2>Generic MCP client (stdio)</h2>
 <p>Command: <code>uvx</code></p>
-<p>Args: <code>--from kinocut==2.6.1 kino --mcp</code></p>
+<p>Args: <code>--from kinocut kino --mcp</code></p>
 <p>Transport: stdio</p>
-<p>Registry id: <code>tech.kyanitelabs/kinocut</code> (210 MCP tools in published <code>2.6.1</code>; 18 listed by default; <code>KINOCUT_TOOLS=all</code> serves all 210).</p>
+<p>Registry id: <code>tech.kyanitelabs/kinocut</code> (<span data-release="mcp">210</span> MCP tools in published <code data-release="version">2.6.1</code>; <span data-release="default-mcp">18</span> listed by default; <code>KINOCUT_TOOLS=all</code> serves all <span data-release="mcp">210</span>).</p>
 <h2>Hermes, T3 Code, Codex, OpenCode, Gemini &amp; Omarchy</h2>
-<p>Every host runs the same local Kinocut 2.6.1 engine and shares <code>theme.json</code>:</p>
+<p>Every host runs the same local Kinocut engine and shares <code>theme.json</code>:</p>
 <ul>
 <li><strong>Hermes Agent &amp; Desktop Studio:</strong> <code>hermes plugins install kinocut</code> adds the inline review card, Studio drawer with <code>9:16</code> safe-zone and <code>78% / 90% / 92%</code> caption guides, live render progress and ETA.</li>
-<li><strong>Claude Code &amp; Codex CLI:</strong> repo-local marketplaces (<code>.claude-plugin/marketplace.json</code>, <code>.agents/plugins/marketplace.json</code>) launching <code>uvx --from kinocut==2.6.1 kino --mcp</code>.</li>
+<li><strong>Claude Code &amp; Codex CLI:</strong> repo-local marketplaces (<code>.claude-plugin/marketplace.json</code>, <code>.agents/plugins/marketplace.json</code>) launching <code>uvx --from kinocut kino --mcp</code>.</li>
 <li><strong>T3 Code, OpenCode, Gemini CLI:</strong> stdio MCP launcher with shared <code>video_review_card</code>, projection-gate <code>review.html</code>, and <code>build_ab_audition</code>.</li>
 <li><strong>Chrome / Chromium / Brave Companion (MV3):</strong> download <a href="https://kyanitelabs.github.io/kinocut/downloads/kinocut-chrome-companion-latest.zip"><code>kinocut-chrome-companion-latest.zip</code></a> (<a href="https://kyanitelabs.github.io/kinocut/downloads/kinocut-chrome-companion-latest.zip.sha256"><code>.sha256</code></a>); local Native Messaging host with <code>B</code> bay switching, Bay Inspector (<code>Shift+B</code>), and bidirectional <code>theme</code> sync.</li>
 <li><strong>Omarchy (Arch / Hyprland):</strong> <code>kino theme omarchy --install</code> hooks the theme switch, adds the <strong>Kinocut Studio</strong> launcher entry, links the skill, and follows <code>~/.local/state/omarchy/current</code> live (falling back to <code>~/.config/omarchy/current</code>).</li>
 </ul>
 <h2>Python automation / CI</h2>
-<pre><code>
-pip install kinocut
-
-python -c &quot;from kinocut import Client; print(Client().info(&#x27;clip.mp4&#x27;))&quot;
-
-</code></pre>
+<pre><code>pip install kinocut
+python -c &quot;from kinocut import Client; print(Client().info(&#x27;clip.mp4&#x27;))&quot;</code></pre>
 <p>CI tips:</p>
 <ul>
 <li>Install FFmpeg in the job image</li>

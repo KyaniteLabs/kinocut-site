@@ -41,8 +41,8 @@ If markers are missing, the redesign is **not done** — keep working the homepa
 - **GitHub** `KyaniteLabs/kinocut-site` → public collaboration mirror.
 - **Cloudflare Pages** source configuration names project `kinocut-dev` for
   **kinocut.dev** (`wrangler.toml`, migration recorded 2026-09-24). Verify the
-  active account, project and domain before deployment. Netlify configuration
-  remains historical rollback/reference material.
+  active account, project and domain before deployment. Legacy Netlify files
+  were deleted after commit `78318c5` (recorded in `ARCHITECTURE.md`).
 
 Merge source changes to Forgejo first. Keep GitHub synchronized, but do not treat a
 GitHub push or successful GitHub Pages build as production deployment evidence.
@@ -64,9 +64,10 @@ When the product publishes a new version, bump site claims **only after** the pa
 exists (or the release PR is the same human go-ahead). Use:
 
 ```bash
-./scripts/bump-published-version.sh 1.8.0 142   # version, MCP tool count
+node scripts/release-cutover.mjs ../kinocut/docs/public_claims.json
+node --test
 ./scripts/verify-primary-surface.sh
 ```
 
 Do not leave `chip--trust` on an old published version while the homepage hero claims
-the new one. Product checklist: kinocut repo `docs/RELEASE_1.8_CHECKLIST.md`.
+the new one. Historical release callouts keep `data-release-history`.

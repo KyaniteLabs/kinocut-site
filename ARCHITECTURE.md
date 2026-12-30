@@ -10,11 +10,14 @@ Read [PRODUCT.md](PRODUCT.md) for the visitor experience.
   provide Spanish surfaces. Engineering owns their rendering implementation.
 - Engineering owns `css/` design tokens/styles, `js/site.js` language preference
   and scroll ruler, and `js/agent-discovery-webmcp.js` browser discovery.
-- Engineering owns `functions/[[path]].js`: Cloudflare Pages request routing,
-  Markdown negotiation, health, public-guide MCP and A2A responses.
+- Engineering owns `release.json` (single-source published release manifest) and
+  `functions/[[path]].js`: Cloudflare Pages request routing, Markdown
+  negotiation, health, search, public-guide MCP and A2A responses.
   `.well-known/` and `openapi.json` advertise those public interfaces.
-- Engineering owns `wrangler.toml`, `_headers`, `CNAME`, `netlify.toml`, and
-  `netlify/edge-functions/agent-discovery.js` hosting configuration/legacy port.
+- Engineering owns `wrangler.toml`, `_headers`, and `CNAME` hosting
+  configuration. Legacy Netlify files (`netlify.toml` and
+  `netlify/edge-functions/agent-discovery.js`) were deleted after commit
+  `78318c5` (migrated to Cloudflare Pages on 2026-09-24).
   Deployment authorization belongs to the operator, not the website visitor.
 - Engineering owns `tests/`, `scripts/`, and `qa/` verification and change maps.
   The exact ownership patterns are in `qa/architecture-paths.json`.

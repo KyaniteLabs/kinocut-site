@@ -3,7 +3,7 @@
 // without horizontal page scroll (320 px = a 1280 px window at 400 % zoom).
 //
 // usage: node scripts/check-reflow-320.mjs [--root <dir>] [--pages a.html,b.html] [--diag a.html] [--chrome <path>]
-//   --root   directory to serve and sweep (default: the repository root, this script's ../..)
+//   --root   directory to serve and sweep (default: the repository root, this script's ..)
 //   --pages  sweep only these pages (default: every *.html under --root, excluding .git and node_modules)
 //   --diag   list what overflows on one page: every box past the right edge, pseudo-elements,
 //            boxes that scroll inside themselves, and the subtree that owns the overflow
@@ -21,7 +21,7 @@ import { tmpdir } from "node:os";
 import { dirname, extname, join, normalize, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..");
+const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // ---- arguments ---------------------------------------------------------------------------------------------
@@ -109,8 +109,12 @@ const MEASURE = `(() => {
   for (const el of document.querySelectorAll("*")) {
     if (el === document.body || el === de) continue;
     const s = cs(el);
-    if (s.position === "fixed" || !visible(el)) continue;
+    if (!visible(el)) continue;
     const r = el.getBoundingClientRect();
+    if (s.position === "fixed") {
+      if (r.right > vw + 1) offenders.push(sel(el) + " fixed right=" + Math.round(r.right));
+      continue;
+    }
     if (r.right > vw + 1 && !clippedInside(el)) offenders.push(sel(el) + " right=" + Math.round(r.right) + (el.children.length === 0 ? " «" + text(el) + "»" : ""));
   }
   const pseudo = [];
@@ -123,12 +127,7 @@ const MEASURE = `(() => {
       if (r.right > vw + 1) pseudo.push(sel(el) + ps + " host right=" + Math.round(r.right) + " position=" + s.position);
     }
   }
-  const selfScroll = [];
-  for (const el of document.querySelectorAll("*")) {
-    if (el === de || el === document.body || !visible(el)) continue;
-    if (el.scrollWidth > el.clientWidth + 1) selfScroll.push(sel(el) + " scrollWidth=" + el.scrollWidth + " clientWidth=" + el.clientWidth + " overflowX=" + cs(el).overflowX);
-  }
-  return { vw, sw, bodySw: document.body.scrollWidth, nOff: offenders.length, offenders: offenders.slice(0, 6), pseudo: pseudo.slice(0, 6), selfScroll: selfScroll.slice(0, 6) };
+  return { vw, sw, bodySw: document.body.scrollWidth, nOff: offenders.length, offenders: offenders.slice(0, 6), pseudo: pseudo.slice(0, 6) };
 })()`;
 
 const DIAG = `(() => {
@@ -193,6 +192,7 @@ const DIAG = `(() => {
 const pages = opt("--pages") ? opt("--pages").split(",").map((s) => s.trim()).filter(Boolean) : listPages(ROOT);
 const diagPage = opt("--diag");
 const chrome = findChrome(opt("--chrome"));
+if (!existsSync(join(ROOT, "index.html"))) { console.error(`check-reflow-320: missing index.html under ${ROOT}; the check did not run`); process.exit(2); }
 if (!chrome) { console.error("check-reflow-320: no Chrome/Chromium found (pass --chrome <path> or set CHROME); the check did not run"); process.exit(2); }
 if (!pages.length) { console.error(`check-reflow-320: no *.html pages under ${ROOT}; the check did not run`); process.exit(2); }
 const { server, port } = await serve(ROOT);
@@ -213,7 +213,8 @@ try {
     const loaded = browser.once("Page.loadEventFired", sessionId);
     const nav = await browser.send("Page.navigate", { url }, sessionId);
     if (nav.errorText) throw new Error("navigate: " + nav.errorText);
-    await Promise.race([loaded, sleep(15000)]);
+    const timedOut = await Promise.race([loaded.then(() => false), sleep(15000).then(() => true)]);
+    if (timedOut) throw new Error("page load timed out after 15s");
     await Promise.race([evaluate(`(async () => { await document.fonts.ready; await new Promise(r => setTimeout(r, 500)); return 1; })()`), sleep(15000)]);
   };
   const setDetails = (open) => evaluate(`document.querySelectorAll("details").forEach(d => { d.open = ${open}; }); 1`);
@@ -255,7 +256,7 @@ try {
           await setDetails(open);
           await sleep(200);
           const m = await evaluate(MEASURE);
-          states.push({ vp, open, vw: m.vw, sw: m.sw, nOff: m.nOff, offenders: m.offenders, pseudo: m.pseudo, selfScroll: m.selfScroll });
+          states.push({ vp, open, vw: m.vw, sw: m.sw, nOff: m.nOff, offenders: m.offenders, pseudo: m.pseudo });
         }
       }
     } catch (e) { loadErrors++; rows.push({ page, error: String(e.message || e) }); continue; }
@@ -269,11 +270,12 @@ try {
 if (!diagPage) {
   const bad = rows.filter((r) => r.error || r.states.some((s) => s.sw > s.vw || s.nOff > 0));
   console.log(`reflow 320 — ${pages.length} page(s) under ${ROOT} — browser ${browser.version} — ${new Date().toISOString()}`);
-  console.log("page | 320x900 closed | 320x900 open | 320x256 closed | 320x256 open   (document width / elements past the right edge)");
+  const cols = VIEWPORTS.flatMap((vp) => [`${vp} closed`, `${vp} open`]).join(" | ");
+  console.log(`page | ${cols}   (document width / elements past the right edge)`);
   for (const r of rows) {
     if (r.error) { console.log(`${r.page} | LOAD ERROR ${r.error}`); continue; }
     const cell = (vp, open) => { const s = r.states.find((x) => x.vp === vp && x.open === open); return s ? `${s.sw}/${s.nOff}` : "-"; };
-    console.log(`${r.page} | ${cell("320x900", false)} | ${cell("320x900", true)} | ${cell("320x256", false)} | ${cell("320x256", true)}`);
+    console.log(`${r.page} | ${VIEWPORTS.flatMap((vp) => [cell(vp, false), cell(vp, true)]).join(" | ")}`);
     for (const s of r.states) {
       for (const o of s.offenders) if (s.nOff > 0) console.log(`    ${s.vp} ${s.open ? "open" : "closed"}: ${o} past the right edge`);
       for (const o of s.pseudo) console.log(`    ${s.vp} ${s.open ? "open" : "closed"}: pseudo ${o}`);

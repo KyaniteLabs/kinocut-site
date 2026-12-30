@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT="$(git rev-parse --show-toplevel)"
+cd "$ROOT"
+
+echo "[pre-push] 1/4 Running node --test..."
+node --test
+
+echo "[pre-push] 2/4 Checking primary surface..."
+./scripts/verify-primary-surface.sh
+
+echo "[pre-push] 3/4 Checking check-reflow-320.mjs syntax..."
+node --check scripts/check-reflow-320.mjs
+
+echo "[pre-push] 4/4 Checking Cloudflare Pages Functions bundle (if wrangler installed)..."
+if command -v wrangler >/dev/null 2>&1 || [ -x node_modules/.bin/wrangler ]; then
+  TMP_OUT="$(mktemp -d)"
+  trap 'rm -rf "$TMP_OUT"' EXIT
+  npx --no-install wrangler pages functions build --outdir "$TMP_OUT"
+else
+  echo "  skipped (wrangler not installed locally)"
+fi

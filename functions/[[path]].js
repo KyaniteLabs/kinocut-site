@@ -1,10 +1,11 @@
-// Cloudflare Pages port of netlify/edge-functions/agent-discovery.js (2026-09-24).
-// Exact behavior port: same routes, headers, and bodies as the Netlify edge
-// function that served kinocut.dev. Do not redesign — parity is the gate.
-// Pages Functions contract: export onRequest(context); context.next() serves
-// the static asset, mirroring Netlify's context.next().
+// Cloudflare Pages Function serving kinocut.dev discovery, Markdown
+// negotiation, search, public-guide MCP, and A2A routes.
+// Single canonical edge runtime (legacy Netlify twin removed after 78318c5).
+import RELEASE from "../release.json" with { type: "json" };
 
 const BASE_URL = "https://kinocut.dev";
+const SERVICE = { name: "Kinocut Public Guide", id: "kinocut-public-guide", version: "1.0.0" };
+const PROTOCOL = "2025-06-18";
 
 const DISCOVERY_LINKS = [
   '</.well-known/agent-card.json>; rel="service-desc"; type="application/json"',
@@ -19,17 +20,17 @@ const DISCOVERY_LINKS = [
 const SERVER_CARD = {
   $schema: "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
   name: "dev.kinocut/guide",
-  version: "1.0.0",
-  title: "Kinocut Public Guide",
+  version: SERVICE.version,
+  title: SERVICE.name,
   description: "Read-only Kinocut product guide, setup, workflow routing, and safety documentation.",
   remotes: [{ type: "streamable-http", url: `${BASE_URL}/mcp` }]
 };
 
 const SEARCH_DOCS = [
-  { title: "Install Kinocut & MCP Setup", url: `${BASE_URL}/install.html`, keys: "install pip uvx claude codex t3 hermes opencode gemini omarchy chrome cursor mcp ffmpeg doctor setup", body: `Install with \`pip install kinocut\` (requires FFmpeg) or Claude Code \`claude mcp add kinocut -- uvx --from kinocut kino\`. Full guide at ${BASE_URL}/install.html.` },
-  { title: "Workflows & Agent Integrations", url: `${BASE_URL}/integrations.html`, keys: "workflow integrations hyperframes shorts reels tiktok repurpose 360 edit hermes t3 codex claude chrome omarchy", body: `210 MCP tools in published 2.6.1 (18 listed by default) covering single-pass repurposing, FFmpeg, Hyperframes code-to-video, 360 dual-cam assembly, and multi-host integrations. See ${BASE_URL}/integrations.html.` },
-  { title: "What's New in 2.5.0 — Visual Tour & Release Film", url: `${BASE_URL}/v2-5.html`, keys: "visual screenshots 2.5.0 whats new before after promo video film release tour cinema-glass gui theme kino calcite edit-bay safelight omarchy bay inspector review-ui audition split wipe chrome companion", body: `Visual tour of all ten Kinocut 2.5.0 Edit-Bay Cinema-Glass surfaces, the voiced HyperFrames release film, and zero-baseline before/after memory, DSP, token, and CI bars. See ${BASE_URL}/v2-5.html and ${BASE_URL}/#cinema-glass.` },
-  { title: "Benchmarks, Streaming Engine & FAQ", url: `${BASE_URL}/bench.html`, keys: "faq benchmark vector engine streaming ram heap dsp revideo faststart compact schemas tokens license apache free local llms", body: `2.5.0 cuts streaming FFmpeg peak heap 186.76x (up to 1,716.79x), accelerates 9-kernel DSP 45.20x (up to 106.79x), warms Revideo cache 300.20x, and trims MCP schemas 35.2%. Free, local-first, Apache-2.0. See ${BASE_URL}/bench.html and ${BASE_URL}/faq.html.` },
+  { title: "Install Kinocut & MCP Setup", url: `${BASE_URL}/install.html`, keys: "install pip uvx claude codex t3 hermes opencode gemini omarchy chrome cursor mcp ffmpeg doctor setup", body: `Install with \`pip install kinocut\` (requires FFmpeg) or Claude Code \`claude mcp add kinocut -- uvx --from kinocut kino --mcp\`. Full guide at ${BASE_URL}/install.html.` },
+  { title: "Workflows & Agent Integrations", url: `${BASE_URL}/integrations.html`, keys: "workflow integrations hyperframes shorts reels tiktok repurpose 360 edit hermes t3 codex claude chrome omarchy", body: `${RELEASE.mcp} MCP tools in published ${RELEASE.version} (${RELEASE.defaultMcp} listed by default) covering single-pass repurposing, FFmpeg, Hyperframes code-to-video, 360 dual-cam assembly, and multi-host integrations. See ${BASE_URL}/integrations.html.` },
+  { title: "What's New in 2.5.0 — Visual Tour & Release Film", url: `${BASE_URL}/v2-5.html`, keys: "visual screenshots 2.5.0 whats new before after promo video film release tour cinema-glass gui theme kino calcite edit-bay safelight omarchy bay inspector review-ui audition split wipe chrome companion", body: `10-capture visual tour of Kinocut 2.5.0 Edit-Bay Cinema-Glass, the voiced HyperFrames release film, and before/after benchmark bars. See ${BASE_URL}/v2-5.html and ${BASE_URL}/#cinema-glass.` },
+  { title: "Benchmarks, Streaming Engine & FAQ", url: `${BASE_URL}/bench.html`, keys: "faq benchmark vector engine streaming ram heap dsp revideo faststart compact schemas tokens license apache free local llms", body: `Measured benchmarks for streaming FFmpeg sinks, vectorized DSP, warm Revideo cache, and compact MCP schemas. Free, local-first, Apache-2.0. See ${BASE_URL}/bench.html and ${BASE_URL}/faq.html.` },
   { title: "Video Receipts & Preflight Guardrails", url: `${BASE_URL}/receipt.html`, keys: "receipt provenance preflight guardrail quality checkpoint safe verify", body: `Every render produces an inspectable Video Receipt with preflight path checks and quality gates. See ${BASE_URL}/receipt.html.` }
 ];
 
@@ -40,8 +41,11 @@ function runSearch(q) {
     d,
     s: terms.length === 0 ? 1 : terms.reduce((a, t) => a + (`${d.title} ${d.keys} ${d.body}`.toLowerCase().includes(t) ? 1 : 0), 0)
   })).filter(x => x.s > 0).sort((a, b) => b.s - a.s);
-  const hits = scored.length ? scored.map(x => x.d) : SEARCH_DOCS.slice(0, 3);
-  return [`# Search results${query ? ` for "${query}"` : ""}`, "", ...hits.flatMap(h => [`## [${h.title}](${h.url})`, h.body, ""])].join("\n").trim() + "\n";
+  const header = `# Search results${query ? ` for "${query}"` : ""}`;
+  if (!scored.length) {
+    return `${header}\n\nNo matching documentation. Try: install, integrations, bench, receipt, visual tour.\n`;
+  }
+  return [header, "", ...scored.flatMap(x => [`## [${x.d.title}](${x.d.url})`, x.d.body, ""])].join("\n").trim() + "\n";
 }
 
 const MCP_TOOLS = [
@@ -87,7 +91,7 @@ export function htmlToMarkdown(html) {
     .replace(/<li\b[^>]*>/gi, "\n- ").replace(/<\/(li|p|section|article)>/gi, "\n")
     .replace(/<br\s*\/?>/gi, "\n")
     .replace(/<[^>]+>/g, " ")
-    .replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'")
+    .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, "&")
     .replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").replace(/[ \t]{2,}/g, " ").trim() + "\n";
 }
 
@@ -140,11 +144,11 @@ async function parseRpc(request) {
 }
 
 async function handleMcp(request) {
-  if (request.method === "GET") return json({ name: "Kinocut Public Guide", transport: "streamable-http", protocolVersion: "2025-06-18" });
+  if (request.method === "GET") return json({ name: SERVICE.name, transport: "streamable-http", protocolVersion: PROTOCOL });
   if (request.method !== "POST") return json({ error: "Method not allowed" }, 405, { Allow: "GET, POST" });
   const { payload, error } = await parseRpc(request);
   if (error) return error;
-  if (payload.method === "initialize") return rpcResult(payload.id, { protocolVersion: "2025-06-18", capabilities: { tools: { listChanged: false } }, serverInfo: { name: "Kinocut Public Guide", version: "1.0.0" }, instructions: "Public documentation routing only. No files, commands, media edits, uploads, or publication." });
+  if (payload.method === "initialize") return rpcResult(payload.id, { protocolVersion: PROTOCOL, capabilities: { tools: { listChanged: false } }, serverInfo: { name: SERVICE.name, version: SERVICE.version }, instructions: "Public documentation routing only. No files, commands, media edits, uploads, or publication." });
   if (payload.method === "ping") return rpcResult(payload.id, {});
   if (payload.method === "tools/list") return rpcResult(payload.id, { tools: MCP_TOOLS });
   if (payload.method === "tools/call") {
@@ -186,7 +190,7 @@ export async function onRequest(context) {
   const url = new URL(request.url);
   const { pathname } = url;
   if (pathname === "/" || pathname === "/index.html") return homepage(request, context);
-  if (pathname === "/api/health") return json({ ok: true, service: "kinocut-public-guide", version: "1.0.0" });
+  if (pathname === "/api/health") return json({ ok: true, service: SERVICE.id, version: SERVICE.version });
   if (pathname === "/.well-known/oauth-protected-resource") {
     return json({ error: "not_found", message: "No OAuth-protected resources on this public read-only site." }, 404);
   }

@@ -16,18 +16,17 @@ Kinocut is a free, open-source Model Context Protocol (MCP) server that gives AI
 - **License:** Apache-2.0
 - **Latest published release:** 2.6.1 (2026-12-29)
 - **Published surface:** 210 MCP tools / 180 CLI commands (18 MCP tools listed by default)
-- **Development-tip:** equals the published release (2.6.1; no further release candidate yet): 210 MCP tools / 180 CLI commands (MCP 2.x reliability/discovery fixes and five zero-loss optimizations: family-dispatched elicitation, cooperative `tasks/cancel` subprocess shutdown, session-scoped `_TaskStore`, standalone background task elicitation/progress, `.well-known/*` discovery, fail-closed live claims, 105× faster warm `list_operations()`, O(1) family dispatch; plus 2.6.0's native MCP 2.x elicitation, stage-named progress, async tasks, `cache_hints`, `websiteUrl`/`icons`, hardened `video_edit`/waveform/transitions, and `kino theme omarchy --install`), six-surface offline Edit-Bay Cinema-Glass GUI (live `omarchy` sync, Chrome MV3 Companion ZIP, Hermes Desktop Studio, blinded A/B split-wipe, audio audition deck, inline cards), `186.76x–1,716.79x` streaming FFmpeg RAM drops, `45.20x–106.79x` vectorized DSP, `300.20x` warm Revideo cache, `-29.2%` compact MCP schemas (`165,959 -> 117,526 B` on `mcp 2.4.1` with `KINOCUT_COMPACT_SCHEMAS=1`), Claude/Codex repo marketplaces, Homebrew tap, and reversible frame-indexed voice-editing sessions
+- **Development-tip:** equals the published release (2.6.1; no further release candidate yet): 210 MCP tools / 180 CLI commands
 - **Runtime:** local Python 3.11+, FFmpeg on PATH; optional Whisper/AI extras
 - **Transport:** MCP stdio and Streamable HTTP (Claude Code, Codex CLI, T3 Code, Hermes, Cursor, OpenCode, Gemini CLI, and other MCP clients)
 - **Registry id:** `tech.kyanitelabs/kinocut`
 - **Not:** a hosted cloud editor, SaaS credit meter, or untyped FFmpeg shell wrapper
 
-## Native MCP 2.x
+## Highlights
 
-- Capability-gated form elicitation before `video_direct_apply(confirm=False)` and `output_exists` overwrites (declines, cancels, and transport errors fail closed).
-- Stage-named progress notifications (`starting`, `palettegen`, `normalize`, `filtergraph`, `encode`, `render`, `complete`).
-- Bounded async task lifecycle (`MAX_ACTIVE_TASKS=8`, `MAX_STORED_TASKS=64`) serving `tasks/get`, `tasks/list`, `tasks/result`, and `tasks/cancel`.
-- `serverInfo` declares `websiteUrl` (`https://kinocut.dev/`) and PNG/SVG `icons`; `2026-07-28` list responses emit `cache_hints` (`300_000 ms` public for tools/prompts/templates, `60_000 ms` private for resources).
+- **MCP 2.x protocol (`mcp>=2.3,<3`):** native elicitation, stage-named progress, session-scoped async tasks, `cache_hints`, and `serverInfo` metadata — see https://kinocut.dev/integrations.html and https://github.com/KyaniteLabs/kinocut/blob/master/docs/AI_AGENT_DISCOVERY.md.
+- **Six-surface Edit-Bay Cinema-Glass GUI:** offline HTML review UI, blinded A/B split-wipe, audio audition deck, inline cards, Hermes Desktop Studio, and Chrome MV3 Companion with live Omarchy sync (`kino theme omarchy --install`).
+- **Performance:** streaming FFmpeg sinks (`186.76x` aggregate peak RAM drop), vectorized DSP (`45.20x`), warm Revideo cache (`300.20x`), compact schemas (`-29.2%` on `mcp 2.4.1`), and zero-loss internal optimizations (105× warm `list_operations()`, O(1) family dispatch).
 
 ## Install
 
@@ -38,11 +37,11 @@ kino doctor
 
 # Or pip
 brew install ffmpeg   # or: sudo apt install ffmpeg
-pip install kinocut==2.6.1
+pip install kinocut
 kino doctor
 
 # Claude Code
-claude mcp add kinocut -- uvx --from kinocut==2.6.1 kino --mcp
+claude mcp add kinocut -- uvx --from kinocut kino --mcp
 ```
 
 ## Golden path (first-run proof)
@@ -67,11 +66,11 @@ pip install --upgrade mcp-video   # 1.6.32 shim installs kinocut 2.6.1
 ## Canonical links
 
 - Product: https://kinocut.dev/
-- Homepage showcase film (v16): https://kinocut.dev/#showcase
+- Homepage showcase film: https://kinocut.dev/#showcase
 - Showcase MP4: https://kinocut.dev/img/showcase/kinocut-dev-showcase.mp4
 - Showcase poster: https://kinocut.dev/img/showcase/poster.jpg
 - Showcase notes: https://kinocut.dev/SHOWCASE.md
-- Visual tour & 2.5.0 release film (10 surfaces, before/after bars): https://kinocut.dev/v2-5.html
+- Visual tour & 2.5.0 release film (10 captures, before/after bars): https://kinocut.dev/v2-5.html
 - Benchmark (small models + typed surface, measured): https://kinocut.dev/bench.html
 - Source (GitHub): https://github.com/KyaniteLabs/kinocut
 - Website source (public GitHub mirror): https://github.com/KyaniteLabs/kinocut-site
@@ -91,7 +90,7 @@ pip install --upgrade mcp-video   # 1.6.32 shim installs kinocut 2.6.1
 - Trim, merge, resize, caption, and export video via structured tools
 - Repurpose one master into vertical Shorts / Reels / TikTok packages with manifests
 - Plan multi-step jobs with the workflow engine (validate → plan → render → inspect + resume)
-- Keep durable edit projects, resumable render jobs, content-addressed assets, lineage receipts, reviewed semantic selections, and reusable recipes on development tip
+- Keep durable edit projects, resumable render jobs, content-addressed assets, lineage receipts, reviewed semantic selections, and reusable recipes
 - Assemble a stitched equirect 360 MP4 into a two-cam split / switch / PiP / single (propose → approve → render; not a new MCP name)
 - Rescue damaged clips with a review-first plan/render/inspect pipeline
 - Scaffold Hyperframes compositions and post-process with FFmpeg tools
@@ -115,11 +114,6 @@ pip install --upgrade mcp-video   # 1.6.32 shim installs kinocut 2.6.1
 | Trust model | Preflight → render → Video Receipt → quality/human gates |
 | vs raw FFmpeg | Typed ops, validation, receipts, structured errors |
 
-## Keywords
-
-video editing MCP server, AI agent video editing, FFmpeg MCP, Claude Code video tools, Cursor MCP video, guardrailed video editing, agentic media pipeline, Video Receipt, Hyperframes, local AI video workflow, Shorts automation, Reels automation, TikTok automation, mcp-video, kino CLI
-
-
 ## Site map (crawlable)
 
 - https://kinocut.dev/install.html
@@ -136,6 +130,7 @@ video editing MCP server, AI agent video editing, FFmpeg MCP, Claude Code video 
 - https://kinocut.dev/failures.html
 - https://kinocut.dev/rename.html
 - https://kinocut.dev/changelog.html
+- https://kinocut.dev/v2-5.html
 - https://kinocut.dev/es-content.html
 - https://kinocut.dev/security.txt
 - https://kinocut.dev/contribute.html

@@ -29,7 +29,7 @@
   <header class="doc-top wrap">
     <a class="doc-brand" href="/" aria-label="KinoCut home"><img class="brand-mark" src="/img/brand/kinocut-approved-512.png" width="28" height="28" alt="" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4283 800" width="102" height="20" aria-hidden="true" focusable="false" data-brand-typeface="Chakra Petch Bold"><g xmlns="http://www.w3.org/2000/svg" id="font-derived-lettering" fill="currentColor" transform="translate(-15 750) scale(1 -1)"><path id="glyph-0-K" d="M65 700H201V407H307L476 700H629L424 351L646 0H490L306 291H201V0H65Z" transform="translate(0 0)" /><path id="glyph-1-I" d="M70 700H206V0H70Z" transform="translate(651 0)" /><path id="glyph-2-N" d="M65 700H187L499 225H501V700H632V0H510L198 474H196V0H65Z" transform="translate(927 0)" /><path id="glyph-3-O" d="M55 115V585L170 700H530L645 585V115L530 0H170ZM458 116 509 167V533L458 584H242L191 533V167L242 116Z" transform="translate(1624 0)" /><path id="glyph-4-C" d="M55 115V585L170 700H512L625 587V480H489V537L442 584H242L191 533V167L242 116H442L489 163V220H625V113L512 0H170Z" transform="translate(2324 0)" /><path id="glyph-5-U" d="M65 120V700H201V167L252 116H448L499 167V700H635V120L515 0H185Z" transform="translate(2979 0)" /><path id="glyph-6-T" d="M224 585H15V700H569V585H360V0H224Z" transform="translate(3679 0)" /></g></svg></a>
     <div class="doc-meta" role="group" aria-label="Status">
-      <span class="chip chip--trust">2.6.1 published</span>
+      <span class="chip chip--trust" data-release="version-chip">2.6.1 published</span>
       <span class="chip">local-first</span>
       <a class="chip chip--pending" href="/receipt.html">human review</a>
     </div>
@@ -71,9 +71,9 @@
       <li><a href="https://github.com/KyaniteLabs/kinocut/blob/master/docs/RELEASE_RITUAL.md">Release ritual</a></li>
       <li><a href="https://github.com/KyaniteLabs/kinocut/blob/master/docs/public_claims.json">public_claims.json</a></li>
     </ul>
-    <p>Latest published package: <strong>2.6.1</strong> (2026-12-29; 210 MCP / 180 CLI). <a href="https://github.com/KyaniteLabs/kinocut/releases/tag/v2.6.1">Release notes</a>.</p>
-    <div class="doc-callout doc-callout--trust">
-      <strong>What 2.6.1 changes:</strong>
+    <p>Latest published package: <strong data-release="version">2.6.1</strong> (<span data-release="date">2026-12-29</span>; <span data-release="mcp">210</span> MCP / <span data-release="cli">180</span> CLI).</p>
+    <div class="doc-callout doc-callout--trust" data-release-history>
+      <strong>2.6.1 · 2026-12-29</strong>
       <ul>
         <li><strong>What agents can do now:</strong> Elicit <code>video_direct_apply</code> and <code>output_exists</code> approvals consistently across both the default 18-tool family surface (<code>core</code>) and <code>KINOCUT_TOOLS=all</code>, including existing-target plans (overwrite then confirm) and task-augmented background calls (<code>tasks/call</code> with elicitation and stage-named progress over the standalone connection channel), while getting 105× faster warm <code>list_operations()</code>, O(1) family dispatch, and faster <code>video_doctor</code>, <code>release_checkpoint</code>, and multi-clip merges with zero quality tradeoffs.</li>
         <li><strong>What got safer:</strong> <code>tasks/cancel</code> cooperatively stops live <code>process_guardian</code> and <code>ffmpeg</code> subprocesses promptly with no orphaned encoders or partial output files (<code>#1059</code>, <code>#1060</code>); <code>_TaskStore</code> isolates tasks per MCP session (<code>mcp-session-id</code> header or weak-referenced connection) so concurrent clients cannot inspect or cancel each other's tasks; family dispatch emits a single <code>starting</code>/<code>complete</code> envelope on mutating ops and zero progress notifications on read-only ops; GitHub Pages publishes <code>.well-known/mcp.json</code> and <code>.well-known/api-catalog</code> (<code>#1057</code>, <code>#1058</code>) with live HTTP 200 targets and full path triggers; and <code>claims-live.yml</code> fails closed on live GitHub Pages discovery assets and owned Homebrew tap drift (<code>#1060</code>).</li>
@@ -82,8 +82,8 @@
       <a href="https://github.com/KyaniteLabs/kinocut/releases/tag/v2.6.1">Release notes</a> ·
       <a href="https://github.com/KyaniteLabs/kinocut/blob/master/docs/status/2026-12-29-2.6.1-release-notes.md">Full 2.6.1 release notes</a>.
     </div>
-    <div class="doc-callout doc-callout--trust">
-      <strong>What 2.6.0 changes:</strong>
+    <div class="doc-callout doc-callout--trust" data-release-history>
+      <strong>2.6.0 · 2026-12-29</strong>
       Native MCP 2.x capabilities across stdio and Streamable HTTP: client-capability-gated form elicitation
       for <code>video_direct_apply</code> and <code>output_exists</code> overwrites, stage-named progress notifications
       (<code>starting</code>, <code>palettegen</code>, <code>normalize</code>, <code>filtergraph</code>, <code>encode</code>, <code>render</code>, <code>complete</code>),
@@ -94,8 +94,8 @@
       <a href="https://github.com/KyaniteLabs/kinocut/releases/tag/v2.6.0">Release notes</a> ·
       <a href="https://github.com/KyaniteLabs/kinocut/blob/master/docs/status/2026-12-29-2.6.0-release-notes.md">Full 2.6.0 release notes</a>.
     </div>
-    <div class="doc-callout doc-callout--trust">
-      <strong>What 2.5.2 changes:</strong>
+    <div class="doc-callout doc-callout--trust" data-release-history>
+      <strong>2.5.2 · 2026-12-29</strong>
       Frame cuts survive rotated MP4 Display Matrix side data (JSON frame reads with <code>FFPROBE_EXACT_TIMEOUT</code>), coarse time-base upsampling (<code>24-&gt;60</code>, <code>10-&gt;30</code>, <code>25-&gt;60</code>), and non-zero stream origins;
       zero-extra core installs stay free of <code>numpy</code>, <code>Pillow</code>, and <code>PyYAML</code> import failures (typed <code>missing_dependency</code> hints instead);
       <code>convert</code> populates <code>fps</code>/<code>codec</code> on <code>EditResult</code>; <code>final_export_path</code> avoids <code>-final-final.mp4</code>; <code>video_init_project</code> resists <code>mcp_video.te.init_project</code> shadowing;
@@ -103,8 +103,8 @@
       <a href="https://github.com/KyaniteLabs/kinocut/releases/tag/v2.5.2">Release notes</a> ·
       <a href="https://github.com/KyaniteLabs/kinocut/blob/master/docs/status/2026-12-29-2.5.2-release-notes.md">Full 2.5.2 release notes</a>.
     </div>
-    <div class="doc-callout doc-callout--trust">
-      <strong>What 2.5.1 changed:</strong>
+    <div class="doc-callout doc-callout--trust" data-release-history>
+      <strong>2.5.1 · 2026-12-29</strong>
       <code>kino theme omarchy --install</code> hooks Kinocut into the Omarchy desktop in one command (theme follow, hook, launcher entry, skill link; <code>--remove</code> restores the previous theme),
       the MCP server runs on <code>mcp 2.x</code> so <code>kino --mcp</code> starts on an Arch system Python,
       the frame-indexed cut keeps every frame it names, a failed or interrupted render leaves nothing at the output path,
@@ -112,23 +112,17 @@
       <a href="https://github.com/KyaniteLabs/kinocut/releases/tag/v2.5.1">Release notes</a> ·
       <a href="https://github.com/KyaniteLabs/kinocut/blob/master/docs/status/2026-12-27-2.5.1-release-notes.md">Full 2.5.1 release notes</a>.
     </div>
-    <div class="doc-callout doc-callout--trust">
-      <strong>What 2.5.0 added:</strong>
+    <div class="doc-callout doc-callout--trust" data-release-history>
+      <strong>2.5.0 · 2026-12-26</strong>
       six-surface offline Edit-Bay Cinema-Glass GUI with <code>kino theme</code> and live Omarchy sync,
       <code>186.76x–1,716.79x</code> streaming FFmpeg peak RAM drops, <code>45.20x–106.79x</code> vectorized DSP,
       <code>300.20x</code> warm Revideo cache, <code>284.2x</code> MP4 faststart, <code>-35.2%</code> compact MCP schemas,
       multi-host marketplaces (Claude Code, Codex, T3 Code, Hermes, Chrome MV3), and <code>2.56x</code> faster hosted CI.
-      <a href="/v2-5.html">Visual tour (10 surfaces &amp; release film)</a> ·
+      <a href="https://github.com/KyaniteLabs/kinocut/releases/tag/v2.5.0">Release notes</a> ·
+      <a href="/v2-5.html">Visual tour (10 captures &amp; release film)</a> ·
       <a href="https://github.com/KyaniteLabs/kinocut/blob/master/docs/status/2026-12-26-2.5.0-release-notes.md">Full 2.5.0 release notes</a>.
     </div>
-    <p>Previous: <strong>2.5.0</strong> (2026-12-26; 210 MCP / 180 CLI) — six-surface offline Edit-Bay Cinema-Glass GUI with <code>kino theme</code> and live Omarchy sync, <code>186.76x–1,716.79x</code> streaming FFmpeg peak RAM drops, <code>45.20x–106.79x</code> vectorized DSP, <code>300.20x</code> warm Revideo cache, <code>284.2x</code> MP4 faststart, <code>-35.2%</code> compact MCP schemas, and multi-host marketplaces (Claude Code, Codex, T3 Code, Hermes, Chrome MV3). <a href="https://github.com/KyaniteLabs/kinocut/releases/tag/v2.5.0">Release notes</a>.</p>
     <p>Previous: <strong>2.4.0</strong> (2026-12-12; 210 MCP / 179 CLI) — compiled single-pass <code>repurpose</code>, <code>video_shorts</code>, and <code>shorts_render</code>, editorial highlight selection (<code>clip_mode</code>), word-timed animated ASS captions with pixel ink QA, closed <code>video_qc_ops</code>, <code>kino doctor --for</code>, blinded A/B review UI, and Hermes Desktop Studio cards. <a href="https://github.com/KyaniteLabs/kinocut/releases/tag/v2.4.0">Release notes</a>.</p>
-    <ul>
-      <li>The official MCP Registry entry <code>tech.kyanitelabs/kinocut</code> installs the local <code>uvx kinocut</code> package over stdio.</li>
-      <li>Since 2.0.0 the default MCP surface is 18 tools; <code>KINOCUT_TOOLS=all</code> serves all 210.</li>
-      <li>Compatibility remains supported: <code>mcp-video==1.6.32</code> pins <code>kinocut==2.6.1</code>; Python imports and legacy CLI names remain available.</li>
-    </ul>
-    <p>Package publication does not establish fleet upgrades, optional model quality or Desktop MCPB acceptance.</p>
     <p>Previous: <strong>2.3.0</strong> (2026-12-11; 208 MCP / 178 CLI) — pixel-verified caption QA across 9:16, 1:1, and 16:9, transactional repurpose manifest rollback, encoder fallback telemetry, and host launcher contract tests. <a href="https://github.com/KyaniteLabs/kinocut/releases/tag/v2.3.0">Release notes</a>.</p>
     <p>Previous: <strong>2.2.2</strong> (2026-12-10; 208 MCP / 178 CLI) — fills vertical frames instead of padding with black bars, fails release checkpoints on padded output, refuses repurpose packages when caption QA fails, and adds the T3 Code plugin. <a href="https://github.com/KyaniteLabs/kinocut/releases/tag/v2.2.2">Release notes</a>.</p>
     <p>Previous: <strong>2.2.0</strong> (2026-11-25; 208 MCP / 178 CLI) — a local Chrome Companion extension backed by a fail-closed stdio Native Messaging host (<code>mcp-video==1.6.24</code>). <a href="https://github.com/KyaniteLabs/kinocut/releases/tag/v2.2.0">Release notes</a>.</p>
@@ -142,6 +136,13 @@
     <p>Previous: <strong>1.16.0</strong> (2026-10-02; 203 MCP / 177 CLI) — aligned operator routes, bounded input validation, durable quality checkpoints, and the approved KinoCut identity. <a href="https://github.com/KyaniteLabs/kinocut/releases/tag/v1.16.0">Release notes</a> and the product CHANGELOG describe the complete changes. Package publication does not establish fleet upgrades or Desktop MCPB acceptance.</p>
     <p>Previous: <strong>1.15.3</strong> (2026-09-25; 201 MCP / 173 CLI) — integrator-train fixes, <code>normalize_audio</code> true-peak handling, Windows lavfi path quoting, and a recovery-safe publish rig. Counts are unchanged from 1.15.2. See the product CHANGELOG for notes.</p>
     <p>Previous: <strong>1.15.2</strong> (2026-09-24) — verified stereo mastering, guarded Revideo operations, and adversarial hardening.</p>
+    <h2>Registry &amp; compatibility</h2>
+    <ul>
+      <li>The official MCP Registry entry <code>tech.kyanitelabs/kinocut</code> installs the local <code>uvx kinocut</code> package over stdio.</li>
+      <li>Since 2.0.0 the default MCP surface is <span data-release="default-mcp">18</span> tools; <code>KINOCUT_TOOLS=all</code> serves all <span data-release="mcp">210</span>.</li>
+      <li>Compatibility remains supported: <code data-release="shim-pin">mcp-video==1.6.32</code> pins <code data-release="kinocut-pin">kinocut==2.6.1</code>; Python imports and legacy CLI names remain available.</li>
+    </ul>
+    <p>Package publication does not establish fleet upgrades, optional model quality or Desktop MCPB acceptance.</p>
   </main>
   <footer class="wrap doc-foot">
     <p><a href="/">kinocut.dev</a> · <a href="/install.html">Install</a> · <a href="/receipt.html">Receipt</a> · <a href="/security.txt">security.txt</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="https://github.com/KyaniteLabs/kinocut">GitHub</a> · <a href="https://ko-fi.com/kyanitelabs">Ko-fi</a> · Apache-2.0 · formerly mcp-video</p>

@@ -77,11 +77,12 @@
 <h2>Kinocut package</h2>
 <div class="table-wrap"><table>
 <thead><tr><th>Goal</th><th>Command</th></tr></thead><tbody>
-<tr><td>Stable publish</td><td><code>pip install kinocut</code></td></tr>
-<tr><td>Upgrade</td><td><code>pip install -U kinocut</code></td></tr>
-<tr><td>From former name</td><td><code>pip install -U mcp-video</code> (shim → current Kinocut)</td></tr>
+<tr><td>Homebrew (macOS/Linux)</td><td><code>brew install kyanitelabs/tap/kinocut</code> (installs <code>ffmpeg</code> and <code>uv</code>)</td></tr>
+<tr><td>Stable publish</td><td><code>pip install kinocut==2.6.0</code></td></tr>
+<tr><td>Upgrade</td><td><code>pip install -U kinocut==2.6.0</code></td></tr>
+<tr><td>From former name</td><td><code>pip install -U mcp-video</code> (1.6.31 shim → Kinocut 2.6.0)</td></tr>
 <tr><td>Editable clone</td><td><code>pip install -e .</code> from repo root</td></tr>
-<tr><td>No global install</td><td><code>uvx --from kinocut kino doctor</code></td></tr>
+<tr><td>No global install</td><td><code>uvx --from kinocut==2.6.0 kino doctor</code></td></tr>
 </tbody></table></div>
 <h2>Verify (doctor-first)</h2>
 <pre><code>
@@ -102,7 +103,7 @@ python scripts/golden_path.py   # from a clone
 <h2>MCP hosts</h2>
 <h3>Claude Code</h3>
 <pre><code>
-claude mcp add kinocut -- uvx --from kinocut kino
+claude mcp add kinocut -- uvx --from kinocut==2.6.0 kino --mcp
 
 </code></pre>
 <h3>Cursor / generic stdio JSON</h3>
@@ -115,7 +116,7 @@ claude mcp add kinocut -- uvx --from kinocut kino
 
       &quot;command&quot;: &quot;uvx&quot;,
 
-      &quot;args&quot;: [&quot;--from&quot;, &quot;kinocut&quot;, &quot;kino&quot;]
+      &quot;args&quot;: [&quot;--from&quot;, &quot;kinocut==2.6.0&quot;, &quot;kino&quot;, &quot;--mcp&quot;]
 
     }
 
@@ -124,21 +125,23 @@ claude mcp add kinocut -- uvx --from kinocut kino
 }
 
 </code></pre>
-<p>Same shape works for other MCP clients that launch a local stdio server.</p>
+<p>Same shape works for Codex CLI, T3 Code, Windsurf, Zed, Cline, Roo Code, and other MCP clients that launch a local stdio server. Default listing is 18 tools (8 hot-path tools, 8 operation families, <code>list_operations</code>, and <code>describe_operation</code>); set <code>KINOCUT_TOOLS=all</code> for all 210 tools or <code>KINOCUT_TOOLS=profile:editor</code> for a focused job profile.</p>
 <h3>Claude Desktop MCPB (staged)</h3>
 <p>Local package under <code>mcpb/</code> — launches an existing Python env with Kinocut; still needs FFmpeg.</p>
 <p>Native self-contained bundles are <strong>not</strong> published yet. See <a href="https://github.com/KyaniteLabs/kinocut/blob/master/docs/MCPB.md">MCPB.md</a>.</p>
-<h3>Multi-host plugins &amp; Omarchy (2.5.0)</h3>
-<p>In 2.5.0, Kinocut adds repo-local Claude Code (<code>.claude-plugin/marketplace.json</code>) and Codex (<code>.agents/plugins/marketplace.json</code>) marketplaces alongside Hermes Agent &amp; Desktop Studio, T3 Code, OpenCode, Gemini CLI, the Chrome/Chromium/Brave MV3 Companion, and Omarchy (<code>./packaging/omarchy/install-omarchy.sh</code> and <code>kino theme set omarchy</code>). Published package is <code>2.6.0</code> (210 MCP / 180 CLI; 18 default; <code>mcp-video==1.6.31</code>).</p>
+<h3>Multi-host plugins, Chrome Companion, and Omarchy</h3>
+<p>Kinocut 2.6.0 (210 MCP / 180 CLI; 18 default; <code>mcp-video==1.6.31</code>) supports repo-local Claude Code (<code>.claude-plugin/marketplace.json</code>) and Codex (<code>.agents/plugins/marketplace.json</code>) marketplaces alongside Hermes Agent &amp; Desktop Studio (<code>hermes plugins install kinocut</code>), T3 Code, OpenCode, Gemini CLI, and Omarchy (<code>kino theme omarchy --install</code> and <code>kino theme set omarchy</code>).</p>
+<p><strong>Chrome / Chromium / Brave Companion (MV3):</strong> download the deterministic archive at <a href="https://kyanitelabs.github.io/kinocut/downloads/kinocut-chrome-companion-latest.zip"><code>kinocut-chrome-companion-latest.zip</code></a> (<a href="https://kyanitelabs.github.io/kinocut/downloads/kinocut-chrome-companion-latest.zip.sha256"><code>.sha256</code></a>), load it unpacked at <code>chrome://extensions</code>, and run <code>python -m kinocut.native_messaging --install --extension-id &lt;EXTENSION_ID&gt;</code>.</p>
 <h2>Optional extras</h2>
 <div class="table-wrap"><table>
 <thead><tr><th>You want</th><th>Install</th><th>Notes</th></tr></thead><tbody>
-<tr><td>Whisper transcription</td><td><code>pip install &quot;kinocut[transcribe]&quot;</code></td><td>Large (torch)</td></tr>
-<tr><td>Image analysis</td><td><code>pip install &quot;kinocut[image]&quot;</code></td><td>~50 MB</td></tr>
-<tr><td>Stem separation</td><td><code>pip install &quot;kinocut[stems]&quot;</code></td><td>Large</td></tr>
-<tr><td>AI upscale</td><td><code>pip install &quot;kinocut[upscale]&quot;</code></td><td>Large; Python ≤3.12 often</td></tr>
-<tr><td>Procedural audio</td><td><code>pip install &quot;kinocut[audio]&quot;</code></td><td>numpy</td></tr>
-<tr><td>Everything AI</td><td><code>pip install &quot;kinocut[ai]&quot;</code></td><td>Several GB</td></tr>
+<tr><td>Whisper transcription</td><td><code>pip install &quot;kinocut[transcribe]==2.6.0&quot;</code></td><td>Large (openai-whisper + torch)</td></tr>
+<tr><td>Stem separation</td><td><code>pip install &quot;kinocut[stems]==2.6.0&quot;</code></td><td>Large (demucs + torch)</td></tr>
+<tr><td>AI upscale</td><td><code>pip install &quot;kinocut[upscale]==2.6.0&quot;</code></td><td>OpenCV DNN super-resolution (FSRCNN)</td></tr>
+<tr><td>Product/object cutouts</td><td><code>pip install &quot;kinocut[object-matte]==2.6.0&quot;</code></td><td>ONNX Runtime; downloads ~1 GB pinned weights on first use</td></tr>
+<tr><td>Image analysis</td><td><code>pip install &quot;kinocut[image]==2.6.0&quot;</code></td><td>Pillow, numpy, scikit-learn</td></tr>
+<tr><td>Procedural audio</td><td><code>pip install &quot;kinocut[audio]==2.6.0&quot;</code></td><td>numpy (<code>audio-analysis</code>, <code>audio-ai</code>, and <code>audio-midi</code> are aliases)</td></tr>
+<tr><td>Everything AI</td><td><code>pip install &quot;kinocut[ai]==2.6.0&quot;</code></td><td>Several GB; <code>all-ai</code> adds audio extras</td></tr>
 </tbody></table></div>
 <p>Core golden path <strong>does not</strong> require extras.</p>
 <h2>Hyperframes (optional)</h2>

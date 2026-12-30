@@ -115,6 +115,9 @@
         ],
         "featureList": [
           "210 MCP tools in published 2.6.0 (18 listed by default)",
+          "Native MCP 2.x form elicitation, stage-named progress, async tasks, cache_hints, and serverInfo metadata",
+          "Homebrew tap (kyanitelabs/tap/kinocut), PyPI, npm, GHCR, and Chrome Companion MV3 ZIP",
+          "T3 Code, Hermes Agent & Desktop Studio, Claude Code, Codex CLI, Cursor, OpenCode, Gemini CLI, and Omarchy support",
           "Single-pass repurpose with acoustic/discourse highlight selection",
           "Word-timed animated ASS captions with pixel ink QA",
           "360 dual-cam assembly from a stitched equirect MP4",
@@ -199,7 +202,7 @@
             "name": "How do I install Kinocut?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Install with pip install kinocut after installing FFmpeg. For Claude Code: claude mcp add kinocut -- uvx --from kinocut kino. Verify with kino doctor."
+              "text": "On macOS or Linux, run brew install kyanitelabs/tap/kinocut. Or install FFmpeg and run pip install kinocut==2.6.0. For Claude Code: claude mcp add kinocut -- uvx --from kinocut==2.6.0 kino --mcp. Verify with kino doctor."
             }
           },
           {
@@ -275,12 +278,12 @@
           {
             "@type": "HowToStep",
             "name": "Install Kinocut",
-            "text": "Run pip install kinocut, then kino doctor to verify FFmpeg and optional extras."
+            "text": "Run brew install kyanitelabs/tap/kinocut (macOS/Linux), or pip install kinocut==2.6.0, then kino doctor to verify FFmpeg and optional extras."
           },
           {
             "@type": "HowToStep",
             "name": "Connect an MCP client",
-            "text": "For Claude Code run: claude mcp add kinocut -- uvx --from kinocut kino. Cursor and other MCP clients can use the same uvx --from kinocut kino command over stdio."
+            "text": "For Claude Code run: claude mcp add kinocut -- uvx --from kinocut==2.6.0 kino --mcp. Cursor, Codex CLI, T3 Code, and other MCP clients can use the same uvx --from kinocut==2.6.0 kino --mcp command over stdio."
           }
         ]
       }
@@ -811,7 +814,7 @@
           <span class="ledger__gate">-35.2%<span class="n"><span lang="en">mcp wire bytes</span><span lang="es">bytes mcp</span></span></span>
           <div>
             <h3><span lang="en">Faster cold starts, HDR safety &amp; lean agent context</span><span lang="es">Arranque rápido, HDR seguro y menos contexto</span></h3>
-            <p><span lang="en"><code>3.43x</code> compiled POSIX C <code>process_guardian</code>, <code>2.57x</code> cached <code>0o600</code> encoder probes, and <code>2.07x</code> lazy <code>Client</code> imports. The default 18-tool MCP list stays ~23 KB; <code>KINOCUT_COMPACT_SCHEMAS=1</code> trims all 210 tools by <code>~17.3k</code> tokens/turn. Includes auto 10-bit HLG/PQ HDR → <code>bt709</code> SDR tone-mapping, zero-lag AAC joins (<code>start_time=0.000000</code>), and FFmpeg 9.1 <code>-aac_tns 0</code> true-peak compliance.</span><span lang="es"><code>process_guardian</code> en C POSIX <code>3.43x</code> más rápido, caché de encoders <code>0o600</code> (<code>2.57x</code>) e imports diferidos de <code>Client</code> (<code>2.07x</code>). El registro de 18 herramientas sigue en ~23 KB y <code>KINOCUT_COMPACT_SCHEMAS=1</code> recorta <code>~17.3k</code> tokens/turno en las 210 herramientas. Suma tone-mapping HDR HLG/PQ 10-bit → <code>bt709</code>, uniones AAC sin desfase y <code>-aac_tns 0</code> en FFmpeg 9.1.</span></p>
+            <p><span lang="en"><code>3.43x</code> compiled POSIX C <code>process_guardian</code>, <code>2.57x</code> cached <code>0o600</code> encoder probes, and <code>2.07x</code> lazy <code>Client</code> imports. The default 18-tool MCP list stays ~23 KB; <code>KINOCUT_COMPACT_SCHEMAS=1</code> trims all 210 tools by <code>-29.2%</code> (<code>165.9 → 117.5 KB</code>, <code>~12k</code> fewer tokens/turn on <code>mcp 2.4.1</code>; <code>-35.2%</code> measured on 2.4.0). Includes auto 10-bit HLG/PQ HDR → <code>bt709</code> SDR tone-mapping, zero-lag AAC joins (<code>start_time=0.000000</code>), and FFmpeg 9.1 <code>-aac_tns 0</code> true-peak compliance.</span><span lang="es"><code>process_guardian</code> en C POSIX <code>3.43x</code> más rápido, caché de encoders <code>0o600</code> (<code>2.57x</code>) e imports diferidos de <code>Client</code> (<code>2.07x</code>). El registro de 18 herramientas sigue en ~23 KB y <code>KINOCUT_COMPACT_SCHEMAS=1</code> recorta <code>-29.2%</code> (<code>165.9 → 117.5 KB</code>, <code>~12k</code> menos tokens/turno en <code>mcp 2.4.1</code>; <code>-35.2%</code> medido en 2.4.0). Suma tone-mapping HDR HLG/PQ 10-bit → <code>bt709</code>, uniones AAC sin desfase y <code>-aac_tns 0</code> en FFmpeg 9.1.</span></p>
           </div>
         </div>
       </div>
@@ -964,13 +967,24 @@
         </li>
         <li>
           <span class="take">
+            <span lang="en">shipped</span><span lang="es">incluido</span>
+          </span>
+          <p><strong>
+            <span lang="en">2.5.0: Cinema-Glass GUI, <code>O(1)</code> streaming sinks &amp; multi-host parity.</span>
+            <span lang="es">2.5.0: GUI Cinema-Glass, sinks <code>O(1)</code> en streaming y paridad multi-host.</span></strong>
+            <span lang="en">Shipped in 2.5.0 (210 MCP / 180 CLI with <code>kino theme</code>): six offline Cinema-Glass surfaces, live Omarchy sync, Claude/Codex repo marketplaces, <code>186.76x–1,716.79x</code> peak RAM drops, <code>45.20x</code> vectorized DSP, compact MCP schemas, and durable reversible voice-editing sessions.</span>
+            <span lang="es">Incluido en 2.5.0 (210 MCP / 180 CLI con <code>kino theme</code>): seis superficies Cinema-Glass offline, sincronía con Omarchy, marketplaces de Claude/Codex, caídas de RAM pico de <code>186.76x–1,716.79x</code>, DSP vectorizado <code>45.20x</code>, esquemas MCP compactos y sesiones de edición por voz reversibles.</span>
+          </p>
+        </li>
+        <li>
+          <span class="take">
             <span lang="en">published</span><span lang="es">publicado</span>
           </span>
           <p><strong>
-            <span lang="en">Cinema-Glass GUI, <code>O(1)</code> streaming sinks &amp; multi-host parity.</span>
-            <span lang="es">GUI Cinema-Glass, sinks <code>O(1)</code> en streaming y paridad multi-host.</span></strong>
-            <span lang="en">Published in 2.5.0 (210 MCP / 180 CLI with <code>kino theme</code>): six offline Cinema-Glass surfaces, live Omarchy sync, Claude/Codex repo marketplaces, <code>186.76x–1,716.79x</code> peak RAM drops, <code>45.20x</code> vectorized DSP, <code>-35.2%</code> compact MCP schemas, and durable reversible voice-editing sessions.</span>
-            <span lang="es">Publicado en 2.5.0 (210 MCP / 180 CLI con <code>kino theme</code>): seis superficies Cinema-Glass offline, sincronía con Omarchy, marketplaces de Claude/Codex, caídas de RAM pico de <code>186.76x–1,716.79x</code>, DSP vectorizado <code>45.20x</code>, esquemas MCP <code>-35.2%</code> y sesiones de edición por voz reversibles.</span>
+            <span lang="en">2.6.0: Native MCP 2.x, hardening &amp; automated distribution.</span>
+            <span lang="es">2.6.0: MCP 2.x nativo, endurecimiento y distribución automatizada.</span></strong>
+            <span lang="en">Published in 2.6.0 (210 MCP / 180 CLI; 18 default; <code>mcp-video==1.6.31</code>): form elicitation, stage-named progress, bounded async tasks, <code>cache_hints</code>, <code>serverInfo</code> metadata, hardened <code>.json</code> timeline loading, atomic waveform writes, dimension-preflighted transitions, Homebrew tap (<code>kyanitelabs/tap/kinocut</code>), and Chrome Companion ZIP on GitHub Pages.</span>
+            <span lang="es">Publicado en 2.6.0 (210 MCP / 180 CLI; 18 por defecto; <code>mcp-video==1.6.31</code>): confirmación por formulario (<em>elicitation</em>), progreso con etapa, tareas asíncronas acotadas, <code>cache_hints</code>, metadatos <code>serverInfo</code>, carga segura de timelines <code>.json</code>, escritura atómica de waveform, transiciones validadas, Homebrew tap y ZIP de Chrome Companion en GitHub Pages.</span>
           </p>
         </li>
         <li>

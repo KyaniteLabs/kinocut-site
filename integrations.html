@@ -64,11 +64,26 @@
     <div class="doc-rail" aria-hidden="true"><span class="doc-rail__gate">00:08</span><span></span></div>
 
 <h1>Integrations</h1>
+<h2>Native MCP 2.x protocol support</h2>
+<p>Kinocut 2.6.0 requires <code>mcp&gt;=2.3,&lt;3</code> (verified on <code>2.3.0</code> and <code>2.4.1</code>) and uses MCP 2.x natively over stdio and Streamable HTTP with unchanged tool input schemas:</p>
+<ul>
+<li><strong>Form elicitation:</strong> Elicitation-capable clients prompt before <code>video_direct_apply(confirm=False)</code> runs or an <code>output_exists</code> overwrite replaces a file; declines, cancels, and transport errors fail closed.</li>
+<li><strong>Stage-named progress:</strong> Emits <code>starting</code>, <code>palettegen</code>, <code>normalize</code>, <code>filtergraph</code>, <code>encode</code>, <code>render</code>, and <code>complete</code> without breaking 1-arg or 2-arg callbacks.</li>
+<li><strong>Async task lifecycle:</strong> Bounded in-memory task store (<code>MAX_ACTIVE_TASKS=8</code>, <code>MAX_STORED_TASKS=64</code>) serving <code>tasks/get</code>, <code>tasks/list</code>, <code>tasks/result</code>, and <code>tasks/cancel</code> with <code>io.modelcontextprotocol/related-task</code> metadata.</li>
+<li><strong>Metadata and cache hints:</strong> <code>serverInfo</code> declares <code>websiteUrl</code> (<code>https://kinocut.dev/</code>) and PNG/SVG <code>icons</code>; <code>2026-07-28</code> list responses emit <code>cache_hints</code> (<code>300_000 ms</code> public for tools/prompts/templates, <code>60_000 ms</code> private for resources).</li>
+</ul>
+<h2>Homebrew (macOS &amp; Linux)</h2>
+<pre><code>
+brew install kyanitelabs/tap/kinocut
+
+kino doctor
+
+</code></pre>
 <h2>Claude Code</h2>
 <pre><code>
-pip install kinocut
+pip install kinocut==2.6.0
 
-claude mcp add kinocut -- uvx --from kinocut kino
+claude mcp add kinocut -- uvx --from kinocut==2.6.0 kino --mcp
 
 kino doctor
 
@@ -85,7 +100,7 @@ kino doctor
 
       &quot;command&quot;: &quot;uvx&quot;,
 
-      &quot;args&quot;: [&quot;--from&quot;, &quot;kinocut&quot;, &quot;kino&quot;]
+      &quot;args&quot;: [&quot;--from&quot;, &quot;kinocut==2.6.0&quot;, &quot;kino&quot;, &quot;--mcp&quot;]
 
     }
 
@@ -94,20 +109,20 @@ kino doctor
 }
 
 </code></pre>
-<p>Restart Cursor; confirm tools appear; run <code>search_tools</code> for <code>trim</code> / <code>receipt</code> / <code>workflow</code>.</p>
+<p>Restart Cursor; confirm the 18 default tools appear; call <code>list_operations</code> with <code>trim</code>, <code>receipt</code>, or <code>workflow</code>, then <code>describe_operation</code> to inspect any operation schema.</p>
 <h2>Generic MCP client (stdio)</h2>
 <p>Command: <code>uvx</code></p>
-<p>Args: <code>--from kinocut kino</code></p>
+<p>Args: <code>--from kinocut==2.6.0 kino --mcp</code></p>
 <p>Transport: stdio</p>
 <p>Registry id: <code>tech.kyanitelabs/kinocut</code> (210 MCP tools in published <code>2.6.0</code>; 18 listed by default; <code>KINOCUT_TOOLS=all</code> serves all 210).</p>
 <h2>Hermes, T3 Code, Codex, OpenCode, Gemini &amp; Omarchy</h2>
-<p>Every host runs the same local Kinocut engine and shares <code>theme.json</code> on the <code>2.6.0</code> release:</p>
+<p>Every host runs the same local Kinocut 2.6.0 engine and shares <code>theme.json</code>:</p>
 <ul>
-<li><strong>Hermes Agent &amp; Desktop Studio:</strong> inline review card, Studio drawer with <code>9:16</code> safe-zone and <code>78% / 90% / 92%</code> caption guides, live render progress and ETA.</li>
-<li><strong>Claude Code &amp; Codex CLI:</strong> repo-local marketplaces (<code>.claude-plugin/marketplace.json</code>, <code>.agents/plugins/marketplace.json</code>) in 2.5.0.</li>
+<li><strong>Hermes Agent &amp; Desktop Studio:</strong> <code>hermes plugins install kinocut</code> adds the inline review card, Studio drawer with <code>9:16</code> safe-zone and <code>78% / 90% / 92%</code> caption guides, live render progress and ETA.</li>
+<li><strong>Claude Code &amp; Codex CLI:</strong> repo-local marketplaces (<code>.claude-plugin/marketplace.json</code>, <code>.agents/plugins/marketplace.json</code>) launching <code>uvx --from kinocut==2.6.0 kino --mcp</code>.</li>
 <li><strong>T3 Code, OpenCode, Gemini CLI:</strong> stdio MCP launcher with shared <code>video_review_card</code>, projection-gate <code>review.html</code>, and <code>build_ab_audition</code>.</li>
-<li><strong>Chrome / Chromium / Brave Companion (MV3):</strong> local Native Messaging host with Bay Inspector (<code>B</code>) and bidirectional <code>theme</code> sync.</li>
-<li><strong>Omarchy (Arch / Hyprland):</strong> <code>./packaging/omarchy/install-omarchy.sh</code> and <code>kino theme set omarchy</code> follow <code>~/.config/omarchy/current</code> live.</li>
+<li><strong>Chrome / Chromium / Brave Companion (MV3):</strong> download <a href="https://kyanitelabs.github.io/kinocut/downloads/kinocut-chrome-companion-latest.zip"><code>kinocut-chrome-companion-latest.zip</code></a> (<a href="https://kyanitelabs.github.io/kinocut/downloads/kinocut-chrome-companion-latest.zip.sha256"><code>.sha256</code></a>); local Native Messaging host with <code>B</code> bay switching, Bay Inspector (<code>Shift+B</code>), and bidirectional <code>theme</code> sync.</li>
+<li><strong>Omarchy (Arch / Hyprland):</strong> <code>kino theme omarchy --install</code> hooks the theme switch, adds the <strong>Kinocut Studio</strong> launcher entry, links the skill, and follows <code>~/.local/state/omarchy/current</code> live (falling back to <code>~/.config/omarchy/current</code>).</li>
 </ul>
 <h2>Python automation / CI</h2>
 <pre><code>

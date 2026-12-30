@@ -29,7 +29,7 @@
   <header class="doc-top wrap">
     <a class="doc-brand" href="/" aria-label="KinoCut home"><img class="brand-mark" src="/img/brand/kinocut-approved-512.png" width="28" height="28" alt="" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4283 800" width="102" height="20" aria-hidden="true" focusable="false" data-brand-typeface="Chakra Petch Bold"><g xmlns="http://www.w3.org/2000/svg" id="font-derived-lettering" fill="currentColor" transform="translate(-15 750) scale(1 -1)"><path id="glyph-0-K" d="M65 700H201V407H307L476 700H629L424 351L646 0H490L306 291H201V0H65Z" transform="translate(0 0)" /><path id="glyph-1-I" d="M70 700H206V0H70Z" transform="translate(651 0)" /><path id="glyph-2-N" d="M65 700H187L499 225H501V700H632V0H510L198 474H196V0H65Z" transform="translate(927 0)" /><path id="glyph-3-O" d="M55 115V585L170 700H530L645 585V115L530 0H170ZM458 116 509 167V533L458 584H242L191 533V167L242 116Z" transform="translate(1624 0)" /><path id="glyph-4-C" d="M55 115V585L170 700H512L625 587V480H489V537L442 584H242L191 533V167L242 116H442L489 163V220H625V113L512 0H170Z" transform="translate(2324 0)" /><path id="glyph-5-U" d="M65 120V700H201V167L252 116H448L499 167V700H635V120L515 0H185Z" transform="translate(2979 0)" /><path id="glyph-6-T" d="M224 585H15V700H569V585H360V0H224Z" transform="translate(3679 0)" /></g></svg></a>
     <div class="doc-meta" role="group" aria-label="Status">
-      <span class="chip chip--trust">2.6.1 published</span>
+      <span class="chip chip--trust" data-release="version-chip">2.6.1 published</span>
       <span class="chip">local-first</span>
       <a class="chip chip--pending" href="/receipt.html">human review</a>
     </div>
@@ -65,11 +65,11 @@
 
 <h1>Frequently Asked Questions</h1>
 <h2>What is Kinocut?</h2>
-<p>Kinocut is an open-source MCP server, Python library, and CLI that wraps FFmpeg, PUSHING CREATION-style planning, Hyperframes, and local repurposing workflows for AI-agent video editing and creation. It runs locally, requires no cloud services, and is free under the Apache-2.0 license.</p>
+<p>Kinocut is an open-source MCP server, Python library, and CLI that wraps FFmpeg, planning, Hyperframes, and local repurposing workflows for AI-agent video editing and creation. It runs locally, requires no cloud services, and is free under the Apache-2.0 license.</p>
 <h2>What is MCP?</h2>
 <p>MCP (Model Context Protocol) is a standard protocol that lets AI agents like Claude Code and Cursor call external tools through a structured interface. Think of it as &quot;USB-C for AI tools&quot; — a universal connector between agents and capabilities.</p>
 <h2>Is Kinocut on the MCP Registry?</h2>
-<p>Yes. <a href="https://registry.modelcontextprotocol.io/v0/servers/tech.kyanitelabs%2Fkinocut/versions/latest">Kinocut 2.6.1 is active on the official MCP Registry</a> under the immutable identifier <code>tech.kyanitelabs/kinocut</code>. Release metadata is published from <code>server.json</code> after package publication.</p>
+<p>Yes. <a href="https://registry.modelcontextprotocol.io/v0/servers/tech.kyanitelabs%2Fkinocut/versions/latest">Kinocut <span data-release="version">2.6.1</span> is active on the official MCP Registry</a> under the immutable identifier <code>tech.kyanitelabs/kinocut</code>. Release metadata is published from <code>server.json</code> after package publication.</p>
 <h2>Which AI agents work with Kinocut?</h2>
 <p>Any MCP-compatible agent: Claude Code, Codex CLI, T3 Code, Hermes Agent &amp; Desktop, Cursor, OpenCode, Gemini CLI, Windsurf, Cline, and any client that supports stdio MCP. The Chrome/Chromium/Brave MV3 Companion talks over local Native Messaging.</p>
 <h2>Do I need FFmpeg installed?</h2>
@@ -81,24 +81,21 @@
 <h2>Can I use it without an AI agent?</h2>
 <p>Yes. Kinocut has three interfaces: MCP server (for agents), Python client (for scripts), and CLI (for terminal use). You can use any of them independently.</p>
 <h2>How do I install it?</h2>
-<pre><code>
-brew install kyanitelabs/tap/kinocut   # macOS/Linux Homebrew tap (installs ffmpeg + uv)
+<pre><code>brew install kyanitelabs/tap/kinocut   # macOS/Linux Homebrew tap (installs ffmpeg + uv)
 # or:
-pip install kinocut==2.6.1
-kino doctor
-
-</code></pre>
-<p>For optional AI features such as transcription, stem separation, upscaling, or object cutouts, install the extras in <a href="/install.html">install.html</a> (for example <code>pip install &quot;kinocut[object-matte]==2.6.1&quot;</code> or <code>pip install &quot;kinocut[ai]==2.6.1&quot;</code>).</p>
-<h2>What does native MCP 2.x support in 2.6.1 add?</h2>
-<p>Kinocut 2.6.1 requires <code>mcp&gt;=2.3,&lt;3</code> (verified on <code>2.3.0</code> and <code>2.4.1</code>) and uses MCP 2.x natively across stdio and Streamable HTTP: capability-gated form elicitation for <code>video_direct_apply(confirm=False)</code> and <code>output_exists</code> overwrites, stage-named progress notifications, a bounded async task store (<code>tasks/get</code>, <code>tasks/list</code>, <code>tasks/result</code>, <code>tasks/cancel</code>), <code>2026-07-28</code> <code>cache_hints</code>, and <code>serverInfo</code> <code>websiteUrl</code>/PNG/SVG <code>icons</code> — with unchanged tool input schemas.</p>
+pip install kinocut
+kino doctor</code></pre>
+<p>For optional AI features such as transcription, stem separation, upscaling, or object cutouts, install the extras in <a href="/install.html">install.html</a> (for example <code>pip install &quot;kinocut[object-matte]&quot;</code> or <code>pip install &quot;kinocut[ai]&quot;</code>).</p>
+<h2>What does native MCP 2.x support add?</h2>
+<p>Since 2.6.0, Kinocut requires <code>mcp&gt;=2.3,&lt;3</code> (verified on <code>2.3.0</code> and <code>2.4.1</code>) and uses MCP 2.x natively across stdio and Streamable HTTP — form elicitation, stage-named progress, bounded async tasks, <code>cache_hints</code>, and <code>serverInfo</code> metadata with unchanged tool schemas. See <a href="/integrations.html">integrations.html</a> for protocol details.</p>
 <h2>What are the AI-powered features?</h2>
 <p>Kinocut includes optional local Whisper transcription, Demucs stem separation, OpenCV DNN super-resolution (FSRCNN) upscaling, ONNX object matte (<code>birefnet-general</code>), silence and disfluency detection, highlight discovery, scene detection, color grading, spatial audio, speaker-aware reframe planning, and governed AI-video review/salvage. Optional models are capability-gated: the core FFmpeg editing surface still works when an AI extra is absent.</p>
 <h2>What tool areas does it cover?</h2>
-<p>Kinocut 2.6.1 registers 210 MCP tools and 180 CLI commands. By default the server lists 18 tools: an 8-tool hot path, 8 operation families (covering editing, effects, audio, AI, image, QC, planning, and platform workflows), plus <code>list_operations</code> and <code>describe_operation</code> to discover and inspect any operation without loading the full catalog. Set <code>KINOCUT_TOOLS=all</code> to list all 210 tools or <code>KINOCUT_TOOLS=profile:&lt;name&gt;</code> for one job profile.</p>
+<p>Kinocut <span data-release="version">2.6.1</span> registers <span data-release="mcp">210</span> MCP tools and <span data-release="cli">180</span> CLI commands. By default the server lists <span data-release="default-mcp">18</span> tools: an 8-tool hot path, 8 operation families (covering editing, effects, audio, AI, image, QC, planning, and platform workflows), plus <code>list_operations</code> and <code>describe_operation</code> to discover and inspect any operation without loading the full catalog. Set <code>KINOCUT_TOOLS=all</code> to list all <span data-release="mcp">210</span> tools or <code>KINOCUT_TOOLS=profile:&lt;name&gt;</code> for one job profile.</p>
 <h2>What are the cinematic creation tools?</h2>
 <p>The cinematic creation tools add a pre-production workflow: <code>video_project_create</code> scaffolds a project with <code>style.md</code>, <code>storyboard.md</code>, and <code>refs/</code>; <code>style_pack_read</code> parses STYLE_ and NEG_ blocks; <code>storyboard_read</code> parses shot rows; and <code>shot_prompt_render</code> expands a storyboard shot into generic positive and negative prompts (Kinocut never calls a generation provider).</p>
 <h2>What do the Hyperframes and repurposing tools add?</h2>
-<p>Hyperframes tools cover project scaffolds, renders, snapshots, layout inspection, catalog blocks, website capture, local TTS, transcription import, background removal (including optional <code>object-matte</code> for products), diagnostics, and benchmarking. Repurposing tools review saved plans, render approved Shorts/Reels/TikTok variants, and build integrity-checked packages with word-timed ASS caption QA. Kinocut 2.6.1 also includes spoken direction (<code>video_direct</code> / <code>video_direct_apply</code>), 360 dual-cam assembly, the offline six-surface Edit-Bay Cinema-Glass UI with <code>kino theme omarchy --install</code>, and native MCP 2.x elicitation, progress, and async tasks.</p>
+<p>Hyperframes tools cover project scaffolds, renders, snapshots, layout inspection, catalog blocks, website capture, local TTS, transcription import, background removal (including optional <code>object-matte</code> for products), diagnostics, and benchmarking. Repurposing tools review saved plans, render approved Shorts/Reels/TikTok variants, and build integrity-checked packages with word-timed ASS caption QA. Kinocut also includes spoken direction (<code>video_direct</code> / <code>video_direct_apply</code>), 360 dual-cam assembly, the offline six-surface Edit-Bay Cinema-Glass UI with <code>kino theme omarchy --install</code>, and native MCP 2.x elicitation, progress, and async tasks.</p>
 <h2>Can it edit Insta360 or other 360 video?</h2>
 <p>Yes — from a <strong>stitched equirectangular 360 MP4</strong>, not a raw <code>.insv</code> or GoPro <code>.360</code>. Call <code>video_intent</code> with a 360/desk/table goal (or <code>Client.propose_360_assembly</code>), approve the <code>360_assembly_plan</code>, then render split / switch / PiP / single. Camera-agnostic: Insta360, Ricoh Theta, GoPro MAX, DJI Osmo 360, or any 2:1 / spherical-tagged export. There is no extra MCP tool name.</p>
 <h2>Is it free?</h2>

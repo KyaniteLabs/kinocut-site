@@ -202,7 +202,7 @@
             "name": "How do I install Kinocut?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "On macOS or Linux, run brew install kyanitelabs/tap/kinocut. Or install FFmpeg and run pip install kinocut==2.6.1. For Claude Code: claude mcp add kinocut -- uvx --from kinocut==2.6.1 kino --mcp. Verify with kino doctor."
+              "text": "On macOS or Linux, run brew install kyanitelabs/tap/kinocut. Or install FFmpeg and run pip install kinocut. For Claude Code: claude mcp add kinocut -- uvx --from kinocut kino --mcp. Verify with kino doctor."
             }
           },
           {
@@ -242,7 +242,7 @@
             "name": "Was Kinocut formerly called mcp-video?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Kinocut 1.7.0 was the rename of mcp-video; current published is 2.6.1. Compatibility package mcp-video==1.6.32 installs kinocut==2.6.1. Compatibility entry points, imports, environment variables, and receipt keys remain supported."
+              "text": "Yes. Kinocut 1.7.0 was the rename of mcp-video. Compatibility package mcp-video remains supported during the transition window, along with legacy entry points, imports, environment variables, and receipt keys."
             }
           }
         ]
@@ -278,12 +278,12 @@
           {
             "@type": "HowToStep",
             "name": "Install Kinocut",
-            "text": "Run brew install kyanitelabs/tap/kinocut (macOS/Linux), or pip install kinocut==2.6.1, then kino doctor to verify FFmpeg and optional extras."
+            "text": "Run brew install kyanitelabs/tap/kinocut (macOS/Linux), or pip install kinocut, then kino doctor to verify FFmpeg and optional extras."
           },
           {
             "@type": "HowToStep",
             "name": "Connect an MCP client",
-            "text": "For Claude Code run: claude mcp add kinocut -- uvx --from kinocut==2.6.1 kino --mcp. Cursor, Codex CLI, T3 Code, and other MCP clients can use the same uvx --from kinocut==2.6.1 kino --mcp command over stdio."
+            "text": "For Claude Code run: claude mcp add kinocut -- uvx --from kinocut kino --mcp. Cursor, Codex CLI, T3 Code, and other MCP clients can use the same uvx --from kinocut kino --mcp command over stdio."
           }
         ]
       }
@@ -300,7 +300,7 @@
   <div class="playhead__tc" id="playheadTc" aria-hidden="true">00:00:00;00</div>
 
   <header class="bay-top">
-    <a class="bay-brand" href="/" aria-label="KinoCut home"><img class="brand-mark" src="/img/brand/kinocut-approved-64.webp" width="32" height="32" alt="" aria-hidden="true"><span class="bay-brand__text"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4283 800" width="102" height="20" aria-hidden="true" focusable="false" data-brand-typeface="Chakra Petch Bold"><g xmlns="http://www.w3.org/2000/svg" id="font-derived-lettering" fill="currentColor" transform="translate(-15 750) scale(1 -1)"><path id="glyph-0-K" d="M65 700H201V407H307L476 700H629L424 351L646 0H490L306 291H201V0H65Z" transform="translate(0 0)" /><path id="glyph-1-I" d="M70 700H206V0H70Z" transform="translate(651 0)" /><path id="glyph-2-N" d="M65 700H187L499 225H501V700H632V0H510L198 474H196V0H65Z" transform="translate(927 0)" /><path id="glyph-3-O" d="M55 115V585L170 700H530L645 585V115L530 0H170ZM458 116 509 167V533L458 584H242L191 533V167L242 116Z" transform="translate(1624 0)" /><path id="glyph-4-C" d="M55 115V585L170 700H512L625 587V480H489V537L442 584H242L191 533V167L242 116H442L489 163V220H625V113L512 0H170Z" transform="translate(2324 0)" /><path id="glyph-5-U" d="M65 120V700H201V167L252 116H448L499 167V700H635V120L515 0H185Z" transform="translate(2979 0)" /><path id="glyph-6-T" d="M224 585H15V700H569V585H360V0H224Z" transform="translate(3679 0)" /></g></svg><span class="bay-brand__sub">edit bay · 2.6.1</span></span>
+    <a class="bay-brand" href="/" aria-label="KinoCut home"><img class="brand-mark" src="/img/brand/kinocut-approved-64.webp" width="32" height="32" alt="" aria-hidden="true"><span class="bay-brand__text"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4283 800" width="102" height="20" aria-hidden="true" focusable="false" data-brand-typeface="Chakra Petch Bold"><g xmlns="http://www.w3.org/2000/svg" id="font-derived-lettering" fill="currentColor" transform="translate(-15 750) scale(1 -1)"><path id="glyph-0-K" d="M65 700H201V407H307L476 700H629L424 351L646 0H490L306 291H201V0H65Z" transform="translate(0 0)" /><path id="glyph-1-I" d="M70 700H206V0H70Z" transform="translate(651 0)" /><path id="glyph-2-N" d="M65 700H187L499 225H501V700H632V0H510L198 474H196V0H65Z" transform="translate(927 0)" /><path id="glyph-3-O" d="M55 115V585L170 700H530L645 585V115L530 0H170ZM458 116 509 167V533L458 584H242L191 533V167L242 116Z" transform="translate(1624 0)" /><path id="glyph-4-C" d="M55 115V585L170 700H512L625 587V480H489V537L442 584H242L191 533V167L242 116H442L489 163V220H625V113L512 0H170Z" transform="translate(2324 0)" /><path id="glyph-5-U" d="M65 120V700H201V167L252 116H448L499 167V700H635V120L515 0H185Z" transform="translate(2979 0)" /><path id="glyph-6-T" d="M224 585H15V700H569V585H360V0H224Z" transform="translate(3679 0)" /></g></svg><span class="bay-brand__sub" data-release="bay-label">edit bay · 2.6.1</span></span>
     </a>
     <div class="bay-status" role="group" aria-label="System status">
       <span><i class="led" aria-hidden="true"></i> preflight</span>
@@ -443,8 +443,8 @@
     <!-- QUICK FACTS (SEO / GEO scannable) -->
     <section class="wrap facts" aria-label="Kinocut quick facts">
       <ul class="facts__list">
-        <li><strong>2.6.1</strong><span lang="en">latest release</span><span lang="es">última versión</span></li>
-        <li><strong>210</strong><span lang="en">MCP tools published</span><span lang="es">herramientas MCP publicadas</span></li>
+        <li><strong data-release="version">2.6.1</strong><span lang="en">latest release</span><span lang="es">última versión</span></li>
+        <li><strong data-release="mcp">210</strong><span lang="en">MCP tools published</span><span lang="es">herramientas MCP publicadas</span></li>
         <li><strong>Apache-2.0</strong><span lang="en">free &amp; open source</span><span lang="es">gratis y open source</span></li>
         <li><strong>local</strong><span lang="en">no upload · no credits</span><span lang="es">sin subida · sin créditos</span></li>
         <li><strong>MCP</strong><span lang="en">Claude Code · Cursor · CLI</span><span lang="es">Claude Code · Cursor · CLI</span></li>
@@ -518,11 +518,11 @@
             </h3>
             <p>
               <span lang="en">Out-of-range filters, mismatched merges, broken audio maps, overflowing
-              text — caught and explained before FFmpeg renders a single frame. 210 structured MCP tools
-              in published 2.6.1, every parameter validated server-side.</span>
+              text — caught and explained before FFmpeg renders a single frame. <span data-release="mcp">210</span> structured MCP tools
+              in published <span data-release="version">2.6.1</span>, every parameter validated server-side.</span>
               <span lang="es">Filtros fuera de rango, uniones incompatibles, audio mal mapeado, texto
-              desbordado — detectados y explicados antes de que FFmpeg genere un solo cuadro. 210
-              herramientas MCP en la 2.6.1 publicada, cada parámetro validado en el servidor.</span>
+              desbordado — detectados y explicados antes de que FFmpeg genere un solo cuadro. <span data-release="mcp">210</span>
+              herramientas MCP en la <span data-release="version">2.6.1</span> publicada, cada parámetro validado en el servidor.</span>
             </p>
           </div>
         </div>
@@ -694,7 +694,7 @@
         </figure>
       </div>
       <p class="bay-viewer__cta">
-        <a href="/v2-5.html"><span lang="en">Open full 10-surface visual tour &amp; before/after plates →</span><span lang="es">Abrir recorrido visual completo de 10 superficies →</span></a>
+        <a href="/v2-5.html"><span lang="en">Open full 10-capture visual tour &amp; before/after plates →</span><span lang="es">Abrir recorrido visual completo de 10 capturas →</span></a>
       </p>
       <div class="ledger">
         <div class="ledger__row">
@@ -778,9 +778,9 @@
           <div class="delta-track delta-track--after"><span>2.5.0</span><svg class="delta-track__svg" viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="1" width="200" height="8" rx="1" fill="rgba(255,255,255,0.05)" /><rect x="0" y="1" width="2" height="8" rx="1" fill="#52d3aa" /></svg><span class="delta-track__val">0.36 ms</span></div>
         </div>
         <div class="delta-row">
-          <div class="delta-row__head"><span class="delta-row__title"><span lang="en">Full 210-tool MCP <code>tools/list</code></span><span lang="es">Payload 210 herramientas MCP</span></span><span class="delta-row__gain">−35.2%</span></div>
-          <div class="delta-track"><span>2.4.0</span><svg class="delta-track__svg" viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="1" width="200" height="8" rx="1" fill="rgba(148,168,176,0.38)" /></svg><span class="delta-track__val">196.4 KB</span></div>
-          <div class="delta-track delta-track--after"><span>compact</span><svg class="delta-track__svg" viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="1" width="200" height="8" rx="1" fill="rgba(255,255,255,0.05)" /><rect x="0" y="1" width="129.5" height="8" rx="1" fill="#52d3aa" /></svg><span class="delta-track__val">127.2 KB</span></div>
+          <div class="delta-row__head"><span class="delta-row__title"><span lang="en">Full 210-tool MCP <code>tools/list</code></span><span lang="es">Payload 210 herramientas MCP</span></span><span class="delta-row__gain">−29.2%</span></div>
+          <div class="delta-track"><span>mcp 2.4.1</span><svg class="delta-track__svg" viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="1" width="200" height="8" rx="1" fill="rgba(148,168,176,0.38)" /></svg><span class="delta-track__val">165.9 KB</span></div>
+          <div class="delta-track delta-track--after"><span>compact</span><svg class="delta-track__svg" viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="1" width="200" height="8" rx="1" fill="rgba(255,255,255,0.05)" /><rect x="0" y="1" width="141.6" height="8" rx="1" fill="#52d3aa" /></svg><span class="delta-track__val">117.5 KB</span></div>
         </div>
         <div class="delta-row">
           <div class="delta-row__head"><span class="delta-row__title"><span lang="en">Hosted CI wall time (PR #950)</span><span lang="es">Tiempo CI alojado (PR #950)</span></span><span class="delta-row__gain">2.56x</span></div>
@@ -811,7 +811,7 @@
           </div>
         </div>
         <div class="ledger__row">
-          <span class="ledger__gate">-35.2%<span class="n"><span lang="en">mcp wire bytes</span><span lang="es">bytes mcp</span></span></span>
+          <span class="ledger__gate">−29.2%<span class="n"><span lang="en">mcp wire bytes</span><span lang="es">bytes mcp</span></span></span>
           <div>
             <h3><span lang="en">Faster cold starts, HDR safety &amp; lean agent context</span><span lang="es">Arranque rápido, HDR seguro y menos contexto</span></h3>
             <p><span lang="en"><code>3.43x</code> compiled POSIX C <code>process_guardian</code>, <code>2.57x</code> cached <code>0o600</code> encoder probes, and <code>2.07x</code> lazy <code>Client</code> imports. The default 18-tool MCP list stays ~23 KB; <code>KINOCUT_COMPACT_SCHEMAS=1</code> trims all 210 tools by <code>-29.2%</code> (<code>165.9 → 117.5 KB</code>, <code>~12k</code> fewer tokens/turn on <code>mcp 2.4.1</code>; <code>-35.2%</code> measured on 2.4.0). Includes auto 10-bit HLG/PQ HDR → <code>bt709</code> SDR tone-mapping, zero-lag AAC joins (<code>start_time=0.000000</code>), and FFmpeg 9.1 <code>-aac_tns 0</code> true-peak compliance.</span><span lang="es"><code>process_guardian</code> en C POSIX <code>3.43x</code> más rápido, caché de encoders <code>0o600</code> (<code>2.57x</code>) e imports diferidos de <code>Client</code> (<code>2.07x</code>). El registro de 18 herramientas sigue en ~23 KB y <code>KINOCUT_COMPACT_SCHEMAS=1</code> recorta <code>-29.2%</code> (<code>165.9 → 117.5 KB</code>, <code>~12k</code> menos tokens/turno en <code>mcp 2.4.1</code>; <code>-35.2%</code> medido en 2.4.0). Suma tone-mapping HDR HLG/PQ 10-bit → <code>bt709</code>, uniones AAC sin desfase y <code>-aac_tns 0</code> en FFmpeg 9.1.</span></p>
@@ -831,11 +831,9 @@
         <span lang="es">Verbos que los agentes eligen bien</span>
       </h2>
       <p>
-        <span lang="en">A small set of intent-level verbs up front — 210 structured MCP tools in
-        published 2.5.0 underneath for when you need the depth: effects, transitions, audio synthesis,
+        <span lang="en">A small set of intent-level verbs up front — <span data-release="mcp">210</span> structured MCP tools underneath for when you need the depth: effects, transitions, audio synthesis,
         analysis, Hyperframes HTML-native rendering, workflow receipts, and video rescue.</span>
-        <span lang="es">Un conjunto pequeño de verbos de intención al frente — 210 herramientas MCP
-        en la 2.5.0 publicada debajo para cuando necesitas profundidad: efectos, transiciones,
+        <span lang="es">Un conjunto pequeño de verbos de intención al frente — <span data-release="mcp">210</span> herramientas MCP debajo para cuando necesitas profundidad: efectos, transiciones,
         síntesis de audio, análisis, render HTML-nativo con Hyperframes, recibos de flujo y rescate
         de video.</span>
       </p>
@@ -908,14 +906,14 @@
       <p>
         <span lang="en"><strong>Kinocut</strong> is an open-source <strong>video editing MCP server</strong>
         for AI agents, plus a matching Python client and <code>kino</code> CLI. It runs locally on
-        <strong>FFmpeg</strong>, exposes 210 structured tools in published <strong>2.6.1</strong>, and is
+        <strong>FFmpeg</strong>, exposes <span data-release="mcp">210</span> structured tools in published <strong data-release="version">2.6.1</strong>, and is
         designed so agent-produced media can be inspected, scored, and human-reviewed before publish.
         The official package is <code>kinocut</code> on PyPI; the MCP Registry id is
         <code>tech.kyanitelabs/kinocut</code>; the product site is <strong>kinocut.dev</strong>.</span>
         <span lang="es"><strong>Kinocut</strong> es un <strong>servidor MCP de edición de video</strong>
         de código abierto para agentes de IA, más un cliente Python y la CLI <code>kino</code>. Corre
-        localmente sobre <strong>FFmpeg</strong>, expone 210 herramientas estructuradas en la
-        <strong>2.6.1</strong> publicada, y está pensado para que el video hecho por agentes se pueda
+        localmente sobre <strong>FFmpeg</strong>, expone <span data-release="mcp">210</span> herramientas estructuradas en la
+        <strong data-release="version">2.6.1</strong> publicada, y está pensado para que el video hecho por agentes se pueda
         inspeccionar, evaluar y revisar por humanos antes de publicar. El paquete oficial es
         <code>kinocut</code> en PyPI; el id del MCP Registry es <code>tech.kyanitelabs/kinocut</code>;
         el sitio del producto es <strong>kinocut.dev</strong>.</span>
@@ -949,14 +947,10 @@
         <span lang="en">Where this is going</span>
         <span lang="es">Hacia dónde va</span>
       </h2>
-      <p class="roadmap__lede">
-        <span lang="en">Published today is <strong>2.6.1</strong> (210 MCP tools / 180 CLI commands) — 18 MCP tools listed by default, native MCP 2.x elicitation across both <code>core</code> and <code>all</code> surfaces, cooperative <code>tasks/cancel</code> subprocess shutdown, session-scoped tasks, standalone background task elicitation/progress, <code>.well-known/*</code> discovery, fail-closed live claims, and five zero-loss optimizations (105× warm <code>list_operations()</code>, O(1) family dispatch, parallel <code>video_doctor</code>/<code>release_checkpoint</code>/merge probing), building on 2.6.0's native MCP 2.x features and hardened guards, 2.5.0's six-surface offline Cinema-Glass GUI and streaming FFmpeg sinks, and 2.4.0's compiled single-pass repurposing.</span>
-        <span lang="es">Hoy está publicada la <strong>2.6.1</strong> (210 herramientas MCP / 180 comandos CLI): 18 herramientas MCP listadas por defecto, elicitación nativa de MCP 2.x tanto en <code>core</code> como en <code>all</code>, cierre cooperativo de subprocesos en <code>tasks/cancel</code>, tareas aisladas por sesión, elicitación y progreso en segundo plano por el canal independiente, descubrimiento <code>.well-known/*</code>, verificación en vivo fail-closed y cinco optimizaciones sin pérdida de calidad (<code>list_operations()</code> en caliente 105× más rápido, despacho de familias O(1), y <code>video_doctor</code>/<code>release_checkpoint</code>/merge en paralelo), sobre MCP 2.x nativo de 2.6.0, la GUI offline Cinema-Glass de 2.5.0 y el repurpose compilado en una pasada de 2.4.0.</span>
-      </p>
       <ol>
         <li>
           <span class="take">
-            <span lang="en">published</span><span lang="es">publicado</span>
+            <span lang="en">shipped</span><span lang="es">publicado</span>
           </span>
           <p><strong>
             <span lang="en">2.4.0: compiled repurpose, pixel-verified captions &amp; Desktop Studio.</span>
@@ -967,7 +961,7 @@
         </li>
         <li>
           <span class="take">
-            <span lang="en">shipped</span><span lang="es">incluido</span>
+            <span lang="en">shipped</span><span lang="es">publicado</span>
           </span>
           <p><strong>
             <span lang="en">2.5.0: Cinema-Glass GUI, <code>O(1)</code> streaming sinks &amp; multi-host parity.</span>
@@ -978,7 +972,7 @@
         </li>
         <li>
           <span class="take">
-            <span lang="en">published</span><span lang="es">publicado</span>
+            <span lang="en">shipped</span><span lang="es">publicado</span>
           </span>
           <p><strong>
             <span lang="en">2.6.1: MCP 2.x reliability, discovery &amp; zero-loss optimizations.</span>
@@ -999,12 +993,12 @@
         </li>
         <li>
           <span class="take">
-            <span lang="en">and</span><span lang="es">y</span>
+            <span lang="en">in core</span><span lang="es">en el núcleo</span>
           </span>
           <p><strong>
             <span lang="en">Provenance and compositor depth.</span><span lang="es">Procedencia y composición avanzada.</span></strong>
-            <span lang="en">Optional C2PA export credentials, revision-to-render lineage, alpha-aware layered compositing, per-layer effect routing, and deterministic rendered-output checks are implemented on the development tip.</span>
-            <span lang="es">Las credenciales C2PA opcionales, el linaje de revisión a render, la composición por capas con alfa, los efectos por capa y las comprobaciones deterministas del render están implementados en la punta de desarrollo.</span>
+            <span lang="en">Optional C2PA export credentials, revision-to-render lineage, alpha-aware layered compositing, per-layer effect routing, and deterministic rendered-output checks are implemented.</span>
+            <span lang="es">Las credenciales C2PA opcionales, el linaje de revisión a render, la composición por capas con alfa, los efectos por capa y las comprobaciones deterministas del render están implementados.</span>
           </p>
         </li>
       </ol>
@@ -1066,8 +1060,8 @@
         <details>
           <summary><span lang="en">Was it called mcp-video?</span><span lang="es">¿Se llamaba mcp-video?</span></summary>
           <p>
-            <span lang="en">Yes. Kinocut 1.7.0 was the rename; current is 2.6.1. Compatibility package <code>mcp-video==1.6.32</code> installs <code>kinocut==2.6.1</code>. Compatibility entry points, imports, environment variables, and receipt keys remain supported.</span>
-            <span lang="es">Sí. Kinocut 1.7.0 fue el renombre; la publicada actual es 2.6.1. El paquete de compatibilidad <code>mcp-video==1.6.32</code> instala <code>kinocut==2.6.1</code>. Los puntos de compatibilidad, imports, variables de entorno y claves de recibo se mantienen.</span>
+            <span lang="en">Yes. Kinocut 1.7.0 was the rename; current is <span data-release="version">2.6.1</span>. Compatibility package <code data-release="shim-pin">mcp-video==1.6.32</code> installs <code data-release="kinocut-pin">kinocut==2.6.1</code>. Compatibility entry points, imports, environment variables, and receipt keys remain supported.</span>
+            <span lang="es">Sí. Kinocut 1.7.0 fue el renombre; la publicada actual es <span data-release="version">2.6.1</span>. El paquete de compatibilidad <code data-release="shim-pin">mcp-video==1.6.32</code> instala <code data-release="kinocut-pin">kinocut==2.6.1</code>. Los puntos de compatibilidad, imports, variables de entorno y claves de recibo se mantienen.</span>
           </p>
         </details>
       </div>

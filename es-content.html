@@ -29,7 +29,7 @@
   <header class="doc-top wrap">
     <a class="doc-brand" href="/" aria-label="KinoCut home"><img class="brand-mark" src="/img/brand/kinocut-approved-512.png" width="28" height="28" alt="" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4283 800" width="102" height="20" aria-hidden="true" focusable="false" data-brand-typeface="Chakra Petch Bold"><g xmlns="http://www.w3.org/2000/svg" id="font-derived-lettering" fill="currentColor" transform="translate(-15 750) scale(1 -1)"><path id="glyph-0-K" d="M65 700H201V407H307L476 700H629L424 351L646 0H490L306 291H201V0H65Z" transform="translate(0 0)" /><path id="glyph-1-I" d="M70 700H206V0H70Z" transform="translate(651 0)" /><path id="glyph-2-N" d="M65 700H187L499 225H501V700H632V0H510L198 474H196V0H65Z" transform="translate(927 0)" /><path id="glyph-3-O" d="M55 115V585L170 700H530L645 585V115L530 0H170ZM458 116 509 167V533L458 584H242L191 533V167L242 116Z" transform="translate(1624 0)" /><path id="glyph-4-C" d="M55 115V585L170 700H512L625 587V480H489V537L442 584H242L191 533V167L242 116H442L489 163V220H625V113L512 0H170Z" transform="translate(2324 0)" /><path id="glyph-5-U" d="M65 120V700H201V167L252 116H448L499 167V700H635V120L515 0H185Z" transform="translate(2979 0)" /><path id="glyph-6-T" d="M224 585H15V700H569V585H360V0H224Z" transform="translate(3679 0)" /></g></svg></a>
     <div class="doc-meta" role="group" aria-label="Status">
-      <span class="chip chip--trust">2.6.1 published</span>
+      <span class="chip chip--trust" data-release="version-chip">2.6.1 published</span>
       <span class="chip">local-first</span>
       <a class="chip chip--pending" href="/receipt.html">human review</a>
     </div>
@@ -66,18 +66,18 @@
 <h1>Kinocut en español</h1>
 <p><strong>Kinocut</strong> (antes <strong>mcp-video</strong>) es un servidor MCP, biblioteca Python y CLI <code>kino</code> para edición de video local con barreras, Video Receipts y controles de calidad. Gratis, Apache-2.0.</p>
 <h2>Instalación</h2>
-<pre><code>brew install kyanitelabs/tap/kinocut   # o: brew install ffmpeg &amp;&amp; pip install kinocut==2.6.1
+<pre><code>brew install kyanitelabs/tap/kinocut   # o: brew install ffmpeg &amp;&amp; pip install kinocut
 kino doctor
-claude mcp add kinocut -- uvx --from kinocut==2.6.1 kino --mcp</code></pre>
+claude mcp add kinocut -- uvx --from kinocut kino --mcp</code></pre>
 <p>Extensión Chrome Companion (MV3): descarga <a href="https://kyanitelabs.github.io/kinocut/downloads/kinocut-chrome-companion-latest.zip"><code>kinocut-chrome-companion-latest.zip</code></a> (<a href="https://kyanitelabs.github.io/kinocut/downloads/kinocut-chrome-companion-latest.zip.sha256"><code>.sha256</code></a>). Ruta dorada (clone): <code>python scripts/golden_path.py</code> — ver <a href="https://github.com/KyaniteLabs/kinocut/blob/master/docs/GOLDEN_PATH.md">GOLDEN_PATH.md</a>.</p>
 <h2>Preguntas frecuentes</h2>
 <ul>
 <li><strong>¿Es gratis y local?</strong> Sí. Núcleo Apache-2.0; el material no se sube a una nube de Kinocut.</li>
 <li><strong>¿Qué agentes?</strong> Claude Code, Codex CLI, T3 Code, Hermes Agent &amp; Desktop, Cursor, OpenCode, Gemini CLI, Windsurf, Cline y cualquier cliente MCP con stdio local.</li>
-<li><strong>¿Cuántas herramientas?</strong> 210 herramientas MCP y 180 comandos CLI en la 2.6.1 publicada (el registro por defecto es 18 herramientas; <code>KINOCUT_TOOLS=all</code> restaura las 210).</li>
-<li><strong>¿Qué trae la 2.6.1?</strong> Ya publicada en PyPI, npm, GHCR, Homebrew y el registro oficial MCP. Usa MCP 2.x de forma nativa (<code>mcp&gt;=2.3,&lt;3</code>: confirmación por formulario con <em>elicitation</em>, progreso con nombre de etapa, tareas asíncronas, <code>cache_hints</code> y metadatos <code>websiteUrl</code>/<code>icons</code>), incluye instalación en Omarchy con un comando (<code>kino theme omarchy --install</code>), núcleo seguro sin extras opcionales (<code>numpy</code>/<code>Pillow</code>/<code>PyYAML</code>), interfaz offline Edit-Bay Cinema-Glass en seis superficies (<code>01 Calcite</code>, <code>02 Edit Bay</code>, <code>03 Safelight</code>, modo opaco <code>.kc-solid</code>, Chrome MV3 Companion y sincronía en vivo con Omarchy), sinks FFmpeg en streaming con hasta <code>1,716.79x</code> menos RAM pico (<code>186.76x</code> agregado), DSP vectorizado <code>45.20x</code>, caché Revideo <code>300.20x</code> y esquemas compactos <code>-29.2%</code> con <code>KINOCUT_COMPACT_SCHEMAS=1</code> (<code>165,959 → 117,526 B</code>, ~12k menos tokens por turno).</li>
+<li><strong>¿Cuántas herramientas?</strong> <span data-release="mcp">210</span> herramientas MCP y <span data-release="cli">180</span> comandos CLI en la <span data-release="version">2.6.1</span> publicada (el registro por defecto es <span data-release="default-mcp">18</span> herramientas; <code>KINOCUT_TOOLS=all</code> restaura las <span data-release="mcp">210</span>).</li>
+<li><strong>¿Qué hay de nuevo?</strong> Desde 2.6.0 usa MCP 2.x de forma nativa (<code>mcp&gt;=2.3,&lt;3</code>: <em>elicitation</em> por formulario, progreso con nombre de etapa, tareas asíncronas, <code>cache_hints</code> y metadatos <code>websiteUrl</code>/<code>icons</code>). Incluye instalación en Omarchy con un comando (<code>kino theme omarchy --install</code>), núcleo seguro sin extras opcionales (<code>numpy</code>/<code>Pillow</code>/<code>PyYAML</code>), interfaz offline Edit-Bay Cinema-Glass en seis superficies, sinks FFmpeg en streaming con hasta <code>1,716.79x</code> menos RAM pico (<code>186.76x</code> agregado), DSP vectorizado <code>45.20x</code>, caché Revideo <code>300.20x</code> y esquemas compactos <code>-29.2%</code> en <code>mcp 2.4.1</code> (<code>165,959 → 117,526 B</code>). Detalle por versión en <a href="/changelog.html">changelog.html</a>.</li>
 <li><strong>¿360 / Insta360?</strong> Sí, desde un MP4 equirectangular ya stitched (no <code>.insv</code>). Propón un <code>360_assembly_plan</code>, aprueba, y renderiza split / switch / PiP / single.</li>
-<li><strong>¿Antes mcp-video?</strong> Sí; <code>mcp-video==1.6.32</code> instala <code>kinocut==2.6.1</code> durante la ventana de compatibilidad.</li>
+<li><strong>¿Antes mcp-video?</strong> Sí; <code data-release="shim-pin">mcp-video==1.6.32</code> instala <code data-release="kinocut-pin">kinocut==2.6.1</code> durante la ventana de compatibilidad.</li>
 </ul>
 <p><a href="/?lang=es">Volver al inicio (ES)</a> · <a href="/install.html">Install (EN)</a> · <a href="/faq.html">FAQ (EN)</a></p>
   </main>

@@ -4,5 +4,5 @@ pages_build_output_dir = "."
 
 # Cloudflare Pages config for kinocut.dev (migrated off Netlify 2026-09-24).
 # Deploy: npx wrangler pages deploy . --project-name kinocut-dev --branch main
-# Functions: functions/[[path]].js ports netlify/edge-functions/agent-discovery.js.
-# Static headers: _headers ports the netlify.toml [[headers]] showcase rules.
+# Functions: functions/[[path]].js (single canonical edge runtime).
+# Static headers: _headers. Legacy Netlify config removed after commit 78318c5.

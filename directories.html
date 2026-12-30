@@ -29,7 +29,7 @@
   <header class="doc-top wrap">
     <a class="doc-brand" href="/" aria-label="KinoCut home"><img class="brand-mark" src="/img/brand/kinocut-approved-512.png" width="28" height="28" alt="" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4283 800" width="102" height="20" aria-hidden="true" focusable="false" data-brand-typeface="Chakra Petch Bold"><g xmlns="http://www.w3.org/2000/svg" id="font-derived-lettering" fill="currentColor" transform="translate(-15 750) scale(1 -1)"><path id="glyph-0-K" d="M65 700H201V407H307L476 700H629L424 351L646 0H490L306 291H201V0H65Z" transform="translate(0 0)" /><path id="glyph-1-I" d="M70 700H206V0H70Z" transform="translate(651 0)" /><path id="glyph-2-N" d="M65 700H187L499 225H501V700H632V0H510L198 474H196V0H65Z" transform="translate(927 0)" /><path id="glyph-3-O" d="M55 115V585L170 700H530L645 585V115L530 0H170ZM458 116 509 167V533L458 584H242L191 533V167L242 116Z" transform="translate(1624 0)" /><path id="glyph-4-C" d="M55 115V585L170 700H512L625 587V480H489V537L442 584H242L191 533V167L242 116H442L489 163V220H625V113L512 0H170Z" transform="translate(2324 0)" /><path id="glyph-5-U" d="M65 120V700H201V167L252 116H448L499 167V700H635V120L515 0H185Z" transform="translate(2979 0)" /><path id="glyph-6-T" d="M224 585H15V700H569V585H360V0H224Z" transform="translate(3679 0)" /></g></svg></a>
     <div class="doc-meta" role="group" aria-label="Status">
-      <span class="chip chip--trust">2.6.1 published</span>
+      <span class="chip chip--trust" data-release="version-chip">2.6.1 published</span>
       <span class="chip">local-first</span>
       <a class="chip chip--pending" href="/receipt.html">human review</a>
     </div>
@@ -64,38 +64,25 @@
     <div class="doc-rail" aria-hidden="true"><span class="doc-rail__gate">00:07</span><span></span></div>
 
 <h1>Directory status board</h1>
-<p>Public discovery surfaces for Kinocut. <strong>Update this file when a directory changes.</strong></p>
-<p>Detailed history: <a href="https://github.com/KyaniteLabs/kinocut/blob/master/docs/DIRECTORY_REBRAND_STATUS.md">DIRECTORY_REBRAND_STATUS.md</a>.</p>
+<p>Canonical KyaniteLabs-owned discovery surfaces for Kinocut. Third-party directories and aggregators are tracked in <a href="https://github.com/KyaniteLabs/kinocut/blob/master/docs/DIRECTORY_STATUS.md">DIRECTORY_STATUS.md</a> and <a href="https://github.com/KyaniteLabs/kinocut/blob/master/docs/DIRECTORY_REBRAND_STATUS.md">DIRECTORY_REBRAND_STATUS.md</a>.</p>
 <p>Canonical facts: <a href="https://github.com/KyaniteLabs/kinocut/blob/master/docs/public_claims.json"><code>public_claims.json</code></a>.</p>
-<h2>Live board</h2>
+<h2>Owned surfaces</h2>
 <div class="table-wrap"><table>
-<thead><tr><th>Surface</th><th>Role</th><th>Status (maintain)</th><th>Link</th></tr></thead><tbody>
-<tr><td>Product site</td><td>Marketing + GEO</td><td>Live</td><td>https://kinocut.dev/</td></tr>
-<tr><td>PyPI</td><td>Package</td><td>Live <code>kinocut==2.6.1</code> (shim <code>mcp-video==1.6.32</code>)</td><td><a href="https://pypi.org/project/kinocut/">pypi.org/project/kinocut</a></td></tr>
-<tr><td>npm</td><td>Package</td><td>Live <code>kinocut@2.6.1</code></td><td><a href="https://www.npmjs.com/package/kinocut">npmjs.com/package/kinocut</a></td></tr>
-<tr><td>GHCR</td><td>Container image</td><td>Live <code>ghcr.io/kyanitelabs/kinocut:2.6.1</code></td><td><a href="https://github.com/KyaniteLabs/kinocut/pkgs/container/kinocut">GHCR package</a></td></tr>
-<tr><td>Homebrew tap</td><td>macOS &amp; Linux CLI</td><td>Live <code>kyanitelabs/tap/kinocut</code> (<code>2.6.1</code>)</td><td><a href="https://github.com/KyaniteLabs/homebrew-tap">KyaniteLabs/homebrew-tap</a></td></tr>
-<tr><td>Chrome Companion</td><td>MV3 extension ZIP</td><td>Live via GitHub Pages (with <code>.sha256</code>)</td><td><a href="https://kyanitelabs.github.io/kinocut/downloads/kinocut-chrome-companion-latest.zip">Latest ZIP</a></td></tr>
-<tr><td>MCP Registry</td><td>Official MCP listing</td><td>Live id <code>tech.kyanitelabs/kinocut</code> (<code>2.6.1</code>)</td><td><a href="https://registry.modelcontextprotocol.io/v0/servers/tech.kyanitelabs%2Fkinocut/versions/latest">Registry JSON</a></td></tr>
-<tr><td>GitHub</td><td>Canonical product source</td><td>Live</td><td><a href="https://github.com/KyaniteLabs/kinocut">Kinocut product source</a></td></tr>
-<tr><td>GitHub site</td><td>Public website source</td><td>Live</td><td><a href="https://github.com/KyaniteLabs/kinocut-site">Kinocut website source</a></td></tr>
-<tr><td>Hermes Agent catalog</td><td>Plugin catalog pin</td><td>PR open for <code>2.6.0</code></td><td><a href="https://github.com/NousResearch/hermes-agent/pull/179504">hermes-agent#179504</a></td></tr>
-<tr><td>Grok plugin marketplace</td><td>Marketplace listing</td><td>PR open for <code>2.6.0</code> (CI green)</td><td><a href="https://github.com/xai-org/plugin-marketplace/pull/1591">plugin-marketplace#1591</a></td></tr>
-<tr><td>Awesome MCP Servers</td><td>Curated list</td><td>Listed (version-agnostic copy)</td><td><a href="https://github.com/punkpeye/awesome-mcp-servers">awesome-mcp-servers</a></td></tr>
-<tr><td>Glama</td><td>Directory / score</td><td>Owner recrawl refreshes metadata</td><td><a href="https://github.com/KyaniteLabs/kinocut/blob/master/docs/DIRECTORY_STATUS.md">Directory status</a></td></tr>
-<tr><td>Smithery</td><td>MCPB-style</td><td>Waiting on native runtime gates</td><td><a href="https://github.com/KyaniteLabs/kinocut/blob/master/docs/MCPB.md">MCPB.md</a></td></tr>
-<tr><td>MCP.so / Docker / aggregators</td><td>Catalogs &amp; aggregators</td><td>Track in directory ledger</td><td><a href="https://github.com/KyaniteLabs/kinocut/blob/master/docs/DIRECTORY_STATUS.md">Directory status</a></td></tr>
+<thead><tr><th>Surface</th><th>Role</th><th>Version / id</th><th>Link</th></tr></thead><tbody>
+<tr><td>Product site</td><td>Docs + discovery</td><td>Live</td><td><a href="https://kinocut.dev/">kinocut.dev</a></td></tr>
+<tr><td>PyPI</td><td>Python package</td><td><code data-release="kinocut-pin">kinocut==2.6.1</code> (shim <code data-release="shim-pin">mcp-video==1.6.32</code>)</td><td><a href="https://pypi.org/project/kinocut/">pypi.org/project/kinocut</a></td></tr>
+<tr><td>npm</td><td>npm launcher</td><td><code data-release="version">2.6.1</code></td><td><a href="https://www.npmjs.com/package/kinocut">npmjs.com/package/kinocut</a></td></tr>
+<tr><td>GHCR</td><td>Container image</td><td><code data-release="version">2.6.1</code></td><td><a href="https://github.com/KyaniteLabs/kinocut/pkgs/container/kinocut">GHCR package</a></td></tr>
+<tr><td>Homebrew tap</td><td>macOS &amp; Linux CLI</td><td><code>kyanitelabs/tap/kinocut</code> (<code data-release="version">2.6.1</code>)</td><td><a href="https://github.com/KyaniteLabs/homebrew-tap">KyaniteLabs/homebrew-tap</a></td></tr>
+<tr><td>Chrome Companion</td><td>MV3 extension ZIP</td><td>Latest archive + <code>.sha256</code></td><td><a href="https://kyanitelabs.github.io/kinocut/downloads/kinocut-chrome-companion-latest.zip">Latest ZIP</a></td></tr>
+<tr><td>MCP Registry</td><td>Official MCP listing</td><td><code>tech.kyanitelabs/kinocut</code> (<code data-release="version">2.6.1</code>)</td><td><a href="https://registry.modelcontextprotocol.io/v0/servers/tech.kyanitelabs%2Fkinocut/versions/latest">Registry JSON</a></td></tr>
+<tr><td>GitHub product</td><td>Canonical product source</td><td>Live</td><td><a href="https://github.com/KyaniteLabs/kinocut">KyaniteLabs/kinocut</a></td></tr>
+<tr><td>GitHub site</td><td>Public website mirror</td><td>Live</td><td><a href="https://github.com/KyaniteLabs/kinocut-site">KyaniteLabs/kinocut-site</a></td></tr>
 </tbody></table></div>
-<h2>Release-time checklist</h2>
-<p>After every public package release:</p>
-<p>1. Confirm PyPI version == <code>public_claims.json</code> → <code>published_version</code></p>
-<p>2. Confirm Registry entry shows new version</p>
-<p>3. Update <code>published_*</code> counts in <code>public_claims.json</code> if the surface changed</p>
-<p>4. Run <code>pytest tests/test_public_claims.py</code></p>
-<p>5. Spot-check kinocut.dev version language</p>
-<p>6. File or close directory tickets (Glama, Awesome, etc.)</p>
+<h2>Release cutover</h2>
+<p>Site cutovers are automated via <code>node scripts/release-cutover.mjs &lt;path-to-public_claims.json&gt; &amp;&amp; node --test</code>. Full release procedure: <a href="https://github.com/KyaniteLabs/kinocut/blob/master/docs/RELEASE_RITUAL.md">RELEASE_RITUAL.md</a>.</p>
 <h2>Agent instruction</h2>
-<p>When asked “is Kinocut listed on X?”, read this board and the rebrand ledger; do not invent “listed” without a live URL.</p>
+<p>When asked “is Kinocut listed on X?”, check the linked status ledgers above; do not invent “listed” without a live URL.</p>
   </main>
   <footer class="wrap doc-foot">
     <p><a href="/">kinocut.dev</a> · <a href="/install.html">Install</a> · <a href="/receipt.html">Receipt</a> · <a href="/security.txt">security.txt</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="https://github.com/KyaniteLabs/kinocut">GitHub</a> · <a href="https://ko-fi.com/kyanitelabs">Ko-fi</a> · Apache-2.0 · formerly mcp-video</p>

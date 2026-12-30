@@ -3,7 +3,7 @@
 **Live:** https://kinocut.dev/#showcase  
 **MP4:** https://kinocut.dev/img/showcase/kinocut-dev-showcase.mp4  
 **Poster:** https://kinocut.dev/img/showcase/poster.jpg  
-**Version on site:** **v16** (Simon approved 2026-07-28)
+**Version on site:** current approved showcase cut (2026-07-28)
 
 ## What this is
 
@@ -51,12 +51,8 @@ Then:
    `uploadDate` must be a full ISO 8601 date-time with a timezone (for example `2026-07-28T06:25:03Z`),  
    never a bare date: Google Search Console rejects a bare date ("Invalid datetime value for 'uploadDate'",  
    "Datetime property 'uploadDate' is missing a timezone"). `tests/structured-data.test.mjs` enforces it.  
-3. Commit → push Forgejo `origin` → push `github` → `npx netlify deploy --prod --dir .`  
+3. Commit → push Forgejo `origin` → push `github` → `npx wrangler pages deploy . --project-name kinocut-dev --branch main`  
 4. Verify `curl -sI https://kinocut.dev/img/showcase/kinocut-dev-showcase.mp4` → 200.
-
-Full production trail for v16 lives in the content-os package:
-
-`kyanite-content-os/content-os/video-factory/content-library/packages/2026-07-27-kinocut-dev-showcase/SHIP_DOCUMENTATION_v16.md`
 
 ## Site optimizations applied for this film
 
@@ -65,9 +61,5 @@ Full production trail for v16 lives in the content-os package:
 - 16:9 `aspect-ratio` on video to prevent CLS  
 - Poster preload (`rel=preload` as image)  
 - Open Graph `og:video*` + schema.org `VideoObject`  
-- Netlify long-cache headers for `/img/showcase/*` + correct `video/mp4` type  
+- `_headers` long-cache rules for `/img/showcase/*` + correct `video/mp4` type  
 - Fallback download link inside `<video>` for non-supporting browsers  
-
-## Known next pass
-
-Simon: VO needs another prosody/script pass. Visual cut is approved for live site. Ship VO as **v17** when ready; keep this file + package docs in sync.

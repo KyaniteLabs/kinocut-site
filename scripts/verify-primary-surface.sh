@@ -33,7 +33,7 @@ SITE_CSS_BODY="$(cat "$SITE_CSS")"
 need "index.html bay chrome" "$INDEX_HTML" 'bay-top'
 need "index.html gate strip" "$INDEX_HTML" 'gate-strip'
 need "index.html receipt monitor" "$INDEX_HTML" 'receipt-monitor'
-need "site.css edit-bay identity" "$SITE_CSS_BODY" 'agent edit bay|edit bay|BAY TOP|receipt-monitor'
+need "site.css edit-bay identity" "$SITE_CSS_BODY" 'agent edit bay|edit bay|bay-top|receipt-monitor'
 need "tokens not org-homepage-only" "$(cat "$TOKENS")" 'Kinocut product|edit bay|NLE|inspector'
 
 # Doc-shell-only trap: pages.css must not be the only design work when claiming redesign.

@@ -112,7 +112,8 @@ test("every pointer at the visual tour states the page's own surface count", () 
   const plates = (tour.match(/class="surface-plate(?=[ "])/g) || []).length;
   const words = { 1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine", 10: "ten", 11: "eleven", 12: "twelve" };
   assert.ok(plates >= 2, 'v2-5.html marks its surfaces with class="surface-plate"');
-  for (const name of ["llms.txt", "functions/[[path]].js", "netlify/edge-functions/agent-discovery.js"]) {
+  // changelog.html carries the page's own tour pointer: "Visual tour (N surfaces & release film)".
+  for (const name of ["llms.txt", "changelog.html", "functions/[[path]].js", "netlify/edge-functions/agent-discovery.js"]) {
     const body = readFileSync(join(root, name), "utf8");
     assert.match(body, new RegExp(`(?:\\b${plates} surfaces\\b|\\ball ${words[plates]}\\b)`), `${name} does not state ${plates} tour surfaces`);
     for (const [count, word] of Object.entries(words)) {

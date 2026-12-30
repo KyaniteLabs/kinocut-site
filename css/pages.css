@@ -401,10 +401,29 @@
     gap: var(--space-2) var(--space-3);
   }
 
+  /* Narrow viewports: the disclosure stacks in flow instead of overlaying, so the panel can
+     never run past the viewport edge (WCAG 2.2 SC 1.4.10 Reflow; 320 CSS px is 1280 px at 400 %).
+     The open disclosure takes the whole nav row; the page scrolls, nothing is clipped. */
+  .doc-nav__more[open] {
+    flex: 1 0 100%;
+  }
+
+  .doc-nav__more > summary {
+    display: inline-block;
+  }
+
   .doc-nav__panel {
-    left: 0;
-    right: auto;
-    min-width: min(16rem, 80vw);
+    position: static;
+    min-width: 0;
+    margin-top: var(--space-2);
+  }
+
+  /* Narrow viewports: a token wider than its line (a long inline code run, a bare URL) wraps
+     instead of pushing the page sideways (WCAG 2.2 SC 1.4.10 Reflow). Scoped to prose and list
+     items, which is where those tokens live; tables keep scrolling inside .table-wrap. Inline
+     code inherits this; pre blocks never wrap (white-space: pre). */
+  .doc-main :is(p, li) {
+    overflow-wrap: anywhere;
   }
 }
 

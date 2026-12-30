@@ -14,9 +14,9 @@ Kinocut is a free, open-source Model Context Protocol (MCP) server that gives AI
 - **What it is:** MCP server + Python client + CLI for agentic video editing
 - **Who makes it:** KyaniteLabs (https://kyanitelabs.tech/)
 - **License:** Apache-2.0
-- **Latest published release:** 2.6.0 (2026-12-29)
+- **Latest published release:** 2.6.1 (2026-12-29)
 - **Published surface:** 210 MCP tools / 180 CLI commands (18 MCP tools listed by default)
-- **Development-tip:** equals the published release (2.6.0; no further release candidate yet): 210 MCP tools / 180 CLI commands (native MCP 2.x elicitation, stage-named progress, async tasks, `cache_hints`, `websiteUrl`/`icons`; hardened `video_edit`/waveform/transitions; `kino theme omarchy --install`; MCP server on `mcp>=2.3,<3`), six-surface offline Edit-Bay Cinema-Glass GUI (live `omarchy` sync, Chrome MV3 Companion ZIP, Hermes Desktop Studio, blinded A/B split-wipe, audio audition deck, inline cards), `186.76x–1,716.79x` streaming FFmpeg RAM drops, `45.20x–106.79x` vectorized DSP, `300.20x` warm Revideo cache, `-29.2%` compact MCP schemas (`165,959 -> 117,526 B` on `mcp 2.4.1` with `KINOCUT_COMPACT_SCHEMAS=1`), Claude/Codex repo marketplaces, Homebrew tap, and reversible frame-indexed voice-editing sessions
+- **Development-tip:** equals the published release (2.6.1; no further release candidate yet): 210 MCP tools / 180 CLI commands (MCP 2.x reliability/discovery fixes and five zero-loss optimizations: family-dispatched elicitation, cooperative `tasks/cancel` subprocess shutdown, session-scoped `_TaskStore`, standalone background task elicitation/progress, `.well-known/*` discovery, fail-closed live claims, 105× faster warm `list_operations()`, O(1) family dispatch; plus 2.6.0's native MCP 2.x elicitation, stage-named progress, async tasks, `cache_hints`, `websiteUrl`/`icons`, hardened `video_edit`/waveform/transitions, and `kino theme omarchy --install`), six-surface offline Edit-Bay Cinema-Glass GUI (live `omarchy` sync, Chrome MV3 Companion ZIP, Hermes Desktop Studio, blinded A/B split-wipe, audio audition deck, inline cards), `186.76x–1,716.79x` streaming FFmpeg RAM drops, `45.20x–106.79x` vectorized DSP, `300.20x` warm Revideo cache, `-29.2%` compact MCP schemas (`165,959 -> 117,526 B` on `mcp 2.4.1` with `KINOCUT_COMPACT_SCHEMAS=1`), Claude/Codex repo marketplaces, Homebrew tap, and reversible frame-indexed voice-editing sessions
 - **Runtime:** local Python 3.11+, FFmpeg on PATH; optional Whisper/AI extras
 - **Transport:** MCP stdio and Streamable HTTP (Claude Code, Codex CLI, T3 Code, Hermes, Cursor, OpenCode, Gemini CLI, and other MCP clients)
 - **Registry id:** `tech.kyanitelabs/kinocut`
@@ -38,11 +38,11 @@ kino doctor
 
 # Or pip
 brew install ffmpeg   # or: sudo apt install ffmpeg
-pip install kinocut==2.6.0
+pip install kinocut==2.6.1
 kino doctor
 
 # Claude Code
-claude mcp add kinocut -- uvx --from kinocut==2.6.0 kino --mcp
+claude mcp add kinocut -- uvx --from kinocut==2.6.1 kino --mcp
 ```
 
 ## Golden path (first-run proof)
@@ -61,7 +61,7 @@ Shareable pack: python scripts/generate_golden_pack.py
 Compatibility upgrade from the former name:
 
 ```bash
-pip install --upgrade mcp-video   # 1.6.31 shim installs kinocut 2.6.0
+pip install --upgrade mcp-video   # 1.6.32 shim installs kinocut 2.6.1
 ```
 
 ## Canonical links

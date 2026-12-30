@@ -7,13 +7,13 @@ import { fileURLToPath } from "node:url";
 import test from "node:test";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const publishedVersion = "2.6.0";
+const publishedVersion = "2.6.1";
 const publishedDate = "2026-12-29";
 const publishedMcp = "210";
 const publishedCli = "180";
 const publishedDefaultMcp = "18";
-const shimVersion = "1.6.31";
-// Published counts follow the verified Kinocut 2.6.0 release (KINOCUT_TOOLS=all).
+const shimVersion = "1.6.32";
+// Published counts follow the verified Kinocut 2.6.1 release (KINOCUT_TOOLS=all).
 const versionPattern = publishedVersion.replaceAll(".", "\\.");
 const AGENT_DISCOVERY_FILES = ["functions/[[path]].js", "netlify/edge-functions/agent-discovery.js"];
 
@@ -115,10 +115,15 @@ test("every pointer at the visual tour states the page's own surface count", () 
   // changelog.html carries the page's own tour pointer: "Visual tour (N surfaces & release film)".
   for (const name of ["llms.txt", "changelog.html", "functions/[[path]].js", "netlify/edge-functions/agent-discovery.js"]) {
     const body = readFileSync(join(root, name), "utf8");
-    assert.match(body, new RegExp(`(?:\\b${plates} surfaces\\b|\\ball ${words[plates]}\\b)`), `${name} does not state ${plates} tour surfaces`);
+    const tourLines = body
+      .split("\n")
+      .filter((line) => /v2-5\.html|Visual tour/i.test(line))
+      .join("\n");
+    assert.ok(tourLines, `${name} is missing a visual tour pointer`);
+    assert.match(tourLines, new RegExp(`(?:\\b${plates} surfaces\\b|\\ball ${words[plates]}\\b)`), `${name} does not state ${plates} tour surfaces`);
     for (const [count, word] of Object.entries(words)) {
       if (Number(count) === plates) continue;
-      assert.doesNotMatch(body, new RegExp(`(?:\\b${count} surfaces\\b|\\ball ${word}\\b)`), `${name} states ${count} tour surfaces`);
+      assert.doesNotMatch(tourLines, new RegExp(`(?:\\b${count} surfaces\\b|\\ball ${word}\\b)`), `${name} states ${count} tour surfaces`);
     }
   }
 });
